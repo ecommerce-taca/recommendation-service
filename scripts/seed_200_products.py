@@ -292,7 +292,8 @@ async def seed_all() -> dict:
             "cvr_7d": str(item["cvr_7d"]),
         })
         await redis_repo.set_sku_stock(sku_id, bit_idx, in_stock=item["in_stock"])
-        trend_score = float(12.0 + item["rating_avg"] * 2.0 + (bit_idx % 9))
+        real_boost = 6.0 if item.get("is_real_catalog") else 0.0
+        trend_score = float(12.0 + real_boost + item["rating_avg"] * 2.0 + (bit_idx % 9))
         await redis_repo.add_trending("global", sku_id, score=trend_score)
         await redis_repo.add_trending(f"cat:{cat_id}", sku_id, score=trend_score)
         by_category[cat_id].append(item)
@@ -322,6 +323,7 @@ async def seed_all() -> dict:
             "in_stock": str(stock_obj.get("status", "IN_STOCK")).upper() != "OUT_OF_STOCK",
             "ctr_7d": 0.055,
             "cvr_7d": 0.028,
+            "is_real_catalog": True,
         })
 
     # Index 160 additional diverse products across 5 new categories (total = 203 products across 10 categories!)
@@ -334,26 +336,74 @@ async def seed_all() -> dict:
             orig = int(price / (1.0 - disc / 100.0)) if disc > 0 else price
             t_low = title.lower()
             picked_img = img_url
-            if any(k in t_low for k in ("túi", "ví", "balo")):
-                picked_img = "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
-            elif any(k in t_low for k in ("giày", "sneaker", "dép", "boots")):
-                picked_img = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80"
-            elif any(k in t_low for k in ("quần jeans", "quần baggy", "quần âu", "quần kaki", "quần short", "quần jogger")):
-                picked_img = "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&auto=format&fit=crop&q=80"
-            elif any(k in t_low for k in ("đồng hồ",)):
-                picked_img = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80"
-            elif any(k in t_low for k in ("kính",)):
-                picked_img = "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&auto=format&fit=crop&q=80"
-            elif any(k in t_low for k in ("son ", "phấn", "mascara", "kẻ mắt")):
-                picked_img = "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=80"
-            elif any(k in t_low for k in ("serum", "kem", "tẩy trang", "sữa rửa", "toner", "mặt nạ", "nước hoa")):
-                picked_img = "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=80"
-            elif any(k in t_low for k in ("vợt", "bóng", "thảm yoga", "xe đạp")):
-                picked_img = "https://images.unsplash.com/photo-1517649763962-0c6232660138?w=400&auto=format&fit=crop&q=80"
-            elif any(k in t_low for k in ("váy", "đầm", "chân váy")):
-                picked_img = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=80"
-            elif any(k in t_low for k in ("áo khoác", "blazer", "hoodie", "vest", "len")):
-                picked_img = "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&auto=format&fit=crop&q=80"
+            if any(k in t_low for k in ("lều", "túi ngủ", "bàn xếp", "ghế xếp", "cắm trại", "dã ngoại")):
+                picked_img = "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=480&auto=format&fit=crop&q=80"
+            elif "quần" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=480&auto=format&fit=crop&q=80"
+            elif "balo" in t_low or "túi trống" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=480&auto=format&fit=crop&q=80"
+            elif "ví da" in t_low or t_low.startswith("ví "):
+                picked_img = "https://images.unsplash.com/photo-1627123424574-724758594e93?w=480&auto=format&fit=crop&q=80"
+            elif "thắt lưng" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=480&auto=format&fit=crop&q=80"
+            elif "túi tote" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=480&auto=format&fit=crop&q=80"
+            elif "túi" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("giày cao gót", "giày búp bê", "sandal")):
+                picked_img = "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("giày tây", "giày lười")):
+                picked_img = "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=480&auto=format&fit=crop&q=80"
+            elif "chạy bộ" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("giày", "sneaker", "dép", "tất", "vớ")):
+                picked_img = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=480&auto=format&fit=crop&q=80"
+            elif "đồng hồ" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=480&auto=format&fit=crop&q=80"
+            elif "kính" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=480&auto=format&fit=crop&q=80"
+            elif "mũ lưỡi trai" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=480&auto=format&fit=crop&q=80"
+            elif "bông tai" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=480&auto=format&fit=crop&q=80"
+            elif "khăn" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=480&auto=format&fit=crop&q=80"
+            elif "nước hoa" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1541643600914-78b084683601?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("son ", "phấn", "mascara", "kẻ mày", "kẻ mắt", "bảng phấn")):
+                picked_img = "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("serum", "kem", "tẩy trang", "sữa rửa", "toner", "mặt nạ", "xịt khoáng", "tinh chất", "dầu gội", "sữa tắm", "tẩy tế bào")):
+                picked_img = "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=480&auto=format&fit=crop&q=80"
+            elif "đèn bàn" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("sổ tay", "tập vở")):
+                picked_img = "https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("bút", "bảng kế hoạch", "máy tính", "giá đỡ")):
+                picked_img = "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=480&auto=format&fit=crop&q=80"
+            elif "sách" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=480&auto=format&fit=crop&q=80"
+            elif "xe đạp" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?w=480&auto=format&fit=crop&q=80"
+            elif "thảm yoga" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=480&auto=format&fit=crop&q=80"
+            elif "vợt" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("bóng đá", "bóng rổ", "đá bóng")):
+                picked_img = "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=480&auto=format&fit=crop&q=80"
+            elif "bình nước" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("tạ tay", "tập gym", "tập bụng", "xà đơn", "dây nhảy", "kháng lực", "foam roller", "con lăn")):
+                picked_img = "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("váy", "đầm")):
+                picked_img = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("áo khoác", "blazer", "hoodie", "vest", "cardigan", "tweed", "áo len")):
+                picked_img = "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=480&auto=format&fit=crop&q=80" if "nữ" in t_low else "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=480&auto=format&fit=crop&q=80"
+            elif "áo sơ mi" in t_low:
+                picked_img = "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=480&auto=format&fit=crop&q=80" if "nữ" in t_low else "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("pijama", "áo kiểu", "croptop", "set bộ", "áo giữ nhiệt")):
+                picked_img = "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=480&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("áo polo", "áo thun", "áo ba lỗ", "đồ mặc nhà")):
+                picked_img = "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=480&auto=format&fit=crop&q=80"
             await index_one({
                 "sku_id": sku_id,
                 "product_id": pid,
