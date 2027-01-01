@@ -76,8 +76,18 @@ class RecommendationOrchestrator:
         bought_skus = await self.redis_repo.get_bought_skus(user_id) if user_id else set()
         exclude_skus.update(bought_skus)
 
-        last_click_cat = session_events[0].get("category_id") if session_events else None
         session_skus = [str(e["sku_id"]) for e in session_events if e.get("sku_id")]
+        session_cat_counts: dict[str, int] = {}
+        last_click_cat = session_events[0].get("category_id") if session_events else None
+        if session_skus:
+            sess_feats = await self.redis_repo.get_items_features(session_skus[:10])
+            for idx_s, ev in enumerate(session_events[:10]):
+                ev_sku = str(ev.get("sku_id") or "")
+                ev_cat = ev.get("category_id") or (sess_feats.get(ev_sku) or {}).get("category_id")
+                if ev_cat:
+                    session_cat_counts[str(ev_cat)] = session_cat_counts.get(str(ev_cat), 0) + max(1, 5 - idx_s)
+                    if idx_s == 0 and not last_click_cat:
+                        last_click_cat = str(ev_cat)
 
         candidate_map: dict[str, dict[str, Any]] = {}
 
@@ -101,7 +111,7 @@ class RecommendationOrchestrator:
                 query_skus = ([seed_sku] if seed_sku else []) + session_skus[:10]
                 if query_skus:
                     docs = await self.es_repo.get_items_by_skus(query_skus)
-                    vecs = [docs[s].get("embedding") for s in query_skus if s in docs and docs[s].get("embedding")]
+                    vecs = [docs[s].get("embedding") or docs[s].get("embedding_vector") for s in query_skus if s in docs and (docs[s].get("embedding") or docs[s].get("embedding_vector"))]
                     session_vec = compute_session_vector(vecs)
                     if session_vec is not None:
                         knn_hits = await self.es_repo.knn_search(session_vec, k=150, num_candidates=300, category_id=category_id)
@@ -194,9 +204,14 @@ class RecommendationOrchestrator:
         X = np.vstack(feat_rows)
         pcvrs = self.ranker.predict_pcvr(placement, X)
 
+        total_sess_cat_w = sum(session_cat_counts.values()) or 1
         ranked_cands: list[RankedCandidate] = []
         for meta, pcvr in zip(meta_rows, pcvrs):
             a, b = bandit_arms.get(meta["sku_id"], (1.0, 1.0))
+            cat_aff = session_cat_counts.get(meta["category_id"], 0) / total_sess_cat_w if session_cat_counts else 0.0
+            same_cat_boost = 0.65 if (last_click_cat and meta["category_id"] == last_click_cat) else 0.0
+            knn_boost = 0.55 * float(meta["cosine_sim"]) if float(meta["cosine_sim"]) >= 0.35 else 0.0
+            personal_weight = 1.0 + same_cat_boost + 0.6 * cat_aff + knn_boost
             ranked_cands.append(
                 RankedCandidate(
                     sku_id=meta["sku_id"],
@@ -214,6 +229,7 @@ class RecommendationOrchestrator:
                     cosine_sim=float(meta["cosine_sim"]),
                     co_occur_score=float(meta["co_occur_score"]),
                     is_cold_item=(a + b) <= 6.0,
+                    strategic_weight=personal_weight,
                 )
             )
 

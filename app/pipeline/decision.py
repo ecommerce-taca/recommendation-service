@@ -75,7 +75,7 @@ class DecisionLayer:
             code = "NEW_DISCOVERY"
         elif c.source_channel == "CO_OCCURRENCE":
             code = "FREQUENTLY_BOUGHT_TOGETHER"
-        elif c.source_channel == "ES_KNN" and c.cosine_sim >= 0.4:
+        elif (c.source_channel == "ES_KNN" and c.cosine_sim >= 0.35) or c.strategic_weight >= 1.5:
             code = "SIMILAR_RECENT_VIEW"
         elif c.discount_pct >= 15.0:
             code = "BUDGET_MATCH"
@@ -108,10 +108,10 @@ class DecisionLayer:
         explore_slots = min(limit, max(0, int(round(limit * float(policy.bandit_explore_ratio)))))
         exploit_slots = max(0, limit - explore_slots)
 
-        # Sort by Expected Value (normalized with pCVR + log price to keep score in [0, 1] scale)
+        # Sort by Revenue-Aware Expected Value with log-dampened price so personalization dominates price skew
         scored = sorted(
             candidates,
-            key=lambda c: c.pcvr * max(c.price_vnd, 10_000) * c.strategic_weight,
+            key=lambda c: c.pcvr * (1.0 + 0.06 * float(np.log1p(max(c.price_vnd, 10_000) / 100_000.0))) * c.strategic_weight,
             reverse=True,
         )
 
