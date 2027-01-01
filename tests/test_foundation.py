@@ -1,5 +1,5 @@
 from pathlib import Path
-import json
+
 import pytest
 from httpx import ASGITransport, AsyncClient
 
@@ -22,7 +22,7 @@ def test_migrations_define_all_six_control_plane_tables():
 
 
 def test_es_index_mapping_matches_spec():
-    from scripts.init_es_index import ES_INDEX_MAPPING, DEFAULT_INDEX_NAME
+    from scripts.init_es_index import DEFAULT_INDEX_NAME, ES_INDEX_MAPPING
 
     assert DEFAULT_INDEX_NAME == "taca_rec_items_v1"
     props = ES_INDEX_MAPPING["mappings"]["properties"]

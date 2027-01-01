@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+
 from elasticsearch import AsyncElasticsearch
 
 DEFAULT_INDEX_NAME = "taca_rec_items_v1"
