@@ -99,5 +99,6 @@ async def update_policy(placement: str, body: PolicyUpdateRequest, request: Requ
     if pl not in VALID_PLACEMENTS:
         raise RecommendationError("RECOMMENDATION_INVALID_PLACEMENT", f"Invalid placement '{placement}'", 400)
     updated = await request.app.state.control_plane.upsert_policy(pl, body.model_dump(), updated_by=actor.user_id or "admin")
-    await request.app.state.redis_repo.set_cached_policy(pl, updated)
+    if request.app.state.redis_repo is not None:
+        await request.app.state.redis_repo.set_cached_policy(pl, updated)
     return {"data": updated, "meta": {"request_id": actor.request_id}}

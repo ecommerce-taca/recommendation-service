@@ -20,6 +20,7 @@ class OnnxRankerHolder:
             return False
         import onnxruntime as ort
 
+        ort.set_default_logger_severity(3)
         sess = ort.InferenceSession(str(p), providers=["CPUExecutionProvider"])
         with self._lock:
             self._sessions[placement.upper()] = (version, sess)
