@@ -846,69 +846,106 @@
       <article class="chapter" data-ch="5">
         <div class="ch-kicker">Chương 5</div>
         <h1>Phụ Lục Bằng Chứng Thực Tế</h1>
-        <p class="ch-lead">Bộ ảnh chụp màn hình chi tiết (1440×900) cuộn trực tiếp xuống mục <strong>GỢI Ý HÔM NAY DÀNH CHO BẠN</strong>, thao tác bấm <strong>"Xem thêm nhiều sản phẩm khác"</strong>, cuộn xuống các hàng mở rộng (24 sản phẩm) và bấm vào trang chi tiết sản phẩm — đối chiếu trực tiếp trạng thái KHÔNG có vs. CÓ hệ thống gợi ý thông minh.</p>
+        <p class="ch-lead">Toàn bộ bằng chứng chụp màn hình độ phân giải 1440×900 được tổ chức chặt chẽ theo <strong>4 luồng vận hành thực tế</strong>: Đăng ký &amp; Onboarding → Click xem nhiều sản phẩm/shop &amp; bấm "Xem thêm" → Đăng nhập &amp; đối chiếu nhiều tài khoản khác nhau (so với khi tắt AI) → Kết quả huấn luyện Colab (output chỉ số, không chụp code) &amp; kiểm thử kỹ thuật.</p>
 
-        <h2>5.1 KHÔNG có Hệ thống Gợi ý (Catalog tĩnh — Hàng đầu &amp; Bấm "Xem thêm")</h2>
-        <div class="media-card">
-          <img src="frame_01_no_ai_top.png?v=frames2" alt="Không có hệ thống gợi ý — Hàng đầu tiên"/>
-          <div class="media-cap"><strong>Bước 1A — Không có AI (Hàng đầu tiên):</strong> Khi tắt Recommendation API, trang chủ trả về danh sách Catalog mặc định cố định (Ổ cắm TP-Link, Củ sạc UGREEN, Pin Anker, Màn hình LG, Keychron K8 Pro...) — mọi người dùng đều nhìn thấy giống hệt nhau.</div>
-        </div>
-        <div class="media-card">
-          <img src="frame_02_no_ai_more.png?v=frames2" alt="Không có hệ thống gợi ý — Sau khi bấm Xem thêm và lướt xuống"/>
-          <div class="media-cap"><strong>Bước 1B — Không có AI (Sau khi bấm "Xem thêm nhiều sản phẩm khác" &amp; lướt xuống):</strong> Danh sách mở rộng lên 24 sản phẩm tĩnh theo thứ tự cố định của kho hàng (Bàn ủi Philips, Máy sấy tóc, Máy lọc không khí Sharp/Xiaomi, Dyson V8...).</div>
-        </div>
-
-        <h2>5.2 CÓ Hệ thống Gợi ý — Tài khoản <code>demo.tech@taca.vn</code> (Laptop &amp; Công nghệ)</h2>
-        <div class="media-card">
-          <img src="frame_03_laptop_top.png?v=frames2" alt="Có AI — Hành vi Laptop hàng đầu"/>
-          <div class="media-cap"><strong>Bước 2A — Có AI (Hàng đầu — Trần Công Nghệ):</strong> Dựa trên hành vi xem Laptop, hệ thống tự động đẩy nhóm sản phẩm đúng sở thích lên ngay hàng đầu tiên, kèm ảnh sản phẩm khớp chính xác từng mặt hàng.</div>
-        </div>
-        <div class="media-card">
-          <img src="frame_04_laptop_more.png?v=frames2" alt="Có AI — Hành vi Laptop sau khi bấm Xem thêm"/>
-          <div class="media-cap"><strong>Bước 2B — Có AI (Bấm "Xem thêm nhiều sản phẩm khác" &amp; lướt xuống):</strong> Mở rộng danh sách lên 24 sản phẩm kết hợp cả nhóm phù hợp nhất và nhóm khám phá đa dạng (MMR Diversity), ảnh tải đầy đủ và không còn lỗi số 0/00.</div>
-        </div>
-        <div class="media-card">
-          <img src="frame_08_pdp_similar.png?v=frames2" alt="Trang chi tiết sản phẩm và mục Sản phẩm tương tự"/>
-          <div class="media-cap"><strong>Bước 2C — Bấm vào Trang Chi tiết Sản phẩm &amp; Mục "Sản phẩm tương tự":</strong> Truy vấn gợi ý Item-to-Item (HNSW Vector + Co-occurrence) ngay bên dưới trang chi tiết sản phẩm.</div>
-        </div>
-
-        <h2>5.3 CÓ Hệ thống Gợi ý — Tài khoản <code>demo.audio@taca.vn</code> (Âm thanh) &amp; <code>demo.kitchen@taca.vn</code></h2>
-        <div class="media-card">
-          <img src="frame_05_audio_top.png?v=frames2" alt="Có AI — Hành vi Âm thanh hàng đầu"/>
-          <div class="media-cap"><strong>Bước 3A — Có AI (Hàng đầu — Lê Âm Thanh):</strong> Hệ thống lập tức chuyển sang <strong>4/4 sản phẩm Âm thanh chuẩn xác lên đầu</strong> (Tai nghe Sony WH-1000XM5, Soundbar Samsung HW-B650, Loa Marshall Emberton II, Samsung Galaxy Buds3 Pro), tiếp theo là sản phẩm đa dạng khám phá với ảnh chuẩn xác.</div>
-        </div>
-        <div class="media-card">
-          <img src="frame_06_audio_more.png?v=frames2" alt="Có AI — Hành vi Âm thanh sau khi bấm Xem thêm"/>
-          <div class="media-cap"><strong>Bước 3B — Có AI (Lê Âm Thanh — Bấm "Xem thêm nhiều sản phẩm khác" &amp; lướt xuống):</strong> Tải thêm đầy đủ 24 sản phẩm mượt mà, bố cục 5 cột rõ ràng, giá và đánh giá hiển thị đầy đủ.</div>
-        </div>
-        <div class="media-card">
-          <img src="frame_07_kitchen_top.png?v=frames2" alt="Có AI — Hành vi Phụ kiện và Nhà thông minh"/>
-          <div class="media-cap"><strong>Bước 4 — Có AI (Nguyễn Minh Bếp — Cập nhật realtime theo hành vi vừa xem):</strong> Sau khi click xem sản phẩm nhóm Nhà thông minh / Phụ kiện, trang chủ lập tức cập nhật hàng đầu sang Củ sạc UGREEN Nexode 65W, Pin sạc dự phòng Anker 533, Ổ cắm thông minh TP-Link Tapo P110, Màn hình LG UltraGear.</div>
-        </div>
-
-        <h2>5.4 Bằng chứng Onboarding, Huấn luyện Colab &amp; Test Kỹ thuật</h2>
+        <h2>5.1 Luồng 1: Khách vãng lai → Đăng ký Tài khoản Mới → Onboarding Sở thích</h2>
         <div class="img-grid">
           <div class="media-card">
-            <img src="onboarding_modal_popup.png" alt="Popup Onboarding lần đầu"/>
-            <div class="media-cap">Popup chọn 1–5 danh mục quan tâm cho người dùng đăng nhập lần đầu (có nút Bỏ qua).</div>
+            <img src="flow1_01_guest_home.png?v=flows1" alt="Khách vãng lai trước khi đăng ký"/>
+            <div class="media-cap"><strong>Bước 1.1 — Khách vãng lai (Cold-Start):</strong> Chưa đăng nhập, trang chủ hiển thị danh sách Trending đa ngành với ảnh khớp chuẩn từng sản phẩm.</div>
           </div>
           <div class="media-card">
-            <img src="onboarding_after_save.png" alt="Kết quả ngay sau khi lưu Onboarding"/>
-            <div class="media-cap">Khớp ngay 5/6 vị trí đầu ở giây thứ 0 sau khi lưu sở thích Onboarding.</div>
+            <img src="flow1_02_register_form.png?v=flows1" alt="Form đăng ký tài khoản mới"/>
+            <div class="media-cap"><strong>Bước 1.2 — Đăng ký Tài khoản Mới:</strong> Người dùng mới điền thông tin đăng ký tài khoản thật trên giao diện Taca Buyer.</div>
           </div>
           <div class="media-card">
-            <img src="colab_training_proof.jpg" alt="Bằng chứng huấn luyện LightGBM ONNX trên Google Colab"/>
-            <div class="media-cap">Huấn luyện <code>lgbm_colab_v1</code> trên Google Colab (25.000 mẫu, <code>val_auc = 0,7023</code>, <code>val_ndcg@10 = 0,9149</code>, ONNX 262,1 KB).</div>
+            <img src="flow1_03_onboarding_modal.png?v=flows1" alt="Popup Onboarding chọn sở thích"/>
+            <div class="media-cap"><strong>Bước 1.3 — Popup Onboarding lần đầu:</strong> Ngay sau khi tạo tài khoản, hệ thống mở hộp thoại chọn 1–5 danh mục quan tâm (chọn Laptop &amp; Âm thanh).</div>
           </div>
           <div class="media-card">
-            <img src="proof_unit_tests.png" alt="Bằng chứng chạy bộ test kỹ thuật pytest và node test"/>
-            <div class="media-cap">Kết quả chạy trực tiếp bộ test kỹ thuật: Backend <code>pytest</code> 15/15 PASS và Frontend SDK <code>node --test</code> 4/4 PASS.</div>
+            <img src="flow1_04_after_onboarding.png?v=flows1" alt="Trang chủ ngay sau khi lưu Onboarding"/>
+            <div class="media-cap"><strong>Bước 1.4 — Cá nhân hóa ở giây thứ 0:</strong> Ngay khi bấm Lưu Onboarding, kệ <em>Gợi ý hôm nay dành cho bạn</em> tự động lọc đúng nhóm sở thích vừa chọn.</div>
           </div>
         </div>
 
+        <h2>5.2 Luồng 2: Click Xem 1 &amp; Nhiều Sản phẩm / Shop → Cập nhật Realtime &amp; Bấm "Xem thêm"</h2>
+        <div class="img-grid">
+          <div class="media-card">
+            <img src="flow2_01_browse_category.png?v=flows1" alt="Duyệt danh mục nhiều sản phẩm và shop"/>
+            <div class="media-cap"><strong>Bước 2.1 — Duyệt danh mục:</strong> Người dùng duyệt trang danh mục với nhiều sản phẩm từ các shop khác nhau.</div>
+          </div>
+          <div class="media-card">
+            <img src="flow2_02_pdp_product1.png?v=flows1" alt="Click xem sản phẩm số 1"/>
+            <div class="media-cap"><strong>Bước 2.2 — Click Sản phẩm #1:</strong> Mở trang chi tiết sản phẩm đầu tiên, SDK tự động bắn sự kiện <code>VIEW_PDP</code> kèm <code>sku_id</code>, <code>category_id</code>, <code>shop_id</code>.</div>
+          </div>
+          <div class="media-card">
+            <img src="flow2_03_pdp_similar.png?v=flows1" alt="Mục sản phẩm tương tự trên PDP"/>
+            <div class="media-cap"><strong>Bước 2.3 — Gợi ý "Sản phẩm tương tự" (Item-to-Item):</strong> Cuộn xuống dưới trang chi tiết sản phẩm #1 để xem danh sách gợi ý theo HNSW Vector &amp; Co-occurrence.</div>
+          </div>
+          <div class="media-card">
+            <img src="flow2_04_pdp_product2.png?v=flows1" alt="Click tiếp sản phẩm số 2"/>
+            <div class="media-cap"><strong>Bước 2.4 — Click tiếp Sản phẩm #2:</strong> Tiếp tục xem thêm sản phẩm thứ hai để hệ thống tích lũy tín hiệu hành vi đa sản phẩm/shop.</div>
+          </div>
+          <div class="media-card">
+            <img src="flow2_05_home_realtime_top.png?v=flows1" alt="Trang chủ cập nhật realtime"/>
+            <div class="media-cap"><strong>Bước 2.5 — Quay về Trang Chủ (Realtime):</strong> Kệ <em>Gợi ý hôm nay dành cho bạn</em> tự động cập nhật ngay hàng đầu theo hành vi vừa xem.</div>
+          </div>
+          <div class="media-card">
+            <img src="flow2_06_home_loadmore.png?v=flows1" alt="Bấm Xem thêm và lướt xuống 24 sản phẩm"/>
+            <div class="media-cap"><strong>Bước 2.6 — Bấm "Xem thêm nhiều sản phẩm khác" &amp; lướt xuống:</strong> Danh sách mở rộng mượt mà lên 24 sản phẩm kết hợp độ liên quan và đa dạng MMR.</div>
+          </div>
+        </div>
+
+        <h2>5.3 Luồng 3: Đăng nhập &amp; Đối chiếu Nhiều Tài khoản Khác nhau vs. Tắt Hệ thống AI</h2>
         <div class="media-card">
-          <img src="admin_recommendations_page.png" alt="Trang quản trị Recommendation Engine"/>
-          <div class="media-cap">Giao diện Admin Dashboard quản lý trạng thái mô hình ONNX, A/B testing và giám sát hệ thống gợi ý.</div>
+          <img src="flow3_01_login_modal.png?v=flows1" alt="Form đăng nhập chuyển đổi tài khoản"/>
+          <div class="media-cap"><strong>Bước 3.1 — Đăng nhập chuyển đổi giữa các tài khoản thật:</strong> Xác thực JWT qua Kong Gateway để kiểm chứng hồ sơ cá nhân hóa độc lập của từng người dùng.</div>
+        </div>
+        <div class="img-grid">
+          <div class="media-card">
+            <img src="frame_03_laptop_top.png?v=flows1" alt="User 1 Trần Công Nghệ — Hàng đầu"/>
+            <div class="media-cap"><strong>Bước 3.2 — User 1 (<code>demo.tech@taca.vn</code> • Hàng đầu):</strong> Hồ sơ công nghệ — hiển thị đúng nhóm sản phẩm quan tâm ở hàng đầu tiên.</div>
+          </div>
+          <div class="media-card">
+            <img src="frame_04_laptop_more.png?v=flows1" alt="User 1 — Sau khi bấm Xem thêm"/>
+            <div class="media-cap"><strong>Bước 3.3 — User 1 (Bấm "Xem thêm" &amp; lướt xuống):</strong> Mở rộng lên 24 sản phẩm, đầy đủ giá, đánh giá và ảnh khớp chuẩn.</div>
+          </div>
+          <div class="media-card">
+            <img src="frame_05_audio_top.png?v=flows1" alt="User 2 Lê Âm Thanh — Hàng đầu"/>
+            <div class="media-cap"><strong>Bước 3.4 — User 2 (<code>demo.audio@taca.vn</code> • Hàng đầu):</strong> Đẩy ngay <strong>4/4 sản phẩm Âm thanh</strong> (Sony WH-1000XM5, Soundbar Samsung, Marshall Emberton II, Galaxy Buds3 Pro) lên đầu.</div>
+          </div>
+          <div class="media-card">
+            <img src="frame_06_audio_more.png?v=flows1" alt="User 2 — Sau khi bấm Xem thêm"/>
+            <div class="media-cap"><strong>Bước 3.5 — User 2 (Bấm "Xem thêm" &amp; lướt xuống):</strong> Danh sách mở rộng 24 sản phẩm khác biệt hoàn toàn so với User 1 (độ trùng lặp Jaccard trung bình chỉ 2,02%).</div>
+          </div>
+          <div class="media-card">
+            <img src="frame_07_kitchen_top.png?v=flows1" alt="User 3 Nguyễn Minh Bếp — Hàng đầu"/>
+            <div class="media-cap"><strong>Bước 3.6 — User 3 (<code>demo.kitchen@taca.vn</code> • Realtime):</strong> Chuyển tức thời sang nhóm Nhà thông minh &amp; Phụ kiện (UGREEN 65W, Anker 533, TP-Link Tapo P110, LG UltraGear).</div>
+          </div>
+          <div class="media-card">
+            <img src="frame_01_no_ai_top.png?v=flows1" alt="Tắt AI — Baseline hàng đầu"/>
+            <div class="media-cap"><strong>Bước 3.7 — Đối chiếu khi TẮT AI (Baseline hàng đầu):</strong> Mọi tài khoản đều thấy cùng 1 danh sách Catalog tĩnh cố định, không đổi theo hành vi.</div>
+          </div>
+        </div>
+        <div class="media-card">
+          <img src="frame_02_no_ai_more.png?v=flows1" alt="Tắt AI — Sau khi bấm Xem thêm"/>
+          <div class="media-cap"><strong>Bước 3.8 — Đối chiếu khi TẮT AI (Bấm "Xem thêm" &amp; lướt xuống):</strong> 24 sản phẩm tĩnh theo thứ tự cố định của kho hàng.</div>
+        </div>
+
+        <h2>5.4 Kết quả Huấn luyện Colab (Output Chỉ số), Test Kỹ thuật &amp; Admin Dashboard</h2>
+        <div class="media-card">
+          <img src="proof_colab_train_results.png?v=flows1" alt="Kết quả huấn luyện LightGBM ONNX trên Google Colab"/>
+          <div class="media-cap"><strong>Output Kết quả Huấn luyện LightGBM → ONNX (Google Colab &amp; Rolling Retrain 365 ngày):</strong> Hiển thị trực tiếp chỉ số đầu ra (<code>val_auc = 0,7023 → 0,7451</code>, <code>val_ndcg@10 = 0,9149 → 1,0000</code>, bảng 20 chu kỳ Retrain, độ quan trọng đặc trưng Feature Gain và kiểm chứng sai số ONNX &lt; <code>1e-6</code>).</div>
+        </div>
+        <div class="img-grid">
+          <div class="media-card">
+            <img src="proof_unit_tests.png" alt="Bằng chứng chạy bộ test kỹ thuật pytest và node test"/>
+            <div class="media-cap"><strong>Kiểm thử Tự động:</strong> Backend <code>pytest</code> 15/15 PASS và Frontend SDK <code>node --test</code> 4/4 PASS.</div>
+          </div>
+          <div class="media-card">
+            <img src="admin_recommendations_page.png" alt="Trang quản trị Recommendation Engine"/>
+            <div class="media-cap"><strong>Admin Dashboard:</strong> Quản lý trạng thái mô hình ONNX, A/B testing và giám sát hệ thống gợi ý.</div>
+          </div>
         </div>
 
         <div class="ch-footer">
