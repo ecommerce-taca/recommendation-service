@@ -59,7 +59,7 @@ async def sync_catalog() -> dict:
             image_url = str(src.get("thumbnailUrl") or src.get("imageUrl"))
 
         text = f"{title} {brand} {cat_name} {src.get('description') or ''}".strip()
-        vec = embedder.embed_text(text)
+        vec = embedder.embed(text)
 
         doc = {
             "sku_id": sku_id,
@@ -71,7 +71,7 @@ async def sync_catalog() -> dict:
             "rating_avg": rating_avg,
             "in_stock": True,
             "status": "ACTIVE",
-            "embedding_vector": vec.tolist(),
+            "embedding_vector": vec.tolist() if hasattr(vec, "tolist") else list(vec),
             "updated_at": datetime.now(UTC).isoformat(),
         }
         await es_repo.upsert_item(doc)
