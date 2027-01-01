@@ -969,20 +969,36 @@
           </div>
         </div>
 
-        <h2>5.4 Kết quả Huấn luyện Colab (Output Chỉ số), Test Kỹ thuật &amp; Admin Dashboard</h2>
+        <h2>5.4 Ảnh Chụp Thực tế trên Google Colab &amp; Log Kiểm thử Trực tiếp trên CachyOS</h2>
         <div class="media-card">
-          <img src="proof_colab_train_results.png?v=mlfull2" alt="Output kết quả huấn luyện LightGBM ONNX trên Colab và Sandbox"/>
-          <div class="media-cap"><strong>Output Kết quả Huấn luyện LightGBM → ONNX (Google Colab &amp; Sandbox):</strong> Đầy đủ chỉ số học máy chuẩn (<code>Accuracy = 65,00%</code>, <code>Precision = 61,63%</code>, <code>Recall = 56,08%</code>, <code>F1 = 58,73% / 65,09%</code>, <code>ROC-AUC = 0,7023</code>, <code>PR-AUC = 0,6435</code>, <code>LogLoss = 0,6228</code>, <code>NDCG@10 = 0,9149</code>, Confusion Matrix &amp; ONNX Parity <code>1,12e-07</code>).</div>
+          <img src="proof_colab_real.jpg?v=realcolab1" alt="Ảnh chụp trực tiếp output kết quả huấn luyện trên Google Colab"/>
+          <div class="media-cap"><strong>Ảnh chụp trực tiếp từ Google Colab (<code>colab.research.google.com</code>):</strong> Output kết quả thực thi thực tế của <code>notebooks/train_lgbm_onnx.ipynb</code> (Accuracy 65,00%, Precision 61,63%, Recall 56,08%, F1 58,73% / 65,09%, ROC-AUC 0,7023, PR-AUC 0,6435, LogLoss 0,6228, NDCG@10 0,9149, Confusion Matrix &amp; ONNX Parity 1,12e-07).</div>
         </div>
-        <div class="img-grid">
-          <div class="media-card">
-            <img src="proof_unit_tests.png" alt="Bằng chứng chạy bộ test kỹ thuật pytest và node test"/>
-            <div class="media-cap"><strong>Kiểm thử Tự động:</strong> Backend <code>pytest</code> 15/15 PASS và Frontend SDK <code>node --test</code> 4/4 PASS.</div>
-          </div>
-          <div class="media-card">
-            <img src="admin_recommendations_page.png" alt="Trang quản trị Recommendation Engine"/>
-            <div class="media-cap"><strong>Admin Dashboard:</strong> Quản lý trạng thái mô hình ONNX, A/B testing và giám sát hệ thống gợi ý.</div>
-          </div>
+        <div class="code-card">
+          <div class="code-head">Raw Output kiểm thử thực tế trên máy chủ (<code>Linux ThanhTan 7.3.6-1-cachyos x86_64</code>)</div>
+          <pre><code>$ uname -a
+Linux ThanhTan 7.3.6-1-cachyos #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux
+
+$ uv run python -m pytest -v --no-header
+collecting ... collected 15 items
+
+tests/test_admin_trainer_sim.py::test_trainer_worker_trains_and_exports_valid_onnx PASSED [  6%]
+tests/test_admin_trainer_sim.py::test_time_travel_simulator_improves_metrics_over_random PASSED [ 13%]
+tests/test_admin_trainer_sim.py::test_admin_api_models_experiments_and_policies_flow PASSED [ 20%]
+tests/test_api_serving_telemetry.py::test_telemetry_events_dedup_stitch_and_recommendations_flow PASSED [ 26%]
+tests/test_consumers.py::test_embedder_returns_l2_normalized_384d_vector PASSED [ 33%]
+tests/test_consumers.py::test_inventory_consumer_updates_stock_bitmap_and_deduplicates PASSED [ 40%]
+tests/test_consumers.py::test_order_consumer_updates_cooccurrence_bought_and_bandit PASSED [ 46%]
+tests/test_features_ranker_decision.py::test_16_shared_features_order_and_values PASSED [ 53%]
+tests/test_features_ranker_decision.py::test_decision_layer_diversity_caps_and_uplift_and_bandit PASSED [ 60%]
+tests/test_features_ranker_decision.py::test_ab_router_deterministic_consistent_hashing PASSED [ 66%]
+tests/test_foundation.py::test_migrations_define_all_six_control_plane_tables PASSED [ 73%]
+tests/test_foundation.py::test_es_index_mapping_matches_spec PASSED      [ 80%]
+tests/test_foundation.py::test_health_live_and_ready PASSED              [ 86%]
+tests/test_onboarding_preferences.py::test_onboarding_preferences_flow_save_and_skip PASSED [ 93%]
+tests/test_personalization_multi_account.py::test_multi_account_personalization_diverges_by_browsing_history PASSED [100%]
+
+======================== 15 passed, 2 warnings in 6.77s ========================</code></pre>
         </div>
 
         <div class="ch-footer">
