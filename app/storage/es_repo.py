@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
+
 from scripts.init_es_index import DEFAULT_INDEX_NAME, ES_INDEX_MAPPING
 
 
@@ -23,7 +24,7 @@ class ElasticsearchRepo:
 
     async def upsert_item(self, doc: dict[str, Any]) -> None:
         doc = dict(doc)
-        doc.setdefault("updated_at", datetime.now(timezone.utc).isoformat())
+        doc.setdefault("updated_at", datetime.now(UTC).isoformat())
         await self.client.index(index=self.index_name, id=str(doc["sku_id"]), document=doc)
 
     async def get_items_by_skus(self, sku_ids: list[str]) -> dict[str, dict[str, Any]]:

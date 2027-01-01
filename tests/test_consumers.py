@@ -1,6 +1,7 @@
 import math
-import pytest
+
 import fakeredis.aioredis
+import pytest
 
 
 @pytest.mark.asyncio
