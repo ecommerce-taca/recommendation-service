@@ -17,7 +17,19 @@ DEFAULT_POLICIES: dict[str, dict[str, Any]] = {
 
 class InMemoryControlPlaneRepo:
     def __init__(self) -> None:
-        self.models: dict[str, dict[str, Any]] = {}
+        self.models: dict[str, dict[str, Any]] = {
+            "model-baseline-v1": {
+                "model_id": "model-baseline-v1",
+                "model_name": "taca_lgbm_ranker",
+                "version": "heuristic_baseline_v1",
+                "placement": "HOME",
+                "framework": "LIGHTGBM_ONNX",
+                "artifact_uri": "local://artifacts/lgbm_ranker_int8.onnx",
+                "metrics_json": {"val_auc": 0.72, "val_ndcg_10": 0.68},
+                "status": "ACTIVE",
+                "created_at": datetime.now(UTC).isoformat(),
+            }
+        }
         self.experiments: dict[str, dict[str, Any]] = {}
         self.policies: dict[str, dict[str, Any]] = {k: dict(v) for k, v in DEFAULT_POLICIES.items()}
         self.sku_bits: dict[str, int] = {}
