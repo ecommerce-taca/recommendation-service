@@ -1,0 +1,260 @@
+{
+  "retrains_count": 20,
+  "retrains": [
+    {
+      "day": 7,
+      "n_train": 8400,
+      "n_val": 2100,
+      "val_auc": 0.6958,
+      "val_ndcg_10": 0.6403,
+      "onnx_kb": 77.0
+    },
+    {
+      "day": 15,
+      "n_train": 18000,
+      "n_val": 4500,
+      "val_auc": 0.6946,
+      "val_ndcg_10": 0.776,
+      "onnx_kb": 77.0
+    },
+    {
+      "day": 30,
+      "n_train": 36000,
+      "n_val": 9000,
+      "val_auc": 0.717,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 77.0
+    },
+    {
+      "day": 60,
+      "n_train": 72000,
+      "n_val": 18000,
+      "val_auc": 0.7095,
+      "val_ndcg_10": 0.7624,
+      "onnx_kb": 131.5
+    },
+    {
+      "day": 90,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7185,
+      "val_ndcg_10": 0.9306,
+      "onnx_kb": 131.5
+    },
+    {
+      "day": 120,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7148,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 131.5
+    },
+    {
+      "day": 150,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7255,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 131.5
+    },
+    {
+      "day": 180,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7291,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 195,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.6299,
+      "val_ndcg_10": 0.8365,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 210,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.6654,
+      "val_ndcg_10": 0.6831,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 225,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7165,
+      "val_ndcg_10": 0.9216,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 240,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7483,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 255,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7611,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 270,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7597,
+      "val_ndcg_10": 0.858,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 285,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.6718,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 300,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7116,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 315,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7332,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 330,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.743,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 345,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7421,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 185.9
+    },
+    {
+      "day": 365,
+      "n_train": 90000,
+      "n_val": 22500,
+      "val_auc": 0.7451,
+      "val_ndcg_10": 1.0,
+      "onnx_kb": 185.9
+    }
+  ],
+  "ten_users_metrics": {
+    "num_users_tested": 10,
+    "includes_cold_start_guest": true,
+    "mean_category_precision_at_6": 0.5,
+    "mean_pairwise_jaccard_overlap": 0.1018,
+    "unique_skus_recommended_across_10_users": 42,
+    "max_possible_skus": 60,
+    "mean_latency_ms": 69.1
+  },
+  "ten_users_first_raw": {
+    "user_index": 1,
+    "persona": "User 01 — Phụ kiện & Gaming Gear",
+    "user_id": "user_01_1798783857",
+    "device_id": "dev_u01_1798783857",
+    "target_category_id": "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+    "target_category_name": "Phụ kiện & Gaming Gear",
+    "seed_interactions": [
+      {
+        "sku_id": "sku-01a2b6fd-243a-759f-ad81-2fbf71d3afdd",
+        "title": "Ổ cắm thông minh TP-Link Tapo P110"
+      },
+      {
+        "sku_id": "sku-01a2b6fd-2439-73f9-8b34-2b3d18ef516e",
+        "title": "Củ sạc UGREEN Nexode 65W"
+      }
+    ],
+    "latency_ms": 69.0,
+    "model_version": "lgbm_colab_v1",
+    "personalized": true,
+    "hits_in_target_category": 2,
+    "precision_at_6": 0.3333,
+    "recommended_items": [
+      {
+        "sku_id": "sku-01a2b6fd-243a-759f-ad81-2fbf71d3afdd",
+        "title": "Ổ cắm thông minh TP-Link Tapo P110",
+        "category_id": "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+        "category_name": "Phụ kiện & Gaming Gear",
+        "price": null,
+        "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+        "score": 0.7461,
+        "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-243a-759f-ad81-2fbf71d3afdd/images/01a2b6fd-5ac1-73e6-aeec-6540f6ad790b.jpg"
+      },
+      {
+        "sku_id": "sku-01a2b6fd-2438-7709-a27a-e934136e4834",
+        "title": "Pin sạc dự phòng Anker 533 10000mAh",
+        "category_id": "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+        "category_name": "Phụ kiện & Gaming Gear",
+        "price": null,
+        "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+        "score": 0.6703,
+        "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-2438-7709-a27a-e934136e4834/images/01a2b6fd-5a4d-73b4-82c6-ea7bad20f576.jpg"
+      },
+      {
+        "sku_id": "sku-seed-cat-fashion-women-029",
+        "title": "Túi Kẹp Nách Nữ Da PU Sang Chảnh",
+        "category_id": "cat-fashion-women",
+        "category_name": "Thời trang Nữ",
+        "price": null,
+        "reason_code": "SIMILAR_RECENT_VIEW",
+        "score": 0.418,
+        "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+      },
+      {
+        "sku_id": "sku-seed-cat-fashion-men-029",
+        "title": "Quần Baggy Nam Jeans Rách Nhẹ Trẻ Trung",
+        "category_id": "cat-fashion-men",
+        "category_name": "Thời trang Nam",
+        "price": null,
+        "reason_code": "SIMILAR_RECENT_VIEW",
+        "score": 0.418,
+        "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+      },
+      {
+        "sku_id": "sku-seed-cat-sports-009",
+        "title": "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)",
+        "category_id": "cat-sports",
+        "category_name": "Thể thao & Dã ngoại",
+        "price": null,
+        "reason_code": "SIMILAR_RECENT_VIEW",
+        "score": 0.4043,
+        "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+      },
+      {
+        "sku_id": "sku-seed-cat-fashion-women-010",
+        "title": "Áo Khoác Trench Coat Nữ Kaki Dáng Dài",
+        "category_id": "cat-fashion-women",
+        "category_name": "Thời trang Nữ",
+        "price": null,
+        "reason_code": "NEW_DISCOVERY",
+        "score": 0.1815,
+        "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+      }
+    ]
+  },
+  "ten_users_count": 10
+}

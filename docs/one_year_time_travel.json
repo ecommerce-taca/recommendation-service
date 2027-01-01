@@ -1,0 +1,1029 @@
+{
+  "generated_at": 1798784664,
+  "catalog_total_products": 203,
+  "catalog_total_categories": 10,
+  "live_batch_injection": {
+    "total_users_injected": 120,
+    "total_events_injected": 1080,
+    "injection_duration_sec": 2.77,
+    "sampled_20_users_top1_accuracy": 1.0,
+    "sampled_20_users_avg_latency_ms": 81.6,
+    "sampled_20_users_avg_p_at_6": 0.5,
+    "drift_demo": {
+      "month1_device_id": "live-year-drift-m1-laptop",
+      "month12_device_id": "live-year-drift-m12-sports",
+      "month1_top3": [
+        "MacBook Air M3 13 inch 8GB 256GB",
+        "ASUS TUF Gaming A15 FA507",
+        "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)"
+      ],
+      "month12_top3": [
+        "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)",
+        "Kính Bơi Speedo Biofuse 2.0 Chống Sương Mù",
+        "Túi Ngủ Dã Ngoại Giữ Ấm Gọn Nhẹ 1.2kg"
+      ]
+    },
+    "sample_users": [
+      {
+        "user_id": "yr_user_001_1798784638",
+        "category_name": "Phụ kiện & Gaming Gear",
+        "hits_at_6": 2,
+        "top1_match": true,
+        "latency_ms": 64.7,
+        "top3": [
+          "Ổ cắm thông minh TP-Link Tapo P110",
+          "Củ sạc UGREEN Nexode 65W",
+          "Túi Kẹp Nách Nữ Da PU Sang Chảnh"
+        ]
+      },
+      {
+        "user_id": "yr_user_002_1798784638",
+        "category_name": "Điện gia dụng bếp",
+        "hits_at_6": 2,
+        "top1_match": true,
+        "latency_ms": 84.9,
+        "top3": [
+          "Máy xay sinh tố Panasonic MX-MG53C1",
+          "Bàn ủi hơi nước Philips DST5030",
+          "Quần Baggy Nam Jeans Rách Nhẹ Trẻ Trung"
+        ]
+      },
+      {
+        "user_id": "yr_user_003_1798784638",
+        "category_name": "Âm thanh & Loa",
+        "hits_at_6": 2,
+        "top1_match": true,
+        "latency_ms": 65.9,
+        "top3": [
+          "Loa Sony SRS-XB100",
+          "Tai nghe Sony WH-1000XM5",
+          "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)"
+        ]
+      },
+      {
+        "user_id": "yr_user_004_1798784638",
+        "category_name": "Laptop & Máy tính",
+        "hits_at_6": 2,
+        "top1_match": true,
+        "latency_ms": 80.6,
+        "top3": [
+          "ASUS TUF Gaming A15 FA507",
+          "MacBook Air M3 13 inch 8GB 256GB",
+          "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)"
+        ]
+      },
+      {
+        "user_id": "yr_user_005_1798784638",
+        "category_name": "Điện thoại & Tablet",
+        "hits_at_6": 2,
+        "top1_match": true,
+        "latency_ms": 80.1,
+        "top3": [
+          "Samsung Galaxy Z Flip6 256GB",
+          "iPad Air M2 11 inch 128GB",
+          "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)"
+        ]
+      },
+      {
+        "user_id": "yr_user_006_1798784638",
+        "category_name": "Thời trang Nam",
+        "hits_at_6": 4,
+        "top1_match": true,
+        "latency_ms": 79.5,
+        "top3": [
+          "Áo Len Cổ Lọ Nam Giữ Nhiệt Canifa",
+          "Áo Khoác Bomber Nam Dù 2 Lớp Yody",
+          "Áo Sơ Mi Nam Oxford Owen Trắng Công Sở"
+        ]
+      },
+      {
+        "user_id": "yr_user_007_1798784638",
+        "category_name": "Thời trang Nữ",
+        "hits_at_6": 4,
+        "top1_match": true,
+        "latency_ms": 94.9,
+        "top3": [
+          "Áo Sơ Mi Nữ Lụa Tơ Tằm Cổ Nơ",
+          "Váy Babydoll Nữ Cotton Trắng Tinh Khôi",
+          "Chân Váy Xếp Ly Dài Cạp Cao Hàn Quốc"
+        ]
+      },
+      {
+        "user_id": "yr_user_008_1798784638",
+        "category_name": "Mỹ phẩm & Làm đẹp",
+        "hits_at_6": 4,
+        "top1_match": true,
+        "latency_ms": 89.6,
+        "top3": [
+          "Bảng Phấn Mắt Romand Better Than Palette 10 Ô",
+          "Sữa Rửa Mặt CeraVe Foaming Cleanser 236ml",
+          "Kem Đánh Răng Trắng Răng Marvis Classic Mint"
+        ]
+      },
+      {
+        "user_id": "yr_user_009_1798784638",
+        "category_name": "Sách & Văn phòng phẩm",
+        "hits_at_6": 4,
+        "top1_match": true,
+        "latency_ms": 77.8,
+        "top3": [
+          "Balo Học Sinh Chống Gù Lưng Siêu Nhẹ",
+          "Sách Hệ Thống Phân Tán & Kiến Trúc Microservices",
+          "Sách Tư Duy Nhanh Và Chậm - Daniel Kahneman"
+        ]
+      },
+      {
+        "user_id": "yr_user_010_1798784638",
+        "category_name": "Thể thao & Dã ngoại",
+        "hits_at_6": 4,
+        "top1_match": true,
+        "latency_ms": 84.3,
+        "top3": [
+          "Túi Trống Thể Thao Nike Brasilia 41L",
+          "Túi Ngủ Dã Ngoại Giữ Ấm Gọn Nhẹ 1.2kg",
+          "Bàn Xếp Gọn Cắm Trại Nhôm Cuộn Siêu Bền"
+        ]
+      }
+    ]
+  },
+  "one_year_time_travel": {
+    "simulation_config": {
+      "days": 365,
+      "months": 12,
+      "users_per_day": 200,
+      "candidates_per_user": 15,
+      "top_k": 6,
+      "total_candidate_evaluations": 1095000,
+      "total_impressions_served": 438000,
+      "total_retrains_executed": 20,
+      "sliding_window_days": 75,
+      "drift_injected_at_day": 181,
+      "runtime_sec": 23.05
+    },
+    "yearly_summary": {
+      "avg_baseline_ctr": 0.4131,
+      "avg_static_v1_ctr": 0.5368,
+      "avg_rolling_ai_ctr": 0.5683,
+      "yearly_lift_vs_baseline_pct": 37.57,
+      "yearly_lift_vs_static_pct": 5.87,
+      "post_drift_h2_lift_vs_static_pct": 10.71,
+      "month1_rolling_ctr": 0.5657,
+      "month12_rolling_ctr": 0.7473,
+      "month12_val_auc": 0.7451,
+      "final_model_version": "lgbm_day_365"
+    },
+    "monthly_metrics": [
+      {
+        "month": 1,
+        "label": "Tháng 1 (Q1 Cold-Start)",
+        "end_day": 30,
+        "cumulative_samples": 90000,
+        "baseline_ctr": 0.417,
+        "static_v1_ctr": 0.5039,
+        "rolling_ai_ctr": 0.5657,
+        "lift_vs_baseline_pct": 35.66,
+        "lift_vs_static_pct": 12.26,
+        "baseline_ndcg6": 0.6967,
+        "static_ndcg6": 0.7917,
+        "rolling_ndcg6": 0.848,
+        "val_auc": 0.717,
+        "active_model": "lgbm_day_030"
+      },
+      {
+        "month": 2,
+        "label": "Tháng 2 (Q1 Ramp-Up)",
+        "end_day": 60,
+        "cumulative_samples": 180000,
+        "baseline_ctr": 0.4146,
+        "static_v1_ctr": 0.5916,
+        "rolling_ai_ctr": 0.5916,
+        "lift_vs_baseline_pct": 42.68,
+        "lift_vs_static_pct": 0.0,
+        "baseline_ndcg6": 0.698,
+        "static_ndcg6": 0.8676,
+        "rolling_ndcg6": 0.8676,
+        "val_auc": 0.7095,
+        "active_model": "lgbm_day_060"
+      },
+      {
+        "month": 3,
+        "label": "Tháng 3 (Q1 Mature)",
+        "end_day": 90,
+        "cumulative_samples": 270000,
+        "baseline_ctr": 0.4139,
+        "static_v1_ctr": 0.5916,
+        "rolling_ai_ctr": 0.5933,
+        "lift_vs_baseline_pct": 43.36,
+        "lift_vs_static_pct": 0.3,
+        "baseline_ndcg6": 0.6927,
+        "static_ndcg6": 0.8662,
+        "rolling_ndcg6": 0.8683,
+        "val_auc": 0.7185,
+        "active_model": "lgbm_day_090"
+      },
+      {
+        "month": 4,
+        "label": "Tháng 4 (Q2 Shift)",
+        "end_day": 120,
+        "cumulative_samples": 360000,
+        "baseline_ctr": 0.4955,
+        "static_v1_ctr": 0.6742,
+        "rolling_ai_ctr": 0.6761,
+        "lift_vs_baseline_pct": 36.45,
+        "lift_vs_static_pct": 0.28,
+        "baseline_ndcg6": 0.7542,
+        "static_ndcg6": 0.899,
+        "rolling_ndcg6": 0.9019,
+        "val_auc": 0.7148,
+        "active_model": "lgbm_day_120"
+      },
+      {
+        "month": 5,
+        "label": "Tháng 5 (Q2 Optimize)",
+        "end_day": 150,
+        "cumulative_samples": 450000,
+        "baseline_ctr": 0.4999,
+        "static_v1_ctr": 0.6781,
+        "rolling_ai_ctr": 0.6854,
+        "lift_vs_baseline_pct": 37.09,
+        "lift_vs_static_pct": 1.08,
+        "baseline_ndcg6": 0.7557,
+        "static_ndcg6": 0.9062,
+        "rolling_ndcg6": 0.9101,
+        "val_auc": 0.7255,
+        "active_model": "lgbm_day_150"
+      },
+      {
+        "month": 6,
+        "label": "Tháng 6 (Q2 Peak)",
+        "end_day": 180,
+        "cumulative_samples": 540000,
+        "baseline_ctr": 0.5007,
+        "static_v1_ctr": 0.6785,
+        "rolling_ai_ctr": 0.692,
+        "lift_vs_baseline_pct": 38.22,
+        "lift_vs_static_pct": 1.99,
+        "baseline_ndcg6": 0.7567,
+        "static_ndcg6": 0.9031,
+        "rolling_ndcg6": 0.9113,
+        "val_auc": 0.7291,
+        "active_model": "lgbm_day_180"
+      },
+      {
+        "month": 7,
+        "label": "Tháng 7 (Q3 DRIFT!)",
+        "end_day": 210,
+        "cumulative_samples": 630000,
+        "baseline_ctr": 0.1865,
+        "static_v1_ctr": 0.2338,
+        "rolling_ai_ctr": 0.245,
+        "lift_vs_baseline_pct": 31.36,
+        "lift_vs_static_pct": 4.8,
+        "baseline_ndcg6": 0.4423,
+        "static_ndcg6": 0.5374,
+        "rolling_ndcg6": 0.5738,
+        "val_auc": 0.6654,
+        "active_model": "lgbm_day_210"
+      },
+      {
+        "month": 8,
+        "label": "Tháng 8 (Q3 Adapt)",
+        "end_day": 240,
+        "cumulative_samples": 720000,
+        "baseline_ctr": 0.1828,
+        "static_v1_ctr": 0.2322,
+        "rolling_ai_ctr": 0.2764,
+        "lift_vs_baseline_pct": 51.22,
+        "lift_vs_static_pct": 19.04,
+        "baseline_ndcg6": 0.4308,
+        "static_ndcg6": 0.5316,
+        "rolling_ndcg6": 0.6298,
+        "val_auc": 0.7483,
+        "active_model": "lgbm_day_240"
+      },
+      {
+        "month": 9,
+        "label": "Tháng 9 (Q3 Recovered)",
+        "end_day": 270,
+        "cumulative_samples": 810000,
+        "baseline_ctr": 0.1871,
+        "static_v1_ctr": 0.2338,
+        "rolling_ai_ctr": 0.3204,
+        "lift_vs_baseline_pct": 71.28,
+        "lift_vs_static_pct": 37.06,
+        "baseline_ndcg6": 0.4408,
+        "static_ndcg6": 0.5374,
+        "rolling_ndcg6": 0.6958,
+        "val_auc": 0.7597,
+        "active_model": "lgbm_day_270"
+      },
+      {
+        "month": 10,
+        "label": "Tháng 10 (Q4 Pre-Peak)",
+        "end_day": 300,
+        "cumulative_samples": 900000,
+        "baseline_ctr": 0.5523,
+        "static_v1_ctr": 0.6731,
+        "rolling_ai_ctr": 0.6936,
+        "lift_vs_baseline_pct": 25.59,
+        "lift_vs_static_pct": 3.05,
+        "baseline_ndcg6": 0.7878,
+        "static_ndcg6": 0.8885,
+        "rolling_ndcg6": 0.9053,
+        "val_auc": 0.7116,
+        "active_model": "lgbm_day_300"
+      },
+      {
+        "month": 11,
+        "label": "Tháng 11 (Q4 Mega Sale)",
+        "end_day": 330,
+        "cumulative_samples": 990000,
+        "baseline_ctr": 0.5513,
+        "static_v1_ctr": 0.6781,
+        "rolling_ai_ctr": 0.7323,
+        "lift_vs_baseline_pct": 32.83,
+        "lift_vs_static_pct": 8.0,
+        "baseline_ndcg6": 0.7903,
+        "static_ndcg6": 0.8889,
+        "rolling_ndcg6": 0.9211,
+        "val_auc": 0.743,
+        "active_model": "lgbm_day_330"
+      },
+      {
+        "month": 12,
+        "label": "Tháng 12 (Q4 Year-End)",
+        "end_day": 365,
+        "cumulative_samples": 1095000,
+        "baseline_ctr": 0.5553,
+        "static_v1_ctr": 0.6723,
+        "rolling_ai_ctr": 0.7473,
+        "lift_vs_baseline_pct": 34.58,
+        "lift_vs_static_pct": 11.16,
+        "baseline_ndcg6": 0.7895,
+        "static_ndcg6": 0.8882,
+        "rolling_ndcg6": 0.9322,
+        "val_auc": 0.7451,
+        "active_model": "lgbm_day_365"
+      }
+    ],
+    "daily_sample": [
+      {
+        "day": 1,
+        "month": 1,
+        "baseline_ctr": 0.3992,
+        "static_v1_ctr": 0.5142,
+        "rolling_ai_ctr": 0.5142,
+        "retrained": false,
+        "active_model": "heuristic_baseline_v1"
+      },
+      {
+        "day": 6,
+        "month": 1,
+        "baseline_ctr": 0.425,
+        "static_v1_ctr": 0.4942,
+        "rolling_ai_ctr": 0.4942,
+        "retrained": false,
+        "active_model": "heuristic_baseline_v1"
+      },
+      {
+        "day": 11,
+        "month": 1,
+        "baseline_ctr": 0.4058,
+        "static_v1_ctr": 0.4833,
+        "rolling_ai_ctr": 0.5808,
+        "retrained": false,
+        "active_model": "lgbm_day_007"
+      },
+      {
+        "day": 16,
+        "month": 1,
+        "baseline_ctr": 0.4242,
+        "static_v1_ctr": 0.495,
+        "rolling_ai_ctr": 0.5675,
+        "retrained": false,
+        "active_model": "lgbm_day_015"
+      },
+      {
+        "day": 21,
+        "month": 1,
+        "baseline_ctr": 0.4317,
+        "static_v1_ctr": 0.52,
+        "rolling_ai_ctr": 0.615,
+        "retrained": false,
+        "active_model": "lgbm_day_015"
+      },
+      {
+        "day": 26,
+        "month": 1,
+        "baseline_ctr": 0.4083,
+        "static_v1_ctr": 0.4942,
+        "rolling_ai_ctr": 0.5875,
+        "retrained": false,
+        "active_model": "lgbm_day_015"
+      },
+      {
+        "day": 31,
+        "month": 2,
+        "baseline_ctr": 0.42,
+        "static_v1_ctr": 0.595,
+        "rolling_ai_ctr": 0.595,
+        "retrained": false,
+        "active_model": "lgbm_day_030"
+      },
+      {
+        "day": 36,
+        "month": 2,
+        "baseline_ctr": 0.4217,
+        "static_v1_ctr": 0.575,
+        "rolling_ai_ctr": 0.575,
+        "retrained": false,
+        "active_model": "lgbm_day_030"
+      },
+      {
+        "day": 41,
+        "month": 2,
+        "baseline_ctr": 0.4292,
+        "static_v1_ctr": 0.5883,
+        "rolling_ai_ctr": 0.5883,
+        "retrained": false,
+        "active_model": "lgbm_day_030"
+      },
+      {
+        "day": 46,
+        "month": 2,
+        "baseline_ctr": 0.4325,
+        "static_v1_ctr": 0.5942,
+        "rolling_ai_ctr": 0.5942,
+        "retrained": false,
+        "active_model": "lgbm_day_030"
+      },
+      {
+        "day": 51,
+        "month": 2,
+        "baseline_ctr": 0.4125,
+        "static_v1_ctr": 0.5842,
+        "rolling_ai_ctr": 0.5842,
+        "retrained": false,
+        "active_model": "lgbm_day_030"
+      },
+      {
+        "day": 56,
+        "month": 2,
+        "baseline_ctr": 0.435,
+        "static_v1_ctr": 0.5892,
+        "rolling_ai_ctr": 0.5892,
+        "retrained": false,
+        "active_model": "lgbm_day_030"
+      },
+      {
+        "day": 61,
+        "month": 3,
+        "baseline_ctr": 0.4083,
+        "static_v1_ctr": 0.5917,
+        "rolling_ai_ctr": 0.5917,
+        "retrained": false,
+        "active_model": "lgbm_day_060"
+      },
+      {
+        "day": 66,
+        "month": 3,
+        "baseline_ctr": 0.4267,
+        "static_v1_ctr": 0.6017,
+        "rolling_ai_ctr": 0.5992,
+        "retrained": false,
+        "active_model": "lgbm_day_060"
+      },
+      {
+        "day": 71,
+        "month": 3,
+        "baseline_ctr": 0.4192,
+        "static_v1_ctr": 0.5783,
+        "rolling_ai_ctr": 0.5867,
+        "retrained": false,
+        "active_model": "lgbm_day_060"
+      },
+      {
+        "day": 76,
+        "month": 3,
+        "baseline_ctr": 0.4167,
+        "static_v1_ctr": 0.595,
+        "rolling_ai_ctr": 0.6,
+        "retrained": false,
+        "active_model": "lgbm_day_060"
+      },
+      {
+        "day": 81,
+        "month": 3,
+        "baseline_ctr": 0.4017,
+        "static_v1_ctr": 0.5908,
+        "rolling_ai_ctr": 0.5925,
+        "retrained": false,
+        "active_model": "lgbm_day_060"
+      },
+      {
+        "day": 86,
+        "month": 3,
+        "baseline_ctr": 0.3875,
+        "static_v1_ctr": 0.5975,
+        "rolling_ai_ctr": 0.6058,
+        "retrained": false,
+        "active_model": "lgbm_day_060"
+      },
+      {
+        "day": 91,
+        "month": 4,
+        "baseline_ctr": 0.5017,
+        "static_v1_ctr": 0.6725,
+        "rolling_ai_ctr": 0.6842,
+        "retrained": false,
+        "active_model": "lgbm_day_090"
+      },
+      {
+        "day": 96,
+        "month": 4,
+        "baseline_ctr": 0.4967,
+        "static_v1_ctr": 0.6708,
+        "rolling_ai_ctr": 0.685,
+        "retrained": false,
+        "active_model": "lgbm_day_090"
+      },
+      {
+        "day": 101,
+        "month": 4,
+        "baseline_ctr": 0.5167,
+        "static_v1_ctr": 0.6958,
+        "rolling_ai_ctr": 0.6992,
+        "retrained": false,
+        "active_model": "lgbm_day_090"
+      },
+      {
+        "day": 106,
+        "month": 4,
+        "baseline_ctr": 0.48,
+        "static_v1_ctr": 0.6483,
+        "rolling_ai_ctr": 0.6425,
+        "retrained": false,
+        "active_model": "lgbm_day_090"
+      },
+      {
+        "day": 111,
+        "month": 4,
+        "baseline_ctr": 0.4808,
+        "static_v1_ctr": 0.6558,
+        "rolling_ai_ctr": 0.6408,
+        "retrained": false,
+        "active_model": "lgbm_day_090"
+      },
+      {
+        "day": 116,
+        "month": 4,
+        "baseline_ctr": 0.4717,
+        "static_v1_ctr": 0.6542,
+        "rolling_ai_ctr": 0.6692,
+        "retrained": false,
+        "active_model": "lgbm_day_090"
+      },
+      {
+        "day": 121,
+        "month": 5,
+        "baseline_ctr": 0.4908,
+        "static_v1_ctr": 0.67,
+        "rolling_ai_ctr": 0.6683,
+        "retrained": false,
+        "active_model": "lgbm_day_120"
+      },
+      {
+        "day": 126,
+        "month": 5,
+        "baseline_ctr": 0.4792,
+        "static_v1_ctr": 0.675,
+        "rolling_ai_ctr": 0.6758,
+        "retrained": false,
+        "active_model": "lgbm_day_120"
+      },
+      {
+        "day": 131,
+        "month": 5,
+        "baseline_ctr": 0.5133,
+        "static_v1_ctr": 0.7033,
+        "rolling_ai_ctr": 0.7067,
+        "retrained": false,
+        "active_model": "lgbm_day_120"
+      },
+      {
+        "day": 136,
+        "month": 5,
+        "baseline_ctr": 0.5067,
+        "static_v1_ctr": 0.6742,
+        "rolling_ai_ctr": 0.6783,
+        "retrained": false,
+        "active_model": "lgbm_day_120"
+      },
+      {
+        "day": 141,
+        "month": 5,
+        "baseline_ctr": 0.4942,
+        "static_v1_ctr": 0.66,
+        "rolling_ai_ctr": 0.6825,
+        "retrained": false,
+        "active_model": "lgbm_day_120"
+      },
+      {
+        "day": 146,
+        "month": 5,
+        "baseline_ctr": 0.5,
+        "static_v1_ctr": 0.6717,
+        "rolling_ai_ctr": 0.6833,
+        "retrained": false,
+        "active_model": "lgbm_day_120"
+      },
+      {
+        "day": 151,
+        "month": 6,
+        "baseline_ctr": 0.4992,
+        "static_v1_ctr": 0.6942,
+        "rolling_ai_ctr": 0.7067,
+        "retrained": false,
+        "active_model": "lgbm_day_150"
+      },
+      {
+        "day": 156,
+        "month": 6,
+        "baseline_ctr": 0.4992,
+        "static_v1_ctr": 0.6758,
+        "rolling_ai_ctr": 0.7025,
+        "retrained": false,
+        "active_model": "lgbm_day_150"
+      },
+      {
+        "day": 161,
+        "month": 6,
+        "baseline_ctr": 0.5067,
+        "static_v1_ctr": 0.6817,
+        "rolling_ai_ctr": 0.6825,
+        "retrained": false,
+        "active_model": "lgbm_day_150"
+      },
+      {
+        "day": 166,
+        "month": 6,
+        "baseline_ctr": 0.4992,
+        "static_v1_ctr": 0.6958,
+        "rolling_ai_ctr": 0.6992,
+        "retrained": false,
+        "active_model": "lgbm_day_150"
+      },
+      {
+        "day": 171,
+        "month": 6,
+        "baseline_ctr": 0.5017,
+        "static_v1_ctr": 0.6742,
+        "rolling_ai_ctr": 0.6858,
+        "retrained": false,
+        "active_model": "lgbm_day_150"
+      },
+      {
+        "day": 176,
+        "month": 6,
+        "baseline_ctr": 0.5033,
+        "static_v1_ctr": 0.6692,
+        "rolling_ai_ctr": 0.6867,
+        "retrained": false,
+        "active_model": "lgbm_day_150"
+      },
+      {
+        "day": 181,
+        "month": 7,
+        "baseline_ctr": 0.2017,
+        "static_v1_ctr": 0.2333,
+        "rolling_ai_ctr": 0.2542,
+        "retrained": false,
+        "active_model": "lgbm_day_180"
+      },
+      {
+        "day": 186,
+        "month": 7,
+        "baseline_ctr": 0.1775,
+        "static_v1_ctr": 0.2367,
+        "rolling_ai_ctr": 0.245,
+        "retrained": false,
+        "active_model": "lgbm_day_180"
+      },
+      {
+        "day": 191,
+        "month": 7,
+        "baseline_ctr": 0.1683,
+        "static_v1_ctr": 0.2292,
+        "rolling_ai_ctr": 0.2458,
+        "retrained": false,
+        "active_model": "lgbm_day_180"
+      },
+      {
+        "day": 196,
+        "month": 7,
+        "baseline_ctr": 0.1875,
+        "static_v1_ctr": 0.2325,
+        "rolling_ai_ctr": 0.2425,
+        "retrained": false,
+        "active_model": "lgbm_day_195"
+      },
+      {
+        "day": 201,
+        "month": 7,
+        "baseline_ctr": 0.1767,
+        "static_v1_ctr": 0.2383,
+        "rolling_ai_ctr": 0.2475,
+        "retrained": false,
+        "active_model": "lgbm_day_195"
+      },
+      {
+        "day": 206,
+        "month": 7,
+        "baseline_ctr": 0.1908,
+        "static_v1_ctr": 0.2567,
+        "rolling_ai_ctr": 0.2558,
+        "retrained": false,
+        "active_model": "lgbm_day_195"
+      },
+      {
+        "day": 211,
+        "month": 8,
+        "baseline_ctr": 0.1733,
+        "static_v1_ctr": 0.2292,
+        "rolling_ai_ctr": 0.2733,
+        "retrained": false,
+        "active_model": "lgbm_day_210"
+      },
+      {
+        "day": 216,
+        "month": 8,
+        "baseline_ctr": 0.2,
+        "static_v1_ctr": 0.2725,
+        "rolling_ai_ctr": 0.295,
+        "retrained": false,
+        "active_model": "lgbm_day_210"
+      },
+      {
+        "day": 221,
+        "month": 8,
+        "baseline_ctr": 0.17,
+        "static_v1_ctr": 0.2208,
+        "rolling_ai_ctr": 0.2592,
+        "retrained": false,
+        "active_model": "lgbm_day_210"
+      },
+      {
+        "day": 226,
+        "month": 8,
+        "baseline_ctr": 0.1808,
+        "static_v1_ctr": 0.225,
+        "rolling_ai_ctr": 0.2783,
+        "retrained": false,
+        "active_model": "lgbm_day_225"
+      },
+      {
+        "day": 231,
+        "month": 8,
+        "baseline_ctr": 0.1958,
+        "static_v1_ctr": 0.235,
+        "rolling_ai_ctr": 0.2983,
+        "retrained": false,
+        "active_model": "lgbm_day_225"
+      },
+      {
+        "day": 236,
+        "month": 8,
+        "baseline_ctr": 0.1925,
+        "static_v1_ctr": 0.2308,
+        "rolling_ai_ctr": 0.2967,
+        "retrained": false,
+        "active_model": "lgbm_day_225"
+      },
+      {
+        "day": 241,
+        "month": 9,
+        "baseline_ctr": 0.185,
+        "static_v1_ctr": 0.245,
+        "rolling_ai_ctr": 0.3108,
+        "retrained": false,
+        "active_model": "lgbm_day_240"
+      },
+      {
+        "day": 246,
+        "month": 9,
+        "baseline_ctr": 0.1792,
+        "static_v1_ctr": 0.24,
+        "rolling_ai_ctr": 0.325,
+        "retrained": false,
+        "active_model": "lgbm_day_240"
+      },
+      {
+        "day": 251,
+        "month": 9,
+        "baseline_ctr": 0.1883,
+        "static_v1_ctr": 0.2217,
+        "rolling_ai_ctr": 0.3158,
+        "retrained": false,
+        "active_model": "lgbm_day_240"
+      },
+      {
+        "day": 256,
+        "month": 9,
+        "baseline_ctr": 0.1917,
+        "static_v1_ctr": 0.22,
+        "rolling_ai_ctr": 0.3225,
+        "retrained": false,
+        "active_model": "lgbm_day_255"
+      },
+      {
+        "day": 261,
+        "month": 9,
+        "baseline_ctr": 0.1833,
+        "static_v1_ctr": 0.2333,
+        "rolling_ai_ctr": 0.3125,
+        "retrained": false,
+        "active_model": "lgbm_day_255"
+      },
+      {
+        "day": 266,
+        "month": 9,
+        "baseline_ctr": 0.185,
+        "static_v1_ctr": 0.2258,
+        "rolling_ai_ctr": 0.3067,
+        "retrained": false,
+        "active_model": "lgbm_day_255"
+      },
+      {
+        "day": 271,
+        "month": 10,
+        "baseline_ctr": 0.5508,
+        "static_v1_ctr": 0.6725,
+        "rolling_ai_ctr": 0.6833,
+        "retrained": false,
+        "active_model": "lgbm_day_270"
+      },
+      {
+        "day": 276,
+        "month": 10,
+        "baseline_ctr": 0.54,
+        "static_v1_ctr": 0.6792,
+        "rolling_ai_ctr": 0.68,
+        "retrained": false,
+        "active_model": "lgbm_day_270"
+      },
+      {
+        "day": 281,
+        "month": 10,
+        "baseline_ctr": 0.5508,
+        "static_v1_ctr": 0.6767,
+        "rolling_ai_ctr": 0.6983,
+        "retrained": false,
+        "active_model": "lgbm_day_270"
+      },
+      {
+        "day": 286,
+        "month": 10,
+        "baseline_ctr": 0.565,
+        "static_v1_ctr": 0.6867,
+        "rolling_ai_ctr": 0.725,
+        "retrained": false,
+        "active_model": "lgbm_day_285"
+      },
+      {
+        "day": 291,
+        "month": 10,
+        "baseline_ctr": 0.5375,
+        "static_v1_ctr": 0.6583,
+        "rolling_ai_ctr": 0.6625,
+        "retrained": false,
+        "active_model": "lgbm_day_285"
+      },
+      {
+        "day": 296,
+        "month": 10,
+        "baseline_ctr": 0.54,
+        "static_v1_ctr": 0.6517,
+        "rolling_ai_ctr": 0.6792,
+        "retrained": false,
+        "active_model": "lgbm_day_285"
+      },
+      {
+        "day": 301,
+        "month": 11,
+        "baseline_ctr": 0.59,
+        "static_v1_ctr": 0.7075,
+        "rolling_ai_ctr": 0.7475,
+        "retrained": false,
+        "active_model": "lgbm_day_300"
+      },
+      {
+        "day": 306,
+        "month": 11,
+        "baseline_ctr": 0.5517,
+        "static_v1_ctr": 0.6633,
+        "rolling_ai_ctr": 0.7025,
+        "retrained": false,
+        "active_model": "lgbm_day_300"
+      },
+      {
+        "day": 311,
+        "month": 11,
+        "baseline_ctr": 0.5325,
+        "static_v1_ctr": 0.6625,
+        "rolling_ai_ctr": 0.71,
+        "retrained": false,
+        "active_model": "lgbm_day_300"
+      },
+      {
+        "day": 316,
+        "month": 11,
+        "baseline_ctr": 0.5258,
+        "static_v1_ctr": 0.6533,
+        "rolling_ai_ctr": 0.7225,
+        "retrained": false,
+        "active_model": "lgbm_day_315"
+      },
+      {
+        "day": 321,
+        "month": 11,
+        "baseline_ctr": 0.5992,
+        "static_v1_ctr": 0.7008,
+        "rolling_ai_ctr": 0.7808,
+        "retrained": false,
+        "active_model": "lgbm_day_315"
+      },
+      {
+        "day": 326,
+        "month": 11,
+        "baseline_ctr": 0.5275,
+        "static_v1_ctr": 0.6325,
+        "rolling_ai_ctr": 0.7158,
+        "retrained": false,
+        "active_model": "lgbm_day_315"
+      },
+      {
+        "day": 331,
+        "month": 12,
+        "baseline_ctr": 0.5275,
+        "static_v1_ctr": 0.6575,
+        "rolling_ai_ctr": 0.7308,
+        "retrained": false,
+        "active_model": "lgbm_day_330"
+      },
+      {
+        "day": 336,
+        "month": 12,
+        "baseline_ctr": 0.585,
+        "static_v1_ctr": 0.6942,
+        "rolling_ai_ctr": 0.7825,
+        "retrained": false,
+        "active_model": "lgbm_day_330"
+      },
+      {
+        "day": 341,
+        "month": 12,
+        "baseline_ctr": 0.5367,
+        "static_v1_ctr": 0.6633,
+        "rolling_ai_ctr": 0.7283,
+        "retrained": false,
+        "active_model": "lgbm_day_330"
+      },
+      {
+        "day": 346,
+        "month": 12,
+        "baseline_ctr": 0.5417,
+        "static_v1_ctr": 0.6575,
+        "rolling_ai_ctr": 0.7325,
+        "retrained": false,
+        "active_model": "lgbm_day_345"
+      },
+      {
+        "day": 351,
+        "month": 12,
+        "baseline_ctr": 0.55,
+        "static_v1_ctr": 0.6733,
+        "rolling_ai_ctr": 0.75,
+        "retrained": false,
+        "active_model": "lgbm_day_345"
+      },
+      {
+        "day": 356,
+        "month": 12,
+        "baseline_ctr": 0.5817,
+        "static_v1_ctr": 0.7042,
+        "rolling_ai_ctr": 0.7925,
+        "retrained": false,
+        "active_model": "lgbm_day_345"
+      },
+      {
+        "day": 361,
+        "month": 12,
+        "baseline_ctr": 0.5292,
+        "static_v1_ctr": 0.6525,
+        "rolling_ai_ctr": 0.715,
+        "retrained": false,
+        "active_model": "lgbm_day_345"
+      }
+    ]
+  }
+}

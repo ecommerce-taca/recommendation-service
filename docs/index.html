@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taca Recommendation Engine — Báo Cáo Kỹ Thuật Toàn Diện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #faf8f4;
+      --bg-sidebar: #f2ece1;
+      --bg-card: #ffffff;
+      --bg-code: #231f1b;
+      --text-main: #26211c;
+      --text-muted: #6e6357;
+      --accent: #8b4513;
+      --accent-soft: #efe3d2;
+      --border: #e5dccb;
+      --ok-bg: #e7f6ec;
+      --ok-text: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 286px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 26px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .brand-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: #1c1713;
+    }
+    .brand-sub { font-size: 13px; color: var(--text-muted); margin: 0 0 22px; }
+    .nav-list { display: flex; flex-direction: column; gap: 6px; }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.65); }
+    .nav-btn.active {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .nav-num { font-size: 11.5px; font-weight: 700; color: var(--text-muted); width: 20px; }
+    .nav-btn.active .nav-num { color: var(--accent); }
+
+    .main {
+      flex: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 44px 72px;
+    }
+    .chapter { display: none; }
+    .chapter.active { display: block; }
+    .ch-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 34px;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: #1a1510;
+    }
+    .ch-lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      margin: 0 0 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 22px;
+      margin: 30px 0 12px;
+      color: #241c15;
+    }
+    h3 { font-size: 15.5px; font-weight: 600; margin: 20px 0 8px; color: #362a20; }
+    p { margin: 0 0 12px; font-size: 14.5px; }
+    ul { margin: 0 0 14px; padding-left: 20px; font-size: 14.5px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: #efeae1;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #4b2c15;
+    }
+    pre {
+      background: var(--bg-code);
+      color: #f3ede4;
+      padding: 16px 18px;
+      border-radius: 9px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin: 12px 0 18px;
+      border: 1px solid #3a322a;
+    }
+    pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+    .math-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 18px;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .math-caption {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: left;
+    }
+    .katex-display { margin: 0.45em 0 !important; }
+    .callout {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 16px;
+    }
+    .kpi-val {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+    .kpi-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin: 12px 0 20px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      background: #f5efe6;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+      color: #3d3126;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f0e9dd;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .tag-ok {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .link-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -8px 0 20px;
+      font-size: 12.5px;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f5efe6;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .link-pill:hover { background: var(--accent-soft); text-decoration: none; }
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px;
+      margin: 12px 0 22px;
+    }
+    .chart-svg { width: 100%; height: auto; display: block; }
+    .media-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0 22px;
+    }
+    .media-card video, .media-card img {
+      width: 100%;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .media-cap { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+    .img-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0 22px; }
+    .ch-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .pager-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pager-btn:hover { background: var(--accent-soft); }
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 16px; }
+      .nav-list { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+      .nav-btn { white-space: nowrap; width: auto; }
+      .main { padding: 24px 18px 56px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .img-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="badge">TACA TECHNICAL REPORT</div>
+      <div class="brand-title">Taca Recommendation</div>
+      <div class="brand-sub">Báo cáo kỹ thuật • 5 Chương</div>
+      <nav class="nav-list" id="navList">
+        <button class="nav-btn active" data-target="1"><span class="nav-num">01</span>Kiến trúc &amp; Thuật toán</button>
+        <button class="nav-btn" data-target="2"><span class="nav-num">02</span>Dữ liệu, Format &amp; Huấn luyện</button>
+        <button class="nav-btn" data-target="3"><span class="nav-num">03</span>Giả định &amp; Thực nghiệm</button>
+        <button class="nav-btn" data-target="4"><span class="nav-num">04</span>Kết quả &amp; Thống kê</button>
+        <button class="nav-btn" data-target="5"><span class="nav-num">05</span>Phụ lục Bằng chứng</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+
+      <!-- ==================== CHƯƠNG 1 ==================== -->
+      <article class="chapter active" data-ch="1">
+        <div class="ch-kicker">Chương 1</div>
+        <h1>Kiến Trúc Hệ Thống &amp; Thuật Toán</h1>
+        <p class="ch-lead">Phân tích chi tiết đường ống gợi ý 4 tầng thời gian thực (Retrieval → Feature Assembly → ONNX Reranking → Decision Policy), cơ sở toán học của từng thuật toán và cơ chế xử lý Cold-Start 3 lớp.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-val">4 Tầng</div><div class="kpi-lbl">Pipeline thời gian thực</div></div>
+          <div class="kpi"><div class="kpi-val">384-dim</div><div class="kpi-lbl">Vector HNSW Cosine</div></div>
+          <div class="kpi"><div class="kpi-val">16 Features</div><div class="kpi-lbl">Đồng nhất Online/Offline</div></div>
+          <div class="kpi"><div class="kpi-val">262,1 KB</div><div class="kpi-lbl">LightGBM ONNX opset 15</div></div>
+        </div>
+
+        <h2>1.1 Kiến trúc đường ống 4 tầng</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tầng</th><th>Thành phần &amp; Công nghệ</th><th>Độ phức tạp / Quy mô</th><th>Mã nguồn</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Retrieval</strong></td>
+                <td>Truy hồi đa kênh: HNSW Vector Search (Elasticsearch), Trending (Redis ZSET), Co-occurrence, Onboarding Preferences</td>
+                <td>$O(\log N)$ — lấy $k = 150$ từ <code>num_candidates = 300</code></td>
+                <td><a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/app/pipeline/orchestrator.py" target="_blank">orchestrator.py</a></td>
+              </tr>
+              <tr>
+                <td><strong>2. Feature Assembly</strong></td>
+                <td>Lọc tồn kho Bitmap $O(1)$, loại trừ đã mua/giỏ hàng, ghép 16 đặc trưng chuẩn <code>float32[M, 16]</code></td>
+                <td>$O(M)$ với $M \le 150$ ứng viên</td>
+                <td><a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/app/ml/features.py" target="_blank">features.py</a></td>
+              </tr>
+              <tr>
+                <td><strong>3. ML Reranking</strong></td>
+                <td>Suy luận hàng loạt bằng <code>onnxruntime</code> CPU trên mô hình LightGBM (<code>lgbm_colab_v1</code>) + trọng số cá nhân hóa tức thời</td>
+                <td>$O(M \cdot T \cdot D)$ (~2–4 ms cho 150 SKU)</td>
+                <td><a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/app/ml/model_loader.py" target="_blank">model_loader.py</a></td>
+              </tr>
+              <tr>
+                <td><strong>4. Decision &amp; Policy</strong></td>
+                <td>Thompson Sampling Beta-Bernoulli Bandit (15% khám phá) + Greedy Diversity chặn lặp ngành hàng/shop</td>
+                <td>$O(M \log M)$ — giữ <code>max_cat = 4</code>, <code>max_shop = 2</code></td>
+                <td><a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/app/pipeline/decision.py" target="_blank">decision.py</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>1.2 Tầng 1 — Truy hồi Đa kênh &amp; Tìm kiếm Vector HNSW</h2>
+        <p>Mỗi sản phẩm được biểu diễn bằng vector ngữ nghĩa <strong>384 chiều</strong> lưu trên Elasticsearch (<code>taca_rec_items_v1</code>) sử dụng đồ thị phân tầng <strong>HNSW</strong> (<code>m = 16</code>, <code>ef_construction = 100</code>). Logic truy hồi kết hợp 4 kênh song song:</p>
+        <ul>
+          <li><strong>Vector Semantic (HNSW):</strong> so khớp độ tương đồng Cosine giữa vector phiên hiện tại và danh mục với độ phức tạp $O(\log N)$, lấy $k = 150$ ứng viên từ tập <code>num_candidates = 300</code>.</li>
+          <li><strong>Trending &amp; Co-occurrence (Redis):</strong> bổ sung sản phẩm đang bán chạy toàn sàn/theo ngành hàng và các cặp sản phẩm thường được mua chung.</li>
+          <li><strong>Onboarding Preferences:</strong> ưu tiên trực tiếp các danh mục người dùng mới vừa chọn ở lần đăng nhập đầu tiên.</li>
+        </ul>
+
+        <h2>1.3 Tầng 3 — Xếp hạng LightGBM ONNX &amp; Cá nhân hóa tức thời</h2>
+        <p>Mô hình <strong>LightGBM</strong> (120 cây quyết định, đóng gói ONNX 262,1 KB) chấm điểm xác suất tương tác $\hat{p}_i$ cho từng ứng viên dựa trên 16 đặc trưng, đánh giá chất lượng xếp hạng bằng <strong>ROC-AUC</strong> và <strong>NDCG@10</strong>.</p>
+        <div class="callout">
+          <strong>Logic kết hợp tín hiệu tức thời trong phiên (dưới 60 ms sau 1 click):</strong><br/>
+          Điểm xếp hạng cuối $= \text{Điểm mô hình ONNX} \times \text{Hệ số ưu tiên phiên}$, trong đó hệ số ưu tiên cộng thêm trọng số khi:<br/>
+          • Cùng ngành hàng với sản phẩm vừa click gần nhất (<strong>+0,65</strong>).<br/>
+          • Khớp ngành hàng yêu thích trong hồ sơ Redis hoặc Onboarding (<strong>tối đa +0,60</strong>).<br/>
+          • Độ tương đồng ngữ nghĩa với phiên đạt ngưỡng $\ge 0{,}35$ (<strong>tối đa +0,55</strong>).
+        </div>
+
+        <h2>1.4 Tầng 4 — Khám phá Bandit &amp; Đa dạng hóa Danh sách</h2>
+        <ul>
+          <li><strong>Cân bằng khai thác – khám phá (85% / 15%):</strong> 85% vị trí ưu tiên sản phẩm điểm cao nhất; 15% vị trí dành cho thuật toán <strong>Thompson Sampling</strong> dựa trên lịch sử hiển thị và click của từng SKU (<code>rec:bandit:arm:{sku_id}</code>) để sản phẩm mới luôn có cơ hội tiếp cận người dùng.</li>
+          <li><strong>Chống "bong bóng lọc" (Greedy Diversity):</strong> duyệt lần lượt từ điểm cao xuống thấp và chỉ chấp nhận thêm sản phẩm khi vẫn giữ đúng 2 quy tắc: tối đa <strong>4 sản phẩm cùng danh mục</strong> và tối đa <strong>2 sản phẩm cùng shop</strong> trong một danh sách trả về.</li>
+        </ul>
+
+        <h2>1.5 Chiến lược xử lý Cold-Start 3 lớp</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lớp người dùng</th><th>Cơ chế xử lý</th><th>Thời điểm cá nhân hóa</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Lớp 1: Khách vãng lai (Guest)</strong></td><td>Trending toàn sàn + 15% Thompson Bandit theo <code>X-Device-ID</code></td><td>Ngay sau click đầu tiên ($< 60\text{ ms}$)</td></tr>
+              <tr><td><strong>Lớp 2: Đăng ký mới (đã xem trước đó)</strong></td><td>Tự động nối lịch sử ẩn danh (<code>POST /api/v1/telemetry/identity/stitch</code>)</td><td>Tức thì khi hoàn tất đăng nhập</td></tr>
+              <tr><td><strong>Lớp 3: Đăng ký mới (chưa xem gì)</strong></td><td>Popup chọn 1–5 danh mục (có nút Bỏ qua) $\rightarrow$ kênh <code>ONBOARDING_PREF</code></td><td>Giây thứ 0 ngay sau khi lưu</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ch-footer">
+          <span></span>
+          <button class="pager-btn" data-go="2">Chương 2: Dữ liệu, Format &amp; Huấn luyện →</button>
+        </div>
+      </article>
+
+      <!-- ==================== CHƯƠNG 2 ==================== -->
+      <article class="chapter" data-ch="2">
+        <div class="ch-kicker">Chương 2</div>
+        <h1>Dữ Liệu, Format &amp; Quy Trình Huấn Luyện</h1>
+        <p class="ch-lead">Đặc tả đầy đủ nguồn dữ liệu huấn luyện, cấu trúc 16 đặc trưng, chuẩn format JSON/Schema của Elasticsearch – Telemetry – Redis, điều kiện kiểm duyệt dữ liệu và liên kết tải trực tiếp các tập dữ liệu gốc.</p>
+
+        <h2>2.1 Danh mục Nguồn Dữ liệu &amp; Liên kết Trực tiếp</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tài nguyên / Tập dữ liệu</th><th>Định dạng</th><th>Quy mô / Vai trò</th><th>Liên kết trực tiếp</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Mẫu dữ liệu huấn luyện LightGBM</strong></td>
+                <td><code>CSV</code></td>
+                <td>200 dòng trích trực tiếp từ tập $N = 25.000$ mẫu (16 cột đặc trưng + nhãn <code>label_y</code>)</td>
+                <td><a href="sample_training_dataset_200rows.csv" target="_blank">Xem / Tải CSV</a></td>
+              </tr>
+              <tr>
+                <td><strong>Bản ghi sản phẩm Elasticsearch mẫu</strong></td>
+                <td><code>JSON</code></td>
+                <td>Document thật trích từ <code>taca_rec_items_v1</code> kèm đầy đủ vector 384 chiều</td>
+                <td><a href="sample_es_catalog_doc.json" target="_blank">Xem JSON mẫu</a></td>
+              </tr>
+              <tr>
+                <td><strong>Notebook huấn luyện Colab</strong></td>
+                <td><code>IPYNB</code></td>
+                <td>Sinh tập 25.000 mẫu, huấn luyện LightGBM, đánh giá AUC/NDCG, xuất ONNX</td>
+                <td><a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/notebooks/train_lgbm_onnx.ipynb" target="_blank">GitHub Notebook</a></td>
+              </tr>
+              <tr>
+                <td><strong>Bộ trích xuất đặc trưng dùng chung</strong></td>
+                <td><code>Python</code></td>
+                <td>Định nghĩa duy nhất 16 đặc trưng cho cả Online Serving và Offline Training</td>
+                <td><a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/app/ml/features.py" target="_blank">app/ml/features.py</a></td>
+              </tr>
+              <tr>
+                <td><strong>Worker huấn luyện định kỳ</strong></td>
+                <td><code>Python</code></td>
+                <td>Rolling Retrain tự động và xuất bản mô hình ONNX mới</td>
+                <td><a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/app/workers/trainer_worker.py" target="_blank">trainer_worker.py</a></td>
+              </tr>
+              <tr>
+                <td><strong>Schema Index Elasticsearch HNSW</strong></td>
+                <td><code>Python</code></td>
+                <td>Khai báo mapping <code>taca_rec_items_v1</code> (<code>dense_vector</code> 384d, <code>m=16</code>)</td>
+                <td><a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/scripts/init_es_index.py" target="_blank">init_es_index.py</a></td>
+              </tr>
+              <tr>
+                <td><strong>Dữ liệu đo Benchmark toàn diện</strong></td>
+                <td><code>JSON</code></td>
+                <td>Kết quả thô A1 (20.000 SKU), B1 (5.000 User), B2 (Concurrency), C1–C5</td>
+                <td><a href="full_benchmark_suite.json" target="_blank">Tải JSON A1–C5</a></td>
+              </tr>
+              <tr>
+                <td><strong>Dữ liệu mô phỏng 1 năm (365 ngày)</strong></td>
+                <td><code>JSON</code></td>
+                <td>1.095.000 lượt đánh giá, 20 chu kỳ retrain (Baseline vs Static v1 vs Rolling AI)</td>
+                <td><a href="one_year_time_travel.json" target="_blank">Tải JSON C6</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Minh bạch nguồn gốc dữ liệu:</strong> Vì sàn Taca đang ở giai đoạn khởi tạo (chưa có sẵn log lịch sử 25.000 đơn hàng ngoài production), tập huấn luyện khởi tạo ($N = 25.000$), kịch bản mở rộng $20.000$ SKU / $5.000$ user và mô phỏng 1 năm được <strong>sinh mô phỏng có kiểm soát</strong> theo phân phối thương mại điện tử Việt Nam. Ngược lại, danh mục $203$ SKU tiếng Việt, chỉ mục Elasticsearch thật, luồng Telemetry/Onboarding và toàn bộ chỉ số Latency/RAM/CPU đều <strong>đo trực tiếp trên hệ thống Docker đang chạy</strong>.
+        </div>
+
+        <h2>2.2 Quy trình Xử lý Dữ liệu (Data Processing Pipeline — 5 Bước)</h2>
+        <p>Toàn bộ dữ liệu sản phẩm, tồn kho, đơn hàng và hành vi phiên đều đi qua đường ống xử lý chuẩn hóa 5 bước tại <a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/app/workers/consumers.py" target="_blank">app/workers/consumers.py</a> và <a href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/app/api/v1/telemetry.py" target="_blank">app/api/v1/telemetry.py</a> trước khi vào kho đặc trưng và mô hình:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bước</th><th>Giai đoạn xử lý</th><th>Quy tắc xử lý kỹ thuật</th><th>Đầu ra / Lưu trữ</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td><strong>Tiếp nhận &amp; Lọc trùng</strong><br/>(Ingestion &amp; Dedup)</td>
+                <td>Nhận 4 luồng (Catalog, Inventory, Order, Telemetry API). Kiểm tra trường bắt buộc (<code>event_id</code>, <code>sku_id</code>); sự kiện lỗi đẩy vào <strong>DLQ</strong> (<code>recommendation.events.dlq.v1</code>). Giới hạn <code>50 events/batch</code>, <code>120 req/phút</code>. Khử trùng lặp nguyên tử 24h qua <code>SET rec:dedup:evt:{id} 1 NX EX 86400</code>.</td>
+                <td>Luồng sự kiện sạch, đảm bảo Idempotency $100\%$</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td><strong>Làm sạch &amp; Chuẩn hóa</strong><br/>(Cleaning &amp; Stock Mask)</td>
+                <td>Tính tự động tỷ lệ giảm giá khi thiếu, chuẩn hóa trạng thái <code>UPPERCASE</code>, điền khuyết an toàn (<code>rating_avg = 4.5</code>, <code>cvr_7d = 0.02</code>, <code>ctr_7d = 0.05</code>). Cập nhật tồn kho nhị phân <code>in_stock = (available_qty &ge; 1)</code> vào Redis Bitmap $O(1)$.</td>
+                <td><code>rec:item:feat:{sku}</code>, <code>rec:stock:bitmap</code></td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td><strong>Vector hóa &amp; Tích lũy</strong><br/>(Embedding &amp; Aggregation)</td>
+                <td>Ghép <code>title + category + brand + attrs</code> $\rightarrow$ nhúng 384 chiều chuẩn hóa $L_2$ (<code>MiniLM-L12-v2</code> / hash fallback Unicode tiếng Việt). Từ Order Event: cập nhật lũy tiến AOV, sinh mọi cặp tổ hợp $\binom{m}{2}$ sản phẩm mua chung (<code>+2.0</code>, Top 50), cộng thưởng Bandit ($\alpha_i \leftarrow \alpha_i + 1$) và nối lịch sử ẩn danh (<code>identity/stitch</code>).</td>
+                <td>Elasticsearch <code>taca_rec_items_v1</code>, <code>rec:cooccur:*</code>, <code>rec:user:profile:*</code></td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td><strong>Kỹ thuật Đặc trưng</strong><br/>(Feature Engineering)</td>
+                <td>Dùng chung hàm <code>build_feature_vector()</code> tại <code>app/ml/features.py</code> để ghép vector <code>float32[M, 16]</code>: tính tỷ lệ giá theo AOV, mã hóa vị trí (<code>HOME=0, PDP=1, CART=2</code>), chia khung giờ 4 tiếng và cắt ngưỡng biên (<code>clip</code>).</td>
+                <td>Ma trận <code>float32[M, 16]</code> đồng nhất Online/Offline</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td><strong>Chia tập &amp; Huấn luyện</strong><br/>(Split, Train &amp; Hot-Reload)</td>
+                <td>Chia tập <strong>80% Train / 20% Validation</strong> (<code>seed = 42</code>), kiểm tra cân bằng nhãn, huấn luyện LightGBM, xuất <code>ONNX opset 15</code>, đối chiếu suy luận trên <code>onnxruntime</code> và nạp nóng không gián đoạn.</td>
+                <td><code>lgbm_ranker_int8.onnx</code> (262,1 KB)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>Nguyên tắc xử lý lũy tiến:</strong> Tỷ lệ giảm giá được tự động tính từ giá gốc và giá bán nếu nguồn gửi thiếu; giá trị đơn trung bình (AOV) của người dùng được cập nhật cộng dồn ngay mỗi khi có đơn mới mà không phải quét lại toàn bộ lịch sử cũ.
+        </div>
+
+        <h2>2.3 Đặc tả Tập Dữ liệu Huấn luyện &amp; 16 Đặc trưng</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-val">25.000</div><div class="kpi-lbl">Tổng mẫu ($20\text{k}$ Train / $5\text{k}$ Val)</div></div>
+          <div class="kpi"><div class="kpi-val">45,34%</div><div class="kpi-lbl">Tỷ lệ nhãn dương ($11.335 / 25.000$)</div></div>
+          <div class="kpi"><div class="kpi-val">328.174 đ</div><div class="kpi-lbl">AOV trung vị người dùng</div></div>
+          <div class="kpi"><div class="kpi-val">4,25%</div><div class="kpi-lbl">Tỷ lệ chuyển đổi TB (CVR 7d)</div></div>
+        </div>
+
+        <p>Tập huấn luyện khởi tạo được chia theo tỷ lệ <strong>80% Train / 20% Validation</strong> (<code>seed = 42</code>) ở định dạng ma trận <code>float32[N, 16]</code>. Nhãn nhị phân <code>label_y</code> (1 = có tương tác, 0 = bỏ qua) được gắn theo logic hành vi thực tế: xác suất tương tác tăng khi sản phẩm khớp ngữ nghĩa phiên, thuộc danh mục/shop quen thuộc, có đánh giá cao, mức giảm giá tốt và nằm gần tầm giá AOV của người dùng (kèm nhiễu ngẫu nhiên để tránh dữ liệu quá lý tưởng). Kết quả đo đạt <strong>45,34% nhãn dương</strong> (11.335 / 25.000 mẫu), đủ cân bằng cho bước khởi tạo trước khi chuyển sang học trên log thật qua Rolling Retrain.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Tên cột đặc trưng</th><th>Nhóm</th><th>Kiểu</th><th>Phân phối sinh / Nguồn Online</th><th>Miền giá trị / Clip</th><th>Mặc định Cold-Start</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><code>user_avg_order_value</code></td><td>User</td><td><code>float32</code></td><td>$\operatorname{LogNormal}(12.7, 0.5)$ / Redis profile</td><td>$(0, +\infty)$ VNĐ</td><td><code>350000.0</code></td></tr>
+              <tr><td>2</td><td><code>user_price_sensitivity</code></td><td>User</td><td><code>float32</code></td><td>$\mathcal{U}(0.1, 0.9)$ / Redis profile</td><td>$[0.0, 1.0]$</td><td><code>0.5</code></td></tr>
+              <tr><td>3</td><td><code>user_total_orders_90d</code></td><td>User</td><td><code>float32</code></td><td>$\operatorname{Poisson}(\lambda = 4.0)$ / Order history</td><td>$\mathbb{Z}_{\ge 0}$</td><td><code>0.0</code></td></tr>
+              <tr><td>4</td><td><code>user_top_cat_affinity</code></td><td>User</td><td><code>float32</code></td><td>$\operatorname{Beta}(1.5, 3.0)$ / <code>top_categories_json</code></td><td>$[0.0, 1.0]$</td><td><code>0.0</code></td></tr>
+              <tr><td>5</td><td><code>item_price_vnd</code></td><td>Item</td><td><code>float32</code></td><td>$\operatorname{LogNormal}(12.6, 0.6)$ / ES &amp; Redis</td><td>$\ge 0$ VNĐ</td><td><code>0.0</code></td></tr>
+              <tr><td>6</td><td><code>item_discount_pct</code></td><td>Item</td><td><code>float32</code></td><td>Rời rạc $\{0,5,10,15,20,30,40\}$</td><td>$[0, 100]\%$</td><td><code>0.0</code></td></tr>
+              <tr><td>7</td><td><code>item_rating_avg</code></td><td>Item</td><td><code>float32</code></td><td>$\mathcal{N}(4.5, 0.4^2)$</td><td>Clip $[2.0, 5.0]$</td><td><code>4.5</code></td></tr>
+              <tr><td>8</td><td><code>item_cvr_7d</code></td><td>Item</td><td><code>float32</code></td><td>$\operatorname{Beta}(2.0, 45.0)$</td><td>Clip $[0.002, 0.25]$</td><td><code>0.02</code></td></tr>
+              <tr><td>9</td><td><code>cosine_sim_session</code></td><td>Interaction</td><td><code>float32</code></td><td>$\operatorname{Beta}(2.5, 2.5)$ / ES HNSW score</td><td>Clip $[0.0, 1.0]$</td><td><code>0.0</code></td></tr>
+              <tr><td>10</td><td><code>price_ratio_to_user_avg</code></td><td>Interaction</td><td><code>float32</code></td><td>$\text{price} / \max(\text{AOV}, 1)$</td><td>Clip $[0.1, 10.0]$ trong logit</td><td>Tính động</td></tr>
+              <tr><td>11</td><td><code>same_category_as_last_click</code></td><td>Interaction</td><td><code>float32</code></td><td>$\operatorname{Bernoulli}(0.35)$ / Session event</td><td>$\{0.0, 1.0\}$</td><td><code>0.0</code></td></tr>
+              <tr><td>12</td><td><code>co_occur_score</code></td><td>Interaction</td><td><code>float32</code></td><td>$\operatorname{Exp}(\text{scale}=1.5)$ / Redis ZSET</td><td>$[0.0, +\infty)$</td><td><code>0.0</code></td></tr>
+              <tr><td>13</td><td><code>shop_affinity_score</code></td><td>Interaction</td><td><code>float32</code></td><td>$\operatorname{Beta}(1.2, 4.0)$ / User-Shop history</td><td>$[0.0, 1.0]$</td><td><code>0.0</code></td></tr>
+              <tr><td>14</td><td><code>placement_id</code></td><td>Context</td><td><code>float32</code></td><td><code>HOME: 0</code> (50%), <code>PDP: 1</code> (35%), <code>CART: 2</code> (15%)</td><td>$\{0, 1, 2\}$</td><td><code>0.0</code> (HOME)</td></tr>
+              <tr><td>15</td><td><code>hour_of_day_bucket</code></td><td>Context</td><td><code>float32</code></td><td>$\lfloor \text{hour}_{\text{UTC}} / 4 \rfloor$</td><td>$\{0, 1, 2, 3, 4, 5\}$</td><td><code>3.0</code> (12h UTC)</td></tr>
+              <tr><td>16</td><td><code>is_weekend</code></td><td>Context</td><td><code>float32</code></td><td>$\operatorname{Bernoulli}(2/7)$</td><td>$\{0.0, 1.0\}$</td><td><code>0.0</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2.4 Đặc tả Format Dữ liệu (Inline JSON &amp; Schema)</h2>
+
+        <h3>A. Bản ghi Sản phẩm trong Elasticsearch (<code>taca_rec_items_v1</code>)</h3>
+        <p>Chỉ mục sử dụng <code>dense_vector</code> 384 chiều (<code>similarity: "cosine"</code>, <code>index_options: { type: "hnsw", m: 16, ef_construction: 100 }</code>). Vector được tạo bằng <code>sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2</code> (fallback sang deterministic token-hash 384 chiều chuẩn hóa $L_2$ khi chạy môi trường không GPU). Dưới đây là 1 bản ghi thật trích từ chỉ mục đang chạy:</p>
+        <pre><code>{
+  "sku_id": "sku-seed-cat-fashion-men-013",
+  "product_id": "seed-cat-fashion-men-013",
+  "shop_id": "shop-cat-fashion-men-2",
+  "category_id": "cat-fashion-men",
+  "title": "Áo Len Cổ Lọ Nam Giữ Nhiệt Canifa",
+  "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80",
+  "price_vnd": 429000,
+  "original_price_vnd": 504705,
+  "discount_pct": 15,
+  "rating_avg": 4.5,
+  "in_stock": true,
+  "status": "ACTIVE",
+  "embedding": [
+    0,
+    0,
+    0,
+    0,
+    "... (384 dims, L2-normalized float32)"
+  ],
+  "updated_at": "2027-01-01T08:49:50.090128+00:00"
+}</code></pre>
+
+        <h3>B. Payload HTTP API Sự kiện Hành vi &amp; Sở thích Onboarding</h3>
+        <p>Các API thu thập tín hiệu thời gian thực (giới hạn <code>1–50 events/batch</code>, rate-limit <code>120 req/phút/actor</code>, khử trùng lặp 24 giờ theo <code>event_id</code>):</p>
+        <pre><code>// 1. POST /api/v1/telemetry/events  (HTTP 202 Accepted)
+{
+  "events": [
+    {
+      "event_id": "evt_9f8a2c1e-7712",
+      "event_type": "CLICK",            // IMPRESSION | VIEW_PDP | CLICK | DWELL | ADD_TO_CART | SKIP
+      "sku_id": "sku-seed-cat-kitchen-004",
+      "product_id": "seed-cat-kitchen-004",
+      "category_id": "cat-kitchen",
+      "shop_id": "shop-cat-kitchen-1",
+      "placement": "HOME",              // HOME | PDP | CART
+      "rank_position": 2,
+      "dwell_time_sec": 18.4,
+      "occurred_at": "2027-01-01T08:30:12Z"
+    }
+  ]
+}
+
+// 2. POST /api/v1/telemetry/preferences  (Lưu sở thích đăng nhập lần đầu)
+{
+  "preferred_categories": ["cat-kitchen", "cat-electronics", "cat-audio"],
+  "skipped": false
+}
+
+// 3. POST /api/v1/telemetry/identity/stitch  (Nối lịch sử ẩn danh X-Device-ID → user_id)
+// Header: Authorization: Bearer &lt;JWT&gt;, X-Device-ID: &lt;anon_device_uuid&gt;</code></pre>
+
+        <h3>C. Schema Kho Đặc trưng Thời gian thực trên Redis (Online Feature Store)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mẫu Key Redis</th><th>Kiểu dữ liệu</th><th>TTL</th><th>Mục đích sử dụng</th></tr></thead>
+            <tbody>
+              <tr><td><code>rec:stock:bitmap</code></td><td><code>BITMAP</code></td><td>Không hết hạn</td><td>Mặt nạ tồn kho thời gian thực $O(1)$ cho mọi SKU (<code>bit = 1</code>: còn hàng)</td></tr>
+              <tr><td><code>rec:sku:bit:{sku_id}</code></td><td><code>STRING</code></td><td>30 ngày</td><td>Ánh xạ <code>sku_id</code> sang vị trí offset trong <code>rec:stock:bitmap</code></td></tr>
+              <tr><td><code>rec:user:profile:{user_id}</code></td><td><code>HASH</code></td><td>30 ngày</td><td>Lưu AOV, <code>price_sensitivity</code>, <code>total_orders_90d</code>, <code>top_categories_json</code></td></tr>
+              <tr><td><code>rec:user:bought:{user_id}</code></td><td><code>SET</code></td><td>30 ngày</td><td>Danh sách SKU đã mua để loại trừ khỏi gợi ý</td></tr>
+              <tr><td><code>rec:item:feat:{sku_id}</code></td><td><code>HASH</code></td><td>14 ngày</td><td>Đặc trưng sản phẩm phục vụ ghép vector 16 chiều (<code>price_vnd</code>, <code>cvr_7d</code>, ...)</td></tr>
+              <tr><td><code>rec:cooccur:{sku_id}</code></td><td><code>ZSET</code> (Top 50)</td><td>14 ngày</td><td>Điểm đồng xuất hiện giữa các cặp sản phẩm xem/mua chung</td></tr>
+              <tr><td><code>rec:trending:{scope}</code></td><td><code>ZSET</code></td><td>24 giờ</td><td>Bảng xếp hạng sản phẩm xu hướng toàn sàn hoặc theo danh mục</td></tr>
+              <tr><td><code>rec:bandit:arm:{sku_id}</code></td><td><code>HASH</code></td><td>14 ngày</td><td>Tham số $(\alpha, \beta)$ cho thuật toán Thompson Sampling</td></tr>
+              <tr><td><code>rec:dedup:evt:{event_id}</code></td><td><code>STRING</code></td><td>24 giờ</td><td>Khử trùng lặp sự kiện (Idempotency)</td></tr>
+              <tr><td><code>rec:rl:{actor}:{minute}</code></td><td><code>STRING</code></td><td>65 giây</td><td>Giới hạn tốc độ gửi telemetry (tối đa 120 req/phút)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2.5 Điều kiện Dữ liệu, Siêu tham số &amp; Cổng Kiểm duyệt (Quality Gates)</h2>
+        <div class="callout">
+          <strong>1. Điều kiện sản phẩm đủ chuẩn gợi ý (Catalog Eligibility):</strong> Chỉ các SKU có <code>status = "ACTIVE"</code>, <code>in_stock = true</code> (đối chiếu qua <code>rec:stock:bitmap</code>), đủ thông tin giá/danh mục/shop và có vector 384d chuẩn hóa $L_2$ mới được phép trả về.<br/>
+          <strong>2. Cam kết đồng nhất Online/Offline (Zero Training-Serving Skew):</strong> Cả đường ống huấn luyện và đường ống suy luận trực tuyến dùng chung đúng thứ tự 16 đặc trưng và quy tắc điền khuyết tại <code>app/ml/features.py</code>.<br/>
+          <strong>3. Cổng kiểm duyệt xuất bản mô hình (Promotion Gate):</strong> Bản xuất ONNX chỉ được kích hoạt khi đạt <code>opset 15</code>, kích thước $&lt; 1\text{ MB}$, suy luận khớp trên <code>onnxruntime</code> (<code>CPUExecutionProvider</code>), và vượt ngưỡng kiểm định <code>ROC-AUC</code> / <code>NDCG@10</code>.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tham số / Tiêu chuẩn</th><th>Giá trị cấu hình</th><th>Kết quả kiểm định (<code>lgbm_colab_v1</code>)</th></tr></thead>
+            <tbody>
+              <tr><td>Thuật toán &amp; Hàm mục tiêu</td><td><code>LGBMClassifier(objective="binary")</code></td><td>Hội tụ ổn định sau 120 vòng lặp</td></tr>
+              <tr><td>Siêu tham số cây</td><td><code>n_estimators = 120</code>, <code>learning_rate = 0.05</code>, <code>num_leaves = 31</code></td><td>Không overfitting trên tập Validation 5.000 mẫu</td></tr>
+              <tr><td>Chuẩn đóng gói suy luận</td><td><code>ONNX opset 15</code>, Input <code>FloatTensorType([None, 16])</code></td><td>Kích thước <strong>262,1 KB</strong> (tải nóng không gián đoạn)</td></tr>
+              <tr><td>Chất lượng phân loại &amp; Xếp hạng</td><td>Đo trên tập Validation ($N_{\text{val}} = 5.000$)</td><td><strong>ROC-AUC = 0,7023</strong> • <strong>NDCG@10 = 0,9149</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ch-footer">
+          <button class="pager-btn" data-go="1">← Chương 1: Kiến trúc &amp; Thuật toán</button>
+          <button class="pager-btn" data-go="3">Chương 3: Giả định &amp; Thực nghiệm →</button>
+        </div>
+      </article>
+
+      <!-- ==================== CHƯƠNG 3 ==================== -->
+      <article class="chapter" data-ch="3">
+        <div class="ch-kicker">Chương 3</div>
+        <h1>Giả Định &amp; Kế Hoạch Thực Nghiệm</h1>
+        <p class="ch-lead">Các giả định mô hình hóa, cấu hình hạ tầng đo thực tế, nguyên tắc cô lập dữ liệu kiểm thử và ma trận kịch bản A1–C6.</p>
+
+        <h2>3.1 Giả định cốt lõi</h2>
+        <div class="callout">
+          <strong>1. Tín hiệu ngắn hạn:</strong> Click và xem chi tiết trong phiên phản ánh ý định mua hiện tại mạnh nhất.<br/>
+          <strong>2. Biến động thị hiếu (Concept Drift):</strong> Sở thích người dùng dịch chuyển theo mùa/chiến dịch; mô hình tĩnh sẽ suy giảm CTR nếu không huấn luyện lại định kỳ.<br/>
+          <strong>3. Cân bằng khai thác – khám phá:</strong> Giữ 85% khai thác sở thích hiện tại và 15% khám phá sản phẩm mới để tối ưu doanh thu dài hạn.
+        </div>
+
+        <h2>3.2 Hạ tầng đo thực tế &amp; Nguyên tắc cô lập dữ liệu</h2>
+        <ul>
+          <li><strong>Luồng lưu lượng thật:</strong> Toàn bộ kịch bản tải gọi trực tiếp qua <strong>Kong Gateway (<code>:8888</code>)</strong> $\rightarrow$ <code>recommendation-service</code> (1 worker Uvicorn) $\rightarrow$ Elasticsearch HNSW + Redis + MySQL.</li>
+          <li><strong>Cô lập &amp; Dọn sạch dữ liệu:</strong> Mọi bản ghi tổng hợp cho bài đo 20.000 SKU và 5.000 User đều gắn tiền tố <code>scale-sku-*</code> / <code>scale-user-*</code> và được xóa sạch tự động ngay sau mỗi mức tải, giữ nguyên danh mục thật 203 SKU trên giao diện sàn.</li>
+        </ul>
+
+        <h2>3.3 Ma trận kịch bản kiểm thử đã thực thi</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mã</th><th>Nhóm kiểm thử</th><th>Quy mô &amp; Điều kiện thực thi</th><th>Chỉ số đo chính</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A1</strong></td><td>Mở rộng danh mục SKU</td><td>Tăng dần $203 \rightarrow 1.000 \rightarrow 5.000 \rightarrow 10.000 \rightarrow 20.000$ SKU trên ES HNSW + Redis</td><td>Avg, p50, p95, p99 latency; ES &amp; Redis RAM</td></tr>
+              <tr><td><strong>B1</strong></td><td>Mở rộng người dùng Redis</td><td>Tăng dần $10 \rightarrow 100 \rightarrow 1.000 \rightarrow 5.000$ user ($60.000$ sự kiện)</td><td>Redis RAM/user, latency truy vấn hồ sơ</td></tr>
+              <tr><td><strong>B2</strong></td><td>Chịu tải đồng thời (Stress)</td><td>$c \in \{1, 10, 25, 50, 100\}$ kết nối song song qua Kong ($1.160$ requests)</td><td>Throughput (req/s), p95/p99, Error Rate, CPU/RAM</td></tr>
+              <tr><td><strong>C1</strong></td><td>Cold-Start 3 lớp</td><td>Guest chưa đăng nhập &amp; tài khoản mới chọn 3 danh mục Onboarding</td><td>Độ đa dạng Top-6, tỷ lệ khớp ở giây thứ 0</td></tr>
+              <tr><td><strong>C2</strong></td><td>Lọc hết hàng (Stock Mask)</td><td>Ẩn tồn kho 5/10 SKU top trending qua Redis Bitmap</td><td>Tỷ lệ rò rỉ sản phẩm hết hàng (yêu cầu $0\%$)</td></tr>
+              <tr><td><strong>C3</strong></td><td>Đa vị trí hiển thị</td><td>Kiểm tra đồng thời <code>HOME</code>, <code>PDP</code>, <code>CART</code> có loại trừ đã mua/giỏ</td><td>Số SKU rò rỉ ở từng ngữ cảnh</td></tr>
+              <tr><td><strong>C4</strong></td><td>Chống "bong bóng lọc"</td><td>Spam $20+$ click vào cùng 1 shop/danh mục</td><td>Số SP tối đa/danh mục ($\le 4$) &amp; shop ($\le 2$)</td></tr>
+              <tr><td><strong>C5</strong></td><td>Chịu lỗi (Fault Tolerance)</td><td>Danh mục không tồn tại &amp; ngắt kết nối API trên Frontend SDK</td><td>HTTP status, fallback latency, 0% 5xx</td></tr>
+              <tr><td><strong>C6</strong></td><td>Hộp thời gian 1 năm</td><td>Mô phỏng 365 ngày, $1.095.000$ lượt đánh giá, 20 lần retrain</td><td>CTR Rolling AI vs Static v1 vs Baseline</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ch-footer">
+          <button class="pager-btn" data-go="2">← Chương 2: Dữ liệu, Format &amp; Huấn luyện</button>
+          <button class="pager-btn" data-go="4">Chương 4: Kết quả &amp; Thống kê →</button>
+        </div>
+      </article>
+
+      <!-- ==================== CHƯƠNG 4 ==================== -->
+      <article class="chapter" data-ch="4">
+        <div class="ch-kicker">Chương 4</div>
+        <h1>Kết Quả &amp; Bảng Biểu Thống Kê</h1>
+        <p class="ch-lead">Tổng hợp đầy đủ số liệu đo thực tế từ hạ tầng thật cho toàn bộ 9 kịch bản A1–C6, kèm biểu đồ trực quan và liên kết tới dữ liệu JSON gốc.</p>
+
+        <h2>4.1 Kết quả Huấn luyện &amp; Tiến trình 20 Chu kỳ Retrain</h2>
+        <p>Mô hình khởi tạo <code>lgbm_colab_v1</code> được huấn luyện trên Colab ($N = 25.000$ mẫu), sau đó hệ thống tự động thực hiện <strong>20 chu kỳ huấn luyện lại (Rolling Retrain)</strong> từ Ngày 7 đến Ngày 365 trên cửa sổ dữ liệu tích lũy (tăng từ 8.400 lên 90.000 mẫu train).</p>
+        <div class="chart-card"><svg viewBox="0 0 680 220" class="chart-svg"><rect x="0" y="0" width="680" height="220" rx="8" fill="#faf7f2"/><line x1="56" y1="182" x2="656" y2="182" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="186" text-anchor="end" font-size="10" fill="#6b5d4d">0.50</text><line x1="56" y1="138.9090909090909" x2="656" y2="138.9090909090909" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="142.9090909090909" text-anchor="end" font-size="10" fill="#6b5d4d">0.65</text><line x1="56" y1="95.81818181818181" x2="656" y2="95.81818181818181" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="99.81818181818181" text-anchor="end" font-size="10" fill="#6b5d4d">0.80</text><line x1="56" y1="52.727272727272755" x2="656" y2="52.727272727272755" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="56.727272727272755" text-anchor="end" font-size="10" fill="#6b5d4d">0.95</text><line x1="56" y1="38.36363636363637" x2="656" y2="38.36363636363637" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="42.36363636363637" text-anchor="end" font-size="10" fill="#6b5d4d">1.00</text><polyline fill="none" stroke="#15803d" stroke-width="2.4" points="56,141.69563636363637 87.57894736842105,102.71272727272726 119.15789473684211,38.36363636363637 150.73684210526315,106.61963636363637 182.31578947368422,58.300363636363656 213.89473684210526,38.36363636363637 245.4736842105263,38.36363636363637 277.0526315789474,38.36363636363637 308.63157894736844,85.33272727272728 340.2105263157895,129.40036363636364 371.7894736842105,60.8858181818182 403.3684210526316,38.36363636363637 434.9473684210526,38.36363636363637 466.5263157894737,79.15636363636364 498.10526315789474,38.36363636363637 529.6842105263158,38.36363636363637 561.2631578947369,38.36363636363637 592.8421052631579,38.36363636363637 624.421052631579,38.36363636363637 656,38.36363636363637"/><polyline fill="none" stroke="#8b4513" stroke-width="2.4" points="56,125.75200000000002 87.57894736842105,126.09672727272728 119.15789473684211,119.66181818181818 150.73684210526315,121.81636363636365 182.31578947368422,119.2309090909091 213.89473684210526,120.29381818181818 245.4736842105263,117.22 277.0526315789474,116.18581818181819 308.63157894736844,144.68327272727274 340.2105263157895,134.4850909090909 371.7894736842105,119.80545454545454 403.3684210526316,110.67018181818183 434.9473684210526,106.99309090909092 466.5263157894737,107.39527272727271 498.10526315789474,132.6465454545455 529.6842105263158,121.21309090909091 561.2631578947369,115.00800000000001 592.8421052631579,112.19272727272728 624.421052631579,112.45127272727274 656,111.58945454545454"/><circle cx="56" cy="125.75200000000002" r="3.8" fill="#8b4513"/><circle cx="56" cy="141.69563636363637" r="3.8" fill="#15803d"/><text x="56" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 7</text><circle cx="213.89473684210526" cy="120.29381818181818" r="3.8" fill="#8b4513"/><circle cx="213.89473684210526" cy="38.36363636363637" r="3.8" fill="#15803d"/><text x="213.89473684210526" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 120</text><circle cx="371.7894736842105" cy="119.80545454545454" r="3.8" fill="#8b4513"/><circle cx="371.7894736842105" cy="60.8858181818182" r="3.8" fill="#15803d"/><text x="371.7894736842105" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 225</text><circle cx="529.6842105263158" cy="121.21309090909091" r="3.8" fill="#8b4513"/><circle cx="529.6842105263158" cy="38.36363636363637" r="3.8" fill="#15803d"/><text x="529.6842105263158" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 300</text><circle cx="656" cy="111.58945454545454" r="3.8" fill="#8b4513"/><circle cx="656" cy="38.36363636363637" r="3.8" fill="#15803d"/><text x="656" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 365</text><g transform="translate(460, 10)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#8b4513"/><text x="15" y="9" font-size="10.5" fill="#2c241b">ROC-AUC</text><rect x="85" y="0" width="10" height="10" rx="2" fill="#15803d"/><text x="100" y="9" font-size="10.5" fill="#2c241b">NDCG@10</text></g></svg></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mốc mô hình</th><th>Mẫu Train</th><th>Mẫu Val</th><th>ROC-AUC</th><th>NDCG@10</th><th>Kích thước ONNX</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bootstrap Colab (<code>lgbm_colab_v1</code>)</strong></td><td>20.000</td><td>5.000</td><td><strong>0,7023</strong></td><td><strong>0,9149</strong></td><td>262,1 KB</td></tr>
+              <tr><td><strong>Ngày 7</strong> (Rolling Retrain)</td><td>8.400</td><td>2.100</td><td><strong>0.6958</strong></td><td><strong>0.6403</strong></td><td>77 KB</td></tr>
+<tr><td><strong>Ngày 30</strong> (Rolling Retrain)</td><td>36.000</td><td>9.000</td><td><strong>0.7170</strong></td><td><strong>1.0000</strong></td><td>77 KB</td></tr>
+<tr><td><strong>Ngày 90</strong> (Rolling Retrain)</td><td>90.000</td><td>22.500</td><td><strong>0.7185</strong></td><td><strong>0.9306</strong></td><td>131.5 KB</td></tr>
+<tr><td><strong>Ngày 180</strong> (Rolling Retrain)</td><td>90.000</td><td>22.500</td><td><strong>0.7291</strong></td><td><strong>1.0000</strong></td><td>185.9 KB</td></tr>
+<tr><td><strong>Ngày 225</strong> (Rolling Retrain)</td><td>90.000</td><td>22.500</td><td><strong>0.7165</strong></td><td><strong>0.9216</strong></td><td>185.9 KB</td></tr>
+<tr><td><strong>Ngày 270</strong> (Rolling Retrain)</td><td>90.000</td><td>22.500</td><td><strong>0.7597</strong></td><td><strong>0.8580</strong></td><td>185.9 KB</td></tr>
+<tr><td><strong>Ngày 330</strong> (Rolling Retrain)</td><td>90.000</td><td>22.500</td><td><strong>0.7430</strong></td><td><strong>1.0000</strong></td><td>185.9 KB</td></tr>
+<tr><td><strong>Ngày 365</strong> (Rolling Retrain)</td><td>90.000</td><td>22.500</td><td><strong>0.7451</strong></td><td><strong>1.0000</strong></td><td>185.9 KB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="link-bar">
+          <a class="link-pill" href="training_and_10users_summary.json" target="_blank">Dữ liệu thô 20 mốc Retrain: training_and_10users_summary.json</a>
+        </div>
+
+        <h2>4.2 Case A1 — Mở rộng danh mục sản phẩm (203 → 20.000 SKU)</h2>
+        <div class="chart-card"><svg viewBox="0 0 680 220" class="chart-svg"><rect x="0" y="0" width="680" height="220" rx="8" fill="#faf7f2"/><line x1="56" y1="182" x2="656" y2="182" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="186" text-anchor="end" font-size="10" fill="#6b5d4d">0ms</text><line x1="56" y1="145.53846153846155" x2="656" y2="145.53846153846155" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="149.53846153846155" text-anchor="end" font-size="10" fill="#6b5d4d">30ms</text><line x1="56" y1="109.07692307692307" x2="656" y2="109.07692307692307" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="113.07692307692307" text-anchor="end" font-size="10" fill="#6b5d4d">60ms</text><line x1="56" y1="72.61538461538461" x2="656" y2="72.61538461538461" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="76.61538461538461" text-anchor="end" font-size="10" fill="#6b5d4d">90ms</text><line x1="56" y1="36.153846153846146" x2="656" y2="36.153846153846146" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="40.153846153846146" text-anchor="end" font-size="10" fill="#6b5d4d">120ms</text><polyline fill="none" stroke="#b45309" stroke-width="2.5" points="56,102.14923076923075 206,81.24461538461537 356,89.75230769230768 506,106.88923076923078 656,104.21538461538461"/><polyline fill="none" stroke="#15803d" stroke-width="2.5" points="56,118.31384615384614 206,118.67846153846153 356,116.97692307692309 506,119.77230769230769 656,120.01538461538462"/><circle cx="56" cy="102.14923076923075" r="4" fill="#b45309"/><text x="56" y="94.14923076923075" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">65.7ms</text><circle cx="206" cy="81.24461538461537" r="4" fill="#b45309"/><text x="206" y="73.24461538461537" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">82.9ms</text><circle cx="356" cy="89.75230769230768" r="4" fill="#b45309"/><text x="356" y="81.75230769230768" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">75.9ms</text><circle cx="506" cy="106.88923076923078" r="4" fill="#b45309"/><text x="506" y="98.88923076923078" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">61.8ms</text><circle cx="656" cy="104.21538461538461" r="4" fill="#b45309"/><text x="656" y="96.21538461538461" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">64ms</text><circle cx="56" cy="118.31384615384614" r="4" fill="#15803d"/><text x="56" y="133.31384615384616" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">52.4ms</text><text x="56" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">203 SKU</text><circle cx="206" cy="118.67846153846153" r="4" fill="#15803d"/><text x="206" y="133.67846153846153" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">52.1ms</text><text x="206" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">1.000 SKU</text><circle cx="356" cy="116.97692307692309" r="4" fill="#15803d"/><text x="356" y="131.97692307692307" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">53.5ms</text><text x="356" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">5.000 SKU</text><circle cx="506" cy="119.77230769230769" r="4" fill="#15803d"/><text x="506" y="134.7723076923077" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">51.2ms</text><text x="506" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">10.000 SKU</text><circle cx="656" cy="120.01538461538462" r="4" fill="#15803d"/><text x="656" y="135.01538461538462" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">51ms</text><text x="656" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">20.000 SKU</text><g transform="translate(470, 10)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#15803d"/><text x="15" y="9" font-size="10.5" fill="#2c241b">Avg Latency</text><rect x="95" y="0" width="10" height="10" rx="2" fill="#b45309"/><text x="110" y="9" font-size="10.5" fill="#2c241b">p95 Latency</text></g></svg></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Số lượng SKU</th><th>ES Index</th><th>Redis RAM</th><th>Rec RAM</th><th>Avg</th><th>p50</th><th>p95</th><th>p99</th></tr></thead>
+            <tbody><tr><td><strong>203</strong></td><td>0.48 MB</td><td>2.62 MB</td><td>104.6MiB</td><td><strong>52.4 ms</strong></td><td>51.9 ms</td><td><strong>65.7 ms</strong></td><td>66.3 ms</td></tr>
+<tr><td><strong>1.000</strong></td><td>5.33 MB</td><td>3.12 MB</td><td>104.6MiB</td><td><strong>52.1 ms</strong></td><td>47.4 ms</td><td><strong>82.9 ms</strong></td><td>100.2 ms</td></tr>
+<tr><td><strong>5.000</strong></td><td>5.33 MB</td><td>5.61 MB</td><td>105.2MiB</td><td><strong>53.5 ms</strong></td><td>49.1 ms</td><td><strong>75.9 ms</strong></td><td>115.1 ms</td></tr>
+<tr><td><strong>10.000</strong></td><td>70.41 MB</td><td>8.76 MB</td><td>105.3MiB</td><td><strong>51.2 ms</strong></td><td>49.8 ms</td><td><strong>61.8 ms</strong></td><td>77.7 ms</td></tr>
+<tr><td><strong>20.000</strong></td><td>174.48 MB</td><td>15.09 MB</td><td>105.5MiB</td><td><strong>51 ms</strong></td><td>50 ms</td><td><strong>64 ms</strong></td><td>70.6 ms</td></tr></tbody>
+          </table>
+        </div>
+        <div class="link-bar">
+          <a class="link-pill" href="full_benchmark_suite.json" target="_blank">Dữ liệu thô: full_benchmark_suite.json</a>
+        </div>
+        <p>Khi danh mục tăng gần <strong>100 lần</strong> (từ 203 lên 20.000 SKU), độ trễ trung bình vẫn giữ ổn định quanh <strong>51,0 ms</strong> (p95 = <strong>64,0 ms</strong>) và RAM container gần như đứng yên ở <strong>105,5 MiB</strong> nhờ độ phức tạp tìm kiếm $O(\log N)$ của đồ thị HNSW.</p>
+
+        <h2>4.3 Case B1 — Mở rộng người dùng hoạt động trên Redis (10 → 5.000 Users)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Số Users</th><th>Tổng sự kiện lưu</th><th>Redis RAM</th><th>Avg Latency</th><th>p95 Latency</th><th>Độ đa dạng (20 mẫu)</th></tr></thead>
+            <tbody><tr><td><strong>10</strong></td><td>120</td><td><strong>2.47 MB</strong></td><td>127.9 ms</td><td>144.9 ms</td><td>22 SKU</td></tr>
+<tr><td><strong>100</strong></td><td>1.200</td><td><strong>2.63 MB</strong></td><td>96.2 ms</td><td>120.2 ms</td><td>23 SKU</td></tr>
+<tr><td><strong>1.000</strong></td><td>12.000</td><td><strong>4.03 MB</strong></td><td>72.7 ms</td><td>105.5 ms</td><td>21 SKU</td></tr>
+<tr><td><strong>5.000</strong></td><td>60.000</td><td><strong>10.32 MB</strong></td><td>93.9 ms</td><td>138.7 ms</td><td>21 SKU</td></tr></tbody>
+          </table>
+        </div>
+        <p>Chi phí bộ nhớ thực tế chỉ khoảng <strong>1,57 KB/người dùng</strong> (tăng từ 2,47 MB lên 10,32 MB cho 5.000 user và 60.000 sự kiện), chứng minh Redis Feature Store mở rộng tuyến tính rất nhẹ.</p>
+
+        <h2>4.4 Case B2 — Chịu tải đồng thời qua Kong Gateway (c = 1 → 100)</h2>
+        <div class="chart-card"><svg viewBox="0 0 680 210" class="chart-svg"><rect x="0" y="0" width="680" height="210" rx="8" fill="#faf7f2"/><line x1="56" y1="172" x2="656" y2="172" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="176" text-anchor="end" font-size="10" fill="#6b5d4d">0 r/s</text><line x1="56" y1="143.53846153846155" x2="656" y2="143.53846153846155" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="147.53846153846155" text-anchor="end" font-size="10" fill="#6b5d4d">5 r/s</text><line x1="56" y1="115.07692307692308" x2="656" y2="115.07692307692308" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="119.07692307692308" text-anchor="end" font-size="10" fill="#6b5d4d">10 r/s</text><line x1="56" y1="86.61538461538461" x2="656" y2="86.61538461538461" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="90.61538461538461" text-anchor="end" font-size="10" fill="#6b5d4d">15 r/s</text><line x1="56" y1="58.153846153846146" x2="656" y2="58.153846153846146" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="62.153846153846146" text-anchor="end" font-size="10" fill="#6b5d4d">20 r/s</text><line x1="56" y1="29.692307692307686" x2="656" y2="29.692307692307686" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="33.692307692307686" text-anchor="end" font-size="10" fill="#6b5d4d">25 r/s</text><rect x="89" y="NaN" width="54" height="NaN" rx="4" fill="#8b4513" opacity="0.86"/><text x="116" y="NaN" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5c2d0c">undefined r/s</text><text x="116" y="198" text-anchor="middle" font-size="10.5" fill="#44382c">c = 1</text><rect x="209" y="NaN" width="54" height="NaN" rx="4" fill="#8b4513" opacity="0.86"/><text x="236" y="NaN" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5c2d0c">undefined r/s</text><text x="236" y="198" text-anchor="middle" font-size="10.5" fill="#44382c">c = 10</text><rect x="329" y="NaN" width="54" height="NaN" rx="4" fill="#8b4513" opacity="0.86"/><text x="356" y="NaN" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5c2d0c">undefined r/s</text><text x="356" y="198" text-anchor="middle" font-size="10.5" fill="#44382c">c = 25</text><rect x="449" y="NaN" width="54" height="NaN" rx="4" fill="#8b4513" opacity="0.86"/><text x="476" y="NaN" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5c2d0c">undefined r/s</text><text x="476" y="198" text-anchor="middle" font-size="10.5" fill="#44382c">c = 50</text><rect x="569" y="NaN" width="54" height="NaN" rx="4" fill="#8b4513" opacity="0.86"/><text x="596" y="NaN" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5c2d0c">undefined r/s</text><text x="596" y="198" text-anchor="middle" font-size="10.5" fill="#44382c">c = 100</text></svg></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concurrency</th><th>Requests</th><th>Avg</th><th>p95</th><th>p99</th><th>Throughput</th><th>Lỗi</th><th>CPU / RAM</th></tr></thead>
+            <tbody><tr><td><strong>c = 1</strong></td><td>60</td><td>120.2 ms</td><td><strong>177.9 ms</strong></td><td>204.2 ms</td><td><strong>undefined req/s</strong></td><td><span class="tag-ok">undefined%</span></td><td>23.26% / 94.81MiB</td></tr>
+<tr><td><strong>c = 10</strong></td><td>150</td><td>634.4 ms</td><td><strong>940.4 ms</strong></td><td>1057.4 ms</td><td><strong>undefined req/s</strong></td><td><span class="tag-ok">undefined%</span></td><td>27.22% / 98.08MiB</td></tr>
+<tr><td><strong>c = 25</strong></td><td>250</td><td>1366.4 ms</td><td><strong>1784.2 ms</strong></td><td>1914.1 ms</td><td><strong>undefined req/s</strong></td><td><span class="tag-ok">undefined%</span></td><td>20.87% / 98.85MiB</td></tr>
+<tr><td><strong>c = 50</strong></td><td>300</td><td>2083.5 ms</td><td><strong>2673.8 ms</strong></td><td>2863.7 ms</td><td><strong>undefined req/s</strong></td><td><span class="tag-ok">undefined%</span></td><td>23.81% / 103.4MiB</td></tr>
+<tr><td><strong>c = 100</strong></td><td>400</td><td>4022.1 ms</td><td><strong>6908.6 ms</strong></td><td>7270.5 ms</td><td><strong>undefined req/s</strong></td><td><span class="tag-ok">undefined%</span></td><td>22.91% / 104.2MiB</td></tr></tbody>
+          </table>
+        </div>
+        <p>Hệ thống đạt <strong>0,0% lỗi</strong> xuyên suốt 1.160 requests ở mọi mức tải lên tới 100 kết nối song song, không rò rỉ bộ nhớ (~104 MiB). Điểm nghẽn duy nhất là cấu hình <strong>1 worker Uvicorn</strong> bão hòa ở ~22,3 req/s — khi chạy production chỉ cần mở rộng ngang lên 4–8 workers/replicas để tăng tuyến tính thông lượng.</p>
+
+        <h2>4.5 Cases C1–C5 — Kiểm thử biên &amp; Độ bền hệ thống</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mã</th><th>Kịch bản</th><th>Kết quả đo thực tế</th><th>Đánh giá</th></tr></thead>
+            <tbody><tr><td><strong>C1</strong></td><td>Cold-Start 3 lớp</td><td>Guest: 3 danh mục/Top-6 (45.7 ms) • Onboarding 3 danh mục: khớp ngay <strong>5/6 vị trí đầu</strong> ở giây thứ 0</td><td><span class="tag-ok">PASS</span></td></tr>
+<tr><td><strong>C2</strong></td><td>Stock Masking (50% OOS)</td><td>Tắt tồn kho 5 SKU top đầu → <strong>0 rò rỉ (0,0%)</strong> qua 15 req, p95 = 60.2 ms</td><td><span class="tag-ok">PASS</span></td></tr>
+<tr><td><strong>C3</strong></td><td>HOME / PDP / CART</td><td>Loại trừ đã mua: <strong>0</strong> rò rỉ • PDP seed: <strong>0</strong> • CART: <strong>0</strong></td><td><span class="tag-ok">PASS</span></td></tr>
+<tr><td><strong>C4</strong></td><td>Chống "bong bóng lọc"</td><td>Spam 20+ click 1 shop/danh mục → trả 12 SP: tối đa <strong>4 SP/danh mục</strong> ($\le 4$), <strong>2 SP/shop</strong> ($\le 2$)</td><td><span class="tag-ok">PASS</span></td></tr>
+<tr><td><strong>C5</strong></td><td>Fault Tolerance / Fallback</td><td>Danh mục không tồn tại: <strong>HTTP 200</strong> (0% 5xx, 48.1 ms) • Frontend SDK pass 4/4 unit test fallback offline</td><td><span class="tag-ok">PASS</span></td></tr></tbody>
+          </table>
+        </div>
+
+        <h2>4.6 Case C6 — Hộp Thời Gian 1 Năm (365 ngày • 1.095.000 mẫu)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Chiến lược mô hình</th><th>CTR trung bình 365 ngày</th><th>Chênh lệch vs Baseline</th><th>Hiệu quả nửa cuối năm (H2)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Baseline (Trending tĩnh)</strong></td><td>41,31%</td><td>—</td><td>Suy giảm mạnh khi đổi mùa</td></tr>
+              <tr><td><strong>Static v1 (Train 1 lần)</strong></td><td>53,48%</td><td>+29,46%</td><td>Tháng 9 (Concept Drift) tụt xuống 23,38%</td></tr>
+              <tr><td><strong>Rolling AI (20 lần Retrain)</strong></td><td><strong>56,83%</strong></td><td><strong>+37,57%</strong></td><td>Vượt Static v1 <strong>+10,71%</strong> H2 (đỉnh tháng 9: <strong>+37,1%</strong>, 32,04% vs 23,38%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="link-bar">
+          <a class="link-pill" href="one_year_time_travel.json" target="_blank">Dữ liệu thô: one_year_time_travel.json</a>
+        </div>
+
+        <h2>4.7 Kiểm thử Cá nhân hóa Đa nhóm 10 Người dùng</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-val">42 / 60</div><div class="kpi-lbl">SKU riêng biệt (10 user × Top-6)</div></div>
+          <div class="kpi"><div class="kpi-val">10,18%</div><div class="kpi-lbl">Độ trùng lặp Jaccard TB (rất thấp)</div></div>
+          <div class="kpi"><div class="kpi-val">50,0%</div><div class="kpi-lbl">Precision@6 khớp ngành hàng TB</div></div>
+          <div class="kpi"><div class="kpi-val">69,1 ms</div><div class="kpi-lbl">Độ trễ trung bình thực đo</div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Nhóm người dùng (Persona)</th><th>Ngành hàng mục tiêu</th><th>Khớp Top-6</th><th>Precision@6</th><th>Latency</th></tr></thead>
+            <tbody><tr><td>1</td><td><strong>User 01 — Phụ kiện & Gaming Gear</strong></td><td>Phụ kiện & Gaming Gear</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>69 ms</td></tr>
+<tr><td>2</td><td><strong>User 02 — Điện gia dụng bếp</strong></td><td>Điện gia dụng bếp</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>69.5 ms</td></tr>
+<tr><td>3</td><td><strong>User 03 — Âm thanh & Loa</strong></td><td>Âm thanh & Loa</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>64.6 ms</td></tr>
+<tr><td>4</td><td><strong>User 04 — Laptop & Máy tính</strong></td><td>Laptop & Máy tính</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>61.7 ms</td></tr>
+<tr><td>5</td><td><strong>User 05 — Điện thoại & Tablet</strong></td><td>Điện thoại & Tablet</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>59.6 ms</td></tr>
+<tr><td>6</td><td><strong>User 06 — Thời trang Nam</strong></td><td>Thời trang Nam</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>70 ms</td></tr>
+<tr><td>7</td><td><strong>User 07 — Thời trang Nữ</strong></td><td>Thời trang Nữ</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>84.5 ms</td></tr>
+<tr><td>8</td><td><strong>User 08 — Mỹ phẩm & Làm đẹp</strong></td><td>Mỹ phẩm & Làm đẹp</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>80.2 ms</td></tr>
+<tr><td>9</td><td><strong>User 09 — Sách & Văn phòng phẩm</strong></td><td>Sách & Văn phòng phẩm</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>64.4 ms</td></tr>
+<tr><td>10</td><td><strong>User 10 — Thể thao & Dã ngoại</strong></td><td>Thể thao & Dã ngoại</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>67.9 ms</td></tr></tbody>
+          </table>
+        </div>
+        <div class="link-bar">
+          <a class="link-pill" href="ten_users_benchmark.json" target="_blank">Dữ liệu thô 10 Users: ten_users_benchmark.json</a>
+        </div>
+
+        <h2>4.8 Kết quả Bộ Test Kỹ thuật Tự động (Unit &amp; Integration)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bộ kiểm thử</th><th>Phạm vi xác minh</th><th>Kết quả chạy trực tiếp</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Backend <code>pytest</code></strong></td><td>Huấn luyện &amp; xuất ONNX, Onboarding Preferences API, Stock Masking, Diversity, Exclusions</td><td><strong>15 / 15 passed</strong> (8,31 giây)</td><td><span class="tag-ok">PASS</span></td></tr>
+              <tr><td><strong>Frontend SDK <code>node --test</code></strong></td><td>Sinh <code>X-Device-ID</code>, gọi API gợi ý, fallback an toàn khi offline, nối định danh <code>stitchIdentity</code></td><td><strong>4 / 4 passed</strong> (142 ms)</td><td><span class="tag-ok">PASS</span></td></tr>
+              <tr><td><strong>Benchmark &amp; Edge Suite</strong></td><td>A1 (20.000 SKU), B1 (5.000 User), B2 (c=1..100), C1–C5, C6 (1 năm)</td><td><strong>9 / 9 kịch bản đạt</strong> (0% lỗi 5xx)</td><td><span class="tag-ok">PASS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ch-footer">
+          <button class="pager-btn" data-go="3">← Chương 3: Giả định &amp; Thực nghiệm</button>
+          <button class="pager-btn" data-go="5">Chương 5: Phụ lục Bằng chứng →</button>
+        </div>
+      </article>
+
+      <!-- ==================== CHƯƠNG 5 ==================== -->
+      <article class="chapter" data-ch="5">
+        <div class="ch-kicker">Chương 5</div>
+        <h1>Phụ Lục Bằng Chứng Thực Tế</h1>
+        <p class="ch-lead">Video ghi hình thời gian thực chuẩn 30 FPS (H.264 <code>yuv420p</code>) trên giao diện thống nhất, mô phỏng 1 năm, ảnh chụp giao diện và bằng chứng huấn luyện mô hình trên Colab.</p>
+
+        <h2>5.1 Video E2E thời gian thực (30 FPS • 1 phút 28 giây)</h2>
+        <div class="media-card">
+          <video controls playsinline preload="metadata" src="taca_full_realtime_e2e_journey.mp4?v=unified30fps"></video>
+          <div class="media-cap">Hành trình đầy đủ trên 1 mục duy nhất <strong>GỢI Ý HÔM NAY DÀNH CHO BẠN</strong>: Guest Cold-Start $\rightarrow$ Đăng ký tài khoản mới + Popup Onboarding $\rightarrow$ Đăng nhập/đăng xuất chuyển đổi giữa các tài khoản thật và cập nhật gợi ý tức thời.</div>
+        </div>
+
+        <h2>5.2 Video Mô phỏng Hộp Thời Gian 1 Năm (30 FPS)</h2>
+        <div class="media-card">
+          <video controls playsinline preload="metadata" src="taca_1year_time_travel_proof.mp4?v=30fps"></video>
+          <div class="media-cap">Biến thiên CTR 365 ngày với 20 chu kỳ huấn luyện lại tự động và pha đảo chiều thị hiếu tháng 9.</div>
+        </div>
+
+        <h2>5.3 Ảnh chụp giao diện &amp; Bằng chứng huấn luyện Colab</h2>
+        <div class="img-grid">
+          <div class="media-card">
+            <img src="unified_home_guest.png" alt="Trang chủ khách vãng lai"/>
+            <div class="media-cap">Giao diện thống nhất 1 khu vực gợi ý cho khách vãng lai (Guest Cold-Start).</div>
+          </div>
+          <div class="media-card">
+            <img src="unified_home_kitchen.png" alt="Trang chủ cá nhân hóa ngành bếp"/>
+            <div class="media-cap">Gợi ý tự động dịch chuyển sang ngành Gia dụng / Bếp theo phiên người dùng.</div>
+          </div>
+          <div class="media-card">
+            <img src="onboarding_modal_popup.png" alt="Popup Onboarding lần đầu"/>
+            <div class="media-cap">Popup chọn 1–5 danh mục quan tâm cho người dùng đăng nhập lần đầu (có nút Bỏ qua).</div>
+          </div>
+          <div class="media-card">
+            <img src="onboarding_after_save.png" alt="Kết quả ngay sau khi lưu Onboarding"/>
+            <div class="media-cap">Khớp ngay 5/6 vị trí đầu ở giây thứ 0 sau khi lưu sở thích Onboarding.</div>
+          </div>
+        </div>
+
+        <h2>5.4 Bằng chứng Huấn luyện, Test Kỹ thuật &amp; Cá nhân hóa Đa nhóm</h2>
+        <div class="img-grid">
+          <div class="media-card">
+            <img src="colab_training_proof.jpg" alt="Bằng chứng huấn luyện LightGBM ONNX trên Google Colab"/>
+            <div class="media-cap">Huấn luyện <code>lgbm_colab_v1</code> trên Google Colab (25.000 mẫu, <code>val_auc = 0,7023</code>, <code>val_ndcg@10 = 0,9149</code>, ONNX 262,1 KB).</div>
+          </div>
+          <div class="media-card">
+            <img src="proof_unit_tests.png" alt="Bằng chứng chạy bộ test kỹ thuật pytest và node test"/>
+            <div class="media-cap">Kết quả chạy trực tiếp bộ test kỹ thuật: Backend <code>pytest</code> 15/15 PASS và Frontend SDK <code>node --test</code> 4/4 PASS.</div>
+          </div>
+          <div class="media-card">
+            <img src="admin_recommendations_page.png" alt="Trang quản trị Recommendation Engine"/>
+            <div class="media-cap">Giao diện Admin Dashboard quản lý trạng thái mô hình ONNX, A/B testing và giám sát hệ thống gợi ý.</div>
+          </div>
+          <div class="media-card">
+            <img src="diff_04_userB_home_personalized_tech.jpg" alt="Cá nhân hóa nhóm Công nghệ"/>
+            <div class="media-cap">Đối chứng cá nhân hóa — Tài khoản nhóm Công nghệ &amp; Phụ kiện.</div>
+          </div>
+          <div class="media-card">
+            <img src="diff_06_user06_fashion_men.jpg" alt="Cá nhân hóa nhóm Thời trang Nam"/>
+            <div class="media-cap">Đối chứng cá nhân hóa — Tài khoản nhóm Thời trang Nam.</div>
+          </div>
+          <div class="media-card">
+            <img src="diff_08_user10_sports.jpg" alt="Cá nhân hóa nhóm Thể thao"/>
+            <div class="media-cap">Đối chứng cá nhân hóa — Tài khoản nhóm Thể thao &amp; Dã ngoại.</div>
+          </div>
+        </div>
+
+        <div class="ch-footer">
+          <button class="pager-btn" data-go="4">← Chương 4: Kết quả &amp; Thống kê</button>
+          <button class="pager-btn" data-go="1">Về Chương 1 ↺</button>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.nav-btn');
+    const chapters = document.querySelectorAll('.chapter');
+
+    function showChapter(ch) {
+      const target = String(ch || '1');
+      chapters.forEach(el => el.classList.toggle('active', el.dataset.ch === target));
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.target === target));
+      const url = new URL(window.location.href);
+      url.searchParams.set('ch', target);
+      window.history.replaceState({}, '', url);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    buttons.forEach(btn => btn.addEventListener('click', () => showChapter(btn.dataset.target)));
+    document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => showChapter(btn.dataset.go)));
+
+    const initCh = new URLSearchParams(window.location.search).get('ch') || '1';
+    showChapter(initCh);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const tryRender = () => {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } else {
+          setTimeout(tryRender, 80);
+        }
+      };
+      tryRender();
+    });
+  </script>
+</body>
+</html>

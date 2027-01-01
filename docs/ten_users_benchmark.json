@@ -1,0 +1,954 @@
+{
+  "timestamp": 1798783857,
+  "catalog_summary": {
+    "total_products": 203,
+    "total_categories": 10,
+    "per_category_counts": {
+      "Phụ kiện & Gaming Gear": 6,
+      "Điện gia dụng bếp": 14,
+      "Âm thanh & Loa": 8,
+      "Laptop & Máy tính": 8,
+      "Điện thoại & Tablet": 7,
+      "Thời trang Nam": 32,
+      "Thời trang Nữ": 32,
+      "Mỹ phẩm & Làm đẹp": 32,
+      "Sách & Văn phòng phẩm": 32,
+      "Thể thao & Dã ngoại": 32
+    }
+  },
+  "benchmark_metrics": {
+    "num_users_tested": 10,
+    "includes_cold_start_guest": true,
+    "mean_category_precision_at_6": 0.5,
+    "mean_pairwise_jaccard_overlap": 0.1018,
+    "unique_skus_recommended_across_10_users": 42,
+    "max_possible_skus": 60,
+    "mean_latency_ms": 69.1
+  },
+  "guest_cold_start": {
+    "persona": "Guest (Cold-Start)",
+    "user_id": null,
+    "device_id": "bench-guest-1798783857",
+    "target_category_id": null,
+    "target_category_name": "Không có (Khách vãng lai)",
+    "seed_interactions": [],
+    "latency_ms": 38.9,
+    "model_version": "lgbm_colab_v1",
+    "personalized": false,
+    "precision_at_6": null,
+    "recommended_items": [
+      {
+        "sku_id": "sku-seed-cat-fashion-women-029",
+        "title": "Túi Kẹp Nách Nữ Da PU Sang Chảnh",
+        "category_id": "cat-fashion-women",
+        "category_name": "Thời trang Nữ",
+        "price": null,
+        "reason_code": "BUDGET_MATCH",
+        "score": 0.2547,
+        "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+      },
+      {
+        "sku_id": "sku-seed-cat-fashion-men-009",
+        "title": "Ví Da Nam Đứng Toma Da Thật",
+        "category_id": "cat-fashion-men",
+        "category_name": "Thời trang Nam",
+        "price": null,
+        "reason_code": "BUDGET_MATCH",
+        "score": 0.2311,
+        "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+      },
+      {
+        "sku_id": "sku-seed-cat-sports-023",
+        "title": "Túi Ngủ Dã Ngoại Giữ Ấm Gọn Nhẹ 1.2kg",
+        "category_id": "cat-sports",
+        "category_name": "Thể thao & Dã ngoại",
+        "price": null,
+        "reason_code": "BUDGET_MATCH",
+        "score": 0.2246,
+        "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+      },
+      {
+        "sku_id": "sku-seed-cat-fashion-women-023",
+        "title": "Đồ Ngủ Pijama Nữ Lụa Satin Cao Cấp",
+        "category_id": "cat-fashion-women",
+        "category_name": "Thời trang Nữ",
+        "price": null,
+        "reason_code": "BUDGET_MATCH",
+        "score": 0.2231,
+        "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+      },
+      {
+        "sku_id": "sku-seed-cat-fashion-women-003",
+        "title": "Chân Váy Xếp Ly Dài Cạp Cao Hàn Quốc",
+        "category_id": "cat-fashion-women",
+        "category_name": "Thời trang Nữ",
+        "price": null,
+        "reason_code": "BUDGET_MATCH",
+        "score": 0.2222,
+        "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+      },
+      {
+        "sku_id": "sku-seed-cat-sports-004",
+        "title": "Vợt Cầu Lông Yonex Astrox 77 Play Chính Hãng",
+        "category_id": "cat-sports",
+        "category_name": "Thể thao & Dã ngoại",
+        "price": null,
+        "reason_code": "NEW_DISCOVERY",
+        "score": 0.1629,
+        "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+      }
+    ]
+  },
+  "users": [
+    {
+      "user_index": 1,
+      "persona": "User 01 — Phụ kiện & Gaming Gear",
+      "user_id": "user_01_1798783857",
+      "device_id": "dev_u01_1798783857",
+      "target_category_id": "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+      "target_category_name": "Phụ kiện & Gaming Gear",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-01a2b6fd-243a-759f-ad81-2fbf71d3afdd",
+          "title": "Ổ cắm thông minh TP-Link Tapo P110"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-2439-73f9-8b34-2b3d18ef516e",
+          "title": "Củ sạc UGREEN Nexode 65W"
+        }
+      ],
+      "latency_ms": 69.0,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 2,
+      "precision_at_6": 0.3333,
+      "recommended_items": [
+        {
+          "sku_id": "sku-01a2b6fd-243a-759f-ad81-2fbf71d3afdd",
+          "title": "Ổ cắm thông minh TP-Link Tapo P110",
+          "category_id": "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+          "category_name": "Phụ kiện & Gaming Gear",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7461,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-243a-759f-ad81-2fbf71d3afdd/images/01a2b6fd-5ac1-73e6-aeec-6540f6ad790b.jpg"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-2438-7709-a27a-e934136e4834",
+          "title": "Pin sạc dự phòng Anker 533 10000mAh",
+          "category_id": "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+          "category_name": "Phụ kiện & Gaming Gear",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.6703,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-2438-7709-a27a-e934136e4834/images/01a2b6fd-5a4d-73b4-82c6-ea7bad20f576.jpg"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-029",
+          "title": "Túi Kẹp Nách Nữ Da PU Sang Chảnh",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-029",
+          "title": "Quần Baggy Nam Jeans Rách Nhẹ Trẻ Trung",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-009",
+          "title": "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.4043,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-010",
+          "title": "Áo Khoác Trench Coat Nữ Kaki Dáng Dài",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.1815,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "user_index": 2,
+      "persona": "User 02 — Điện gia dụng bếp",
+      "user_id": "user_02_1798783857",
+      "device_id": "dev_u02_1798783857",
+      "target_category_id": "01a2b6fa-26bd-712f-bde6-3384789d1cf0",
+      "target_category_name": "Điện gia dụng bếp",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-01a2b6fd-2433-705e-82f7-f91359081229",
+          "title": "Bếp từ đơn Sunhouse SHD6005"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-2432-72df-8565-2eb86e042bea",
+          "title": "Máy ép chậm Hurom H310A"
+        }
+      ],
+      "latency_ms": 69.5,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 2,
+      "precision_at_6": 0.3333,
+      "recommended_items": [
+        {
+          "sku_id": "sku-01a2b6fd-2428-7108-b569-5f670124d09b",
+          "title": "Máy sấy tóc Philips BHD350",
+          "category_id": "01a2b6fa-26bd-712f-bde6-3384789d1cf0",
+          "category_name": "Điện gia dụng bếp",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.6965,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-2428-7108-b569-5f670124d09b/images/01a2b6fd-535b-751b-90ea-8ca76f40b942.jpg"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-242e-72bc-aaaf-d876fe0708d9",
+          "title": "Máy xay sinh tố Panasonic MX-MG53C1",
+          "category_id": "01a2b6fa-26bd-712f-bde6-3384789d1cf0",
+          "category_name": "Điện gia dụng bếp",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.6703,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-242e-72bc-aaaf-d876fe0708d9/images/01a2b6fd-55c9-72f9-b29b-1c8fb09df600.jpg"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-029",
+          "title": "Quần Baggy Nam Jeans Rách Nhẹ Trẻ Trung",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-029",
+          "title": "Túi Kẹp Nách Nữ Da PU Sang Chảnh",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-009",
+          "title": "Ví Da Nam Đứng Toma Da Thật",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.4043,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-beauty-027",
+          "title": "Nước Hoa Nam Bleu de Chanel EDP 100ml",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.1224,
+          "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "user_index": 3,
+      "persona": "User 03 — Âm thanh & Loa",
+      "user_id": "user_03_1798783857",
+      "device_id": "dev_u03_1798783857",
+      "target_category_id": "01a2b6fa-04b3-741d-b2a3-803607e45444",
+      "target_category_name": "Âm thanh & Loa",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-01a2b6fd-2421-7449-903c-bba42c61f386",
+          "title": "Soundbar Samsung HW-B650"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-2420-7017-aee0-b1eae9fb451d",
+          "title": "Loa Sony SRS-XB100"
+        }
+      ],
+      "latency_ms": 64.6,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 2,
+      "precision_at_6": 0.3333,
+      "recommended_items": [
+        {
+          "sku_id": "sku-01a2b6fd-241a-7421-b306-30dde579cf7d",
+          "title": "Tai nghe Sony WH-1000XM5",
+          "category_id": "01a2b6fa-04b3-741d-b2a3-803607e45444",
+          "category_name": "Âm thanh & Loa",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.5293,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-241a-7421-b306-30dde579cf7d/images/01a2b6fd-4441-742a-b9d2-2b898f39a026.jpg"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-2421-7449-903c-bba42c61f386",
+          "title": "Soundbar Samsung HW-B650",
+          "category_id": "01a2b6fa-04b3-741d-b2a3-803607e45444",
+          "category_name": "Âm thanh & Loa",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.5293,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-2421-7449-903c-bba42c61f386/images/01a2b6fd-4bab-7039-92e3-7a696f543a5b.jpg"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-009",
+          "title": "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.4216,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-029",
+          "title": "Túi Kẹp Nách Nữ Da PU Sang Chảnh",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-029",
+          "title": "Quần Baggy Nam Jeans Rách Nhẹ Trẻ Trung",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-026",
+          "title": "Vớ Chạy Bộ Chống Phồng Rộp Compressport",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.2763,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "user_index": 4,
+      "persona": "User 04 — Laptop & Máy tính",
+      "user_id": "user_04_1798783857",
+      "device_id": "dev_u04_1798783857",
+      "target_category_id": "01a2b6f9-d020-746e-900a-dbcb13d2021b",
+      "target_category_name": "Laptop & Máy tính",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-01a2b6fd-2419-700d-9a53-940f7f874e7c",
+          "title": "Acer Nitro V 15 ANV15"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-2418-76c7-aedc-7ee5e0b883c1",
+          "title": "HP Pavilion 15 eg"
+        }
+      ],
+      "latency_ms": 61.7,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 2,
+      "precision_at_6": 0.3333,
+      "recommended_items": [
+        {
+          "sku_id": "sku-01a2b6fd-2415-779a-9540-24784675428c",
+          "title": "ASUS TUF Gaming A15 FA507",
+          "category_id": "01a2b6f9-d020-746e-900a-dbcb13d2021b",
+          "category_name": "Laptop & Máy tính",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.5293,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-2415-779a-9540-24784675428c/images/01a2b6fd-3de1-7286-a2e4-6b601d5292d4.jpg"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-2419-700d-9a53-940f7f874e7c",
+          "title": "Acer Nitro V 15 ANV15",
+          "category_id": "01a2b6f9-d020-746e-900a-dbcb13d2021b",
+          "category_name": "Laptop & Máy tính",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.5293,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-2419-700d-9a53-940f7f874e7c/images/01a2b6fd-4377-770a-8b8e-1e57f46c8287.jpg"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-009",
+          "title": "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.4216,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-029",
+          "title": "Quần Baggy Nam Jeans Rách Nhẹ Trẻ Trung",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-029",
+          "title": "Túi Kẹp Nách Nữ Da PU Sang Chảnh",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-books-002",
+          "title": "Sách Đắc Nhân Tâm - Dale Carnegie (Bìa Cứng)",
+          "category_id": "cat-books",
+          "category_name": "Sách & Văn phòng phẩm",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.0819,
+          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "user_index": 5,
+      "persona": "User 05 — Điện thoại & Tablet",
+      "user_id": "user_05_1798783857",
+      "device_id": "dev_u05_1798783857",
+      "target_category_id": "01a2b6f9-6d91-72db-b86a-2a3b19e7e469",
+      "target_category_name": "Điện thoại & Tablet",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-01a2b6fd-240f-72a8-84bd-d6aabea90ea9",
+          "title": "Xiaomi Pad 7 256GB"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-240d-760f-88c6-eb1678a594ae",
+          "title": "iPad Air M2 11 inch 128GB"
+        }
+      ],
+      "latency_ms": 59.6,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 2,
+      "precision_at_6": 0.3333,
+      "recommended_items": [
+        {
+          "sku_id": "sku-01a2b6fd-2403-7381-937a-7bc64f1c835b",
+          "title": "Samsung Galaxy Z Flip6 256GB",
+          "category_id": "01a2b6f9-6d91-72db-b86a-2a3b19e7e469",
+          "category_name": "Điện thoại & Tablet",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.5293,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-2403-7381-937a-7bc64f1c835b/images/01a2b6fd-284b-74c9-a561-d91a8a827be4.jpg"
+        },
+        {
+          "sku_id": "sku-01a2b6fd-240a-72f0-843c-f4de2064c4ba",
+          "title": "OPPO Reno13 5G 256GB",
+          "category_id": "01a2b6f9-6d91-72db-b86a-2a3b19e7e469",
+          "category_name": "Điện thoại & Tablet",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.5293,
+          "image_url": "https://taca-api.thanhtanengineer.id.vn/taca-product-media-prod/products/01a2b6fd-240a-72f0-843c-f4de2064c4ba/images/01a2b6fd-2e2d-71ba-93d2-a2ad84e832d2.jpg"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-029",
+          "title": "Túi Kẹp Nách Nữ Da PU Sang Chảnh",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-029",
+          "title": "Quần Baggy Nam Jeans Rách Nhẹ Trẻ Trung",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.418,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-009",
+          "title": "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.4043,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-028",
+          "title": "Giày Thể Thao Nữ Đế Độ 4cm Trắng Kem",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.2661,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "user_index": 6,
+      "persona": "User 06 — Thời trang Nam",
+      "user_id": "user_06_1798783857",
+      "device_id": "dev_u06_1798783857",
+      "target_category_id": "cat-fashion-men",
+      "target_category_name": "Thời trang Nam",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-seed-cat-fashion-men-001",
+          "title": "Áo Polo Nam Coolmate Excool Chống Nắng"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-002",
+          "title": "Quần Jeans Nam Slimfit Routine Xanh Đậm"
+        }
+      ],
+      "latency_ms": 70.0,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 4,
+      "precision_at_6": 0.6667,
+      "recommended_items": [
+        {
+          "sku_id": "sku-seed-cat-fashion-men-003",
+          "title": "Áo Sơ Mi Nam Oxford Owen Trắng Công Sở",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.8124,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-009",
+          "title": "Ví Da Nam Đứng Toma Da Thật",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.8094,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-004",
+          "title": "Áo Khoác Bomber Nam Dù 2 Lớp Yody",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7881,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-008",
+          "title": "Thắt Lưng Da Bò Nam Khóa Tự Động Laforce",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7688,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-029",
+          "title": "Túi Kẹp Nách Nữ Da PU Sang Chảnh",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.5434,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-beauty-026",
+          "title": "Serum Niacinamide 10% The Ordinary 30ml",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.3381,
+          "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "user_index": 7,
+      "persona": "User 07 — Thời trang Nữ",
+      "user_id": "user_07_1798783857",
+      "device_id": "dev_u07_1798783857",
+      "target_category_id": "cat-fashion-women",
+      "target_category_name": "Thời trang Nữ",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-seed-cat-fashion-women-001",
+          "title": "Đầm Maxi Hoa Nhí Voan Tơ Dạo Phố"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-002",
+          "title": "Áo Blazer Nữ Dáng Suông Công Sở Thanh Lịch"
+        }
+      ],
+      "latency_ms": 84.5,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 4,
+      "precision_at_6": 0.6667,
+      "recommended_items": [
+        {
+          "sku_id": "sku-seed-cat-fashion-women-008",
+          "title": "Áo Sơ Mi Nữ Lụa Tơ Tằm Cổ Nơ",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7967,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-001",
+          "title": "Đầm Maxi Hoa Nhí Voan Tơ Dạo Phố",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7574,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-009",
+          "title": "Váy Babydoll Nữ Cotton Trắng Tinh Khôi",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7723,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-007",
+          "title": "Giày Cao Gót Nữ Mũi Nhọn 5cm Da Mềm",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.757,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-013",
+          "title": "Áo Len Cổ Lọ Nam Giữ Nhiệt Canifa",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.539,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-027",
+          "title": "Quần Short Chạy Bộ 2 Lớp Có Túi Đựng Điện Thoại",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.4026,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "user_index": 8,
+      "persona": "User 08 — Mỹ phẩm & Làm đẹp",
+      "user_id": "user_08_1798783857",
+      "device_id": "dev_u08_1798783857",
+      "target_category_id": "cat-beauty",
+      "target_category_name": "Mỹ phẩm & Làm đẹp",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-seed-cat-beauty-001",
+          "title": "Kem Chống Nắng La Roche-Posay Anthelios UVmune 400"
+        },
+        {
+          "sku_id": "sku-seed-cat-beauty-002",
+          "title": "Nước Tẩy Trang Bioderma Sensibio H2O 500ml"
+        }
+      ],
+      "latency_ms": 80.2,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 4,
+      "precision_at_6": 0.6667,
+      "recommended_items": [
+        {
+          "sku_id": "sku-seed-cat-beauty-004",
+          "title": "Sữa Rửa Mặt CeraVe Foaming Cleanser 236ml",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7923,
+          "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-beauty-001",
+          "title": "Kem Chống Nắng La Roche-Posay Anthelios UVmune 400",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7574,
+          "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-beauty-008",
+          "title": "Phấn Nước Cushion Laneige Neo Matte SPF42",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7354,
+          "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-beauty-009",
+          "title": "Serum B5 La Roche-Posay Hyalu B5 Phục Hồi Da",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7294,
+          "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-009",
+          "title": "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.5162,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-women-028",
+          "title": "Giày Thể Thao Nữ Đế Độ 4cm Trắng Kem",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.399,
+          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "user_index": 9,
+      "persona": "User 09 — Sách & Văn phòng phẩm",
+      "user_id": "user_09_1798783857",
+      "device_id": "dev_u09_1798783857",
+      "target_category_id": "cat-books",
+      "target_category_name": "Sách & Văn phòng phẩm",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-seed-cat-books-001",
+          "title": "Sách Nhà Giả Kim - Paulo Coelho (Tái Bản Mới)"
+        },
+        {
+          "sku_id": "sku-seed-cat-books-002",
+          "title": "Sách Đắc Nhân Tâm - Dale Carnegie (Bìa Cứng)"
+        }
+      ],
+      "latency_ms": 64.4,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 4,
+      "precision_at_6": 0.6667,
+      "recommended_items": [
+        {
+          "sku_id": "sku-seed-cat-books-007",
+          "title": "Sách Designing Data-Intensive Applications (Bản Tiếng Việt)",
+          "category_id": "cat-books",
+          "category_name": "Sách & Văn phòng phẩm",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7515,
+          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-books-004",
+          "title": "Sách Tư Duy Nhanh Và Chậm - Daniel Kahneman",
+          "category_id": "cat-books",
+          "category_name": "Sách & Văn phòng phẩm",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7469,
+          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-books-006",
+          "title": "Sách Clean Code - Mã Sạch Và Con Đường Lập Trình",
+          "category_id": "cat-books",
+          "category_name": "Sách & Văn phòng phẩm",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7009,
+          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-books-003",
+          "title": "Sách Atomic Habits - Thay Đổi Tí Hon Hiệu Quả Bất Ngờ",
+          "category_id": "cat-books",
+          "category_name": "Sách & Văn phòng phẩm",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.6924,
+          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-beauty-004",
+          "title": "Sữa Rửa Mặt CeraVe Foaming Cleanser 236ml",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.5283,
+          "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-fashion-men-017",
+          "title": "Quần Jogger Nam Kaki Túi Hộp Streetwear",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.4589,
+          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    },
+    {
+      "user_index": 10,
+      "persona": "User 10 — Thể thao & Dã ngoại",
+      "user_id": "user_10_1798783857",
+      "device_id": "dev_u10_1798783857",
+      "target_category_id": "cat-sports",
+      "target_category_name": "Thể thao & Dã ngoại",
+      "seed_interactions": [
+        {
+          "sku_id": "sku-seed-cat-sports-001",
+          "title": "Giày Chạy Bộ Nike Pegasus 41 Nam Nữ"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-002",
+          "title": "Thảm Tập Yoga TPE 2 Lớp 8mm Chống Trượt"
+        }
+      ],
+      "latency_ms": 67.9,
+      "model_version": "lgbm_colab_v1",
+      "personalized": true,
+      "hits_in_target_category": 4,
+      "precision_at_6": 0.6667,
+      "recommended_items": [
+        {
+          "sku_id": "sku-seed-cat-sports-007",
+          "title": "Bóng Đá Động Lực UHV 2.07 Số 5 Tiêu Chuẩn FIFA",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7496,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-023",
+          "title": "Túi Ngủ Dã Ngoại Giữ Ấm Gọn Nhẹ 1.2kg",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.7379,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-004",
+          "title": "Vợt Cầu Lông Yonex Astrox 77 Play Chính Hãng",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.701,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-sports-009",
+          "title": "Tạ Tay Bọc Cao Su Hex Dumbbell 5kg (1 Cặp)",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
+          "price": null,
+          "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
+          "score": 0.7279,
+          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-beauty-004",
+          "title": "Sữa Rửa Mặt CeraVe Foaming Cleanser 236ml",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
+          "price": null,
+          "reason_code": "SIMILAR_RECENT_VIEW",
+          "score": 0.5283,
+          "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=80"
+        },
+        {
+          "sku_id": "sku-seed-cat-beauty-007",
+          "title": "Toner Hoa Cúc Kiehl's Calendula Herbal 250ml",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
+          "price": null,
+          "reason_code": "NEW_DISCOVERY",
+          "score": 0.2082,
+          "image_url": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&auto=format&fit=crop&q=80"
+        }
+      ]
+    }
+  ]
+}
