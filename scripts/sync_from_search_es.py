@@ -99,7 +99,7 @@ async def sync_catalog() -> dict:
     for cat_id, skus in by_category.items():
         for i, s1 in enumerate(skus):
             for s2 in skus[i + 1 : i + 6]:
-                await redis_repo.increment_cooccurrence(s1, s2, weight=2.0)
+                await redis_repo.increment_cooccurrence(s1, s2, 2.0)
 
     await es.indices.refresh(index=rec_index)
     await es.close()
