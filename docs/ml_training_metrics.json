@@ -1,0 +1,84 @@
+{
+  "status": "TRAINED_AND_VERIFIED_LIVE",
+  "dataset": {
+    "total_samples": 25000,
+    "train_samples": 20000,
+    "val_samples": 5000,
+    "features_count": 16,
+    "positive_rate_pct": 45.34,
+    "val_positive_rate_pct": 44.4
+  },
+  "classification_metrics_th_0_5": {
+    "accuracy": 0.65,
+    "accuracy_pct": 65.0,
+    "balanced_accuracy": 0.641,
+    "precision": 0.6163,
+    "recall": 0.5608,
+    "f1_score": 0.5873,
+    "confusion_matrix": {
+      "tn": 2005,
+      "fp": 775,
+      "fn": 975,
+      "tp": 1245
+    }
+  },
+  "classification_metrics_optimal_f1_th": {
+    "threshold": 0.34,
+    "accuracy": 0.5962,
+    "accuracy_pct": 59.62,
+    "balanced_accuracy": 0.6215,
+    "precision": 0.5282,
+    "recall": 0.8477,
+    "f1_score": 0.6509,
+    "confusion_matrix": {
+      "tn": 1099,
+      "fp": 1681,
+      "fn": 338,
+      "tp": 1882
+    }
+  },
+  "ranking_and_calibration_metrics": {
+    "roc_auc": 0.7023,
+    "pr_auc": 0.6435,
+    "log_loss": 0.6228,
+    "brier_score": 0.2167,
+    "ndcg_at_6": 0.8829,
+    "ndcg_at_10": 0.9149
+  },
+  "onnx_verification": {
+    "onnx_bytes": 268362,
+    "onnx_kb": 262.1,
+    "train_time_sec": 0.409,
+    "onnx_infer_5000_rows_ms": 17.47,
+    "onnx_infer_per_row_us": 3.49,
+    "max_abs_diff_lgbm_vs_onnx": 1.12e-07,
+    "parity_pass": true
+  },
+  "theoretical_targets": {
+    "accuracy_th_0_5": ">= 0.70 (70%+) trên tập mất cân bằng pCVR ~25%",
+    "roc_auc": ">= 0.70 (chuẩn công nghiệp E-commerce CTR/CVR Ranker)",
+    "pr_auc": ">= 0.40 (cao hơn tỷ lệ nhãn dương nền)",
+    "log_loss": "<= 0.55 (xác suất hiệu chuẩn tốt)",
+    "ndcg_at_10": ">= 0.80 (xếp hạng top-10 ưu tiên đúng mẫu chuyển đổi)",
+    "f1_score_opt": ">= 0.45 (cân bằng Precision & Recall ở ngưỡng tối ưu)",
+    "onnx_parity": "< 1e-5 (khớp tuyệt đối LightGBM vs ONNX Runtime)"
+  },
+  "feature_importance_gain": {
+    "cosine_sim_session": 11016.9,
+    "item_rating_avg": 6661.4,
+    "price_ratio_to_user_avg": 5763.8,
+    "user_top_cat_affinity": 4721.4,
+    "same_category_as_last_click": 4384.5,
+    "item_cvr_7d": 4256.3,
+    "co_occur_score": 3618.0,
+    "item_discount_pct": 3373.2,
+    "shop_affinity_score": 2414.4,
+    "item_price_vnd": 1592.0,
+    "user_price_sensitivity": 1503.5,
+    "user_avg_order_value": 1426.9,
+    "is_weekend": 365.0,
+    "user_total_orders_90d": 352.4,
+    "hour_of_day_bucket": 238.6,
+    "placement_id": 113.5
+  }
+}

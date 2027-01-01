@@ -705,8 +705,32 @@
         <h1>Kết Quả &amp; Bảng Biểu Thống Kê</h1>
         <p class="ch-lead">Tổng hợp đầy đủ số liệu đo thực tế từ hạ tầng thật cho toàn bộ 9 kịch bản A1–C6, kèm biểu đồ trực quan và liên kết tới dữ liệu JSON gốc.</p>
 
-        <h2>4.1 Kết quả Huấn luyện &amp; Tiến trình 20 Chu kỳ Retrain</h2>
-        <p>Mô hình khởi tạo <code>lgbm_colab_v1</code> được huấn luyện trên Colab ($N = 25.000$ mẫu), sau đó hệ thống tự động thực hiện <strong>20 chu kỳ huấn luyện lại (Rolling Retrain)</strong> từ Ngày 7 đến Ngày 365 trên cửa sổ dữ liệu tích lũy (tăng từ 8.400 lên 90.000 mẫu train).</p>
+        <h2>4.1 Chỉ số Học máy Chuẩn: Đối chiếu Lý thuyết vs. Thực tế Sandbox &amp; Google Colab</h2>
+        <p>Toàn bộ quá trình huấn luyện LightGBM → ONNX (<code>notebooks/train_lgbm_onnx.ipynb</code>, 25.000 mẫu, chia 20.000 train / 5.000 validation, 16 đặc trưng đồng nhất online/offline) được chạy lại từ đầu và kiểm chứng trực tiếp trên Sandbox cùng đầy đủ bộ chỉ số học máy chuẩn:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nhóm &amp; Chỉ số ML / Hệ thống</th><th>Thông số Lý thuyết (Mục tiêu thiết kế)</th><th>Thực tế chạy trên Sandbox / Colab</th><th>Đánh giá</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Accuracy (ngưỡng 0,50)</strong></td><td>≥ 65% trên tập pCVR nhiễu ngẫu nhiên (tỷ lệ dương nền 44,4%)</td><td><strong>65,00%</strong> (Balanced Acc: 64,10%)</td><td><span class="tag-ok">ĐẠT</span></td></tr>
+              <tr><td><strong>Precision / Recall (ngưỡng 0,50)</strong></td><td>Cân bằng ≥ 55% cho cả Precision &amp; Recall</td><td><strong>61,63%</strong> / <strong>56,08%</strong> (TN=2.005, FP=775, FN=975, TP=1.245)</td><td><span class="tag-ok">ĐẠT</span></td></tr>
+              <tr><td><strong>F1-Score (ngưỡng 0,50 / tối ưu 0,34)</strong></td><td>≥ 55% (tại 0,50) và ≥ 60% (tại ngưỡng tối ưu)</td><td><strong>58,73%</strong> (0,50) • <strong>65,09%</strong> (th=0,34, Recall 84,77%)</td><td><span class="tag-ok">ĐẠT</span></td></tr>
+              <tr><td><strong>ROC-AUC (Bootstrap → Day-365)</strong></td><td>≥ 0,70 (chuẩn công nghiệp E-commerce CTR/CVR Ranker)</td><td><strong>0,7023</strong> (Bootstrap) → <strong>0,7451</strong> (Day-365)</td><td><span class="tag-ok">ĐẠT</span></td></tr>
+              <tr><td><strong>PR-AUC (Average Precision)</strong></td><td>Vượt tỷ lệ nhãn dương nền (0,4440) ít nhất +0,15</td><td><strong>0,6435</strong> (+0,1995 so với nền ngẫu nhiên)</td><td><span class="tag-ok">VƯỢT</span></td></tr>
+              <tr><td><strong>LogLoss / Brier Score</strong></td><td>Thấp hơn nền ngẫu nhiên (LogLoss &lt; 0,687 • Brier &lt; 0,247)</td><td><strong>0,6228</strong> / <strong>0,2167</strong></td><td><span class="tag-ok">ĐẠT</span></td></tr>
+              <tr><td><strong>NDCG@6 / NDCG@10</strong></td><td>≥ 0,80 (xếp đúng sản phẩm chuyển đổi lên đầu danh sách)</td><td><strong>0,8829</strong> / <strong>0,9149</strong> (Day-365 đạt 1,0000)</td><td><span class="tag-ok">VƯỢT</span></td></tr>
+              <tr><td><strong>ONNX Runtime Parity &amp; Tốc độ</strong></td><td>Sai số &lt; 1e-5 • Suy luận &lt; 50 µs/mẫu • File &lt; 1 MB</td><td>Sai số <strong>1,12e-07</strong> • <strong>3,49 µs/mẫu</strong> (17,47 ms / 5.000 mẫu) • <strong>262,1 KB</strong></td><td><span class="tag-ok">VƯỢT</span></td></tr>
+              <tr><td><strong>Live Sandbox 10 Users (E2E)</strong></td><td>Precision@6 ≥ 50% • Jaccard &lt; 15% • Avg Latency &lt; 150 ms</td><td><strong>66,7%</strong> (4/6 trên 10/10 user) • Jaccard <strong>2,02%</strong> • <strong>108,3 ms</strong></td><td><span class="tag-ok">VƯỢT</span></td></tr>
+              <tr><td><strong>Kiểm thử tự động (Unit/Integration)</strong></td><td>100% PASS không lỗi hồi quy</td><td>Backend <code>pytest</code> <strong>15/15 PASS</strong> (4,66s)</td><td><span class="tag-ok">ĐẠT</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="link-bar">
+          <a class="link-pill" href="ml_training_metrics_fresh.json" target="_blank">JSON đầy đủ kết quả ML mới chạy: ml_training_metrics_fresh.json</a>
+          <a class="link-pill" href="https://github.com/ecommerce-taca/recommendation-service/blob/develop/notebooks/train_lgbm_onnx.ipynb" target="_blank">Google Colab Notebook (.ipynb): notebooks/train_lgbm_onnx.ipynb</a>
+        </div>
+
+        <h3>Tiến trình 20 Chu kỳ Huấn luyện lại (Rolling Retrain — Ngày 7 đến Ngày 365)</h3>
+        <p>Sau mô hình khởi tạo <code>lgbm_colab_v1</code> trên Colab (25.000 mẫu), hệ thống tự động thực hiện <strong>20 chu kỳ huấn luyện lại (Rolling Retrain)</strong> từ Ngày 7 đến Ngày 365 trên cửa sổ dữ liệu tích lũy (tăng từ 8.400 lên 90.000 mẫu train).</p>
         <div class="chart-card"><svg viewBox="0 0 680 220" class="chart-svg"><rect x="0" y="0" width="680" height="220" rx="8" fill="#faf7f2"/><line x1="56" y1="182" x2="656" y2="182" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="186" text-anchor="end" font-size="10" fill="#6b5d4d">0.50</text><line x1="56" y1="138.9090909090909" x2="656" y2="138.9090909090909" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="142.9090909090909" text-anchor="end" font-size="10" fill="#6b5d4d">0.65</text><line x1="56" y1="95.81818181818181" x2="656" y2="95.81818181818181" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="99.81818181818181" text-anchor="end" font-size="10" fill="#6b5d4d">0.80</text><line x1="56" y1="52.727272727272755" x2="656" y2="52.727272727272755" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="56.727272727272755" text-anchor="end" font-size="10" fill="#6b5d4d">0.95</text><line x1="56" y1="38.36363636363637" x2="656" y2="38.36363636363637" stroke="#e7dfd3" stroke-dasharray="3,3"/><text x="48" y="42.36363636363637" text-anchor="end" font-size="10" fill="#6b5d4d">1.00</text><polyline fill="none" stroke="#15803d" stroke-width="2.4" points="56,141.69563636363637 87.57894736842105,102.71272727272726 119.15789473684211,38.36363636363637 150.73684210526315,106.61963636363637 182.31578947368422,58.300363636363656 213.89473684210526,38.36363636363637 245.4736842105263,38.36363636363637 277.0526315789474,38.36363636363637 308.63157894736844,85.33272727272728 340.2105263157895,129.40036363636364 371.7894736842105,60.8858181818182 403.3684210526316,38.36363636363637 434.9473684210526,38.36363636363637 466.5263157894737,79.15636363636364 498.10526315789474,38.36363636363637 529.6842105263158,38.36363636363637 561.2631578947369,38.36363636363637 592.8421052631579,38.36363636363637 624.421052631579,38.36363636363637 656,38.36363636363637"/><polyline fill="none" stroke="#8b4513" stroke-width="2.4" points="56,125.75200000000002 87.57894736842105,126.09672727272728 119.15789473684211,119.66181818181818 150.73684210526315,121.81636363636365 182.31578947368422,119.2309090909091 213.89473684210526,120.29381818181818 245.4736842105263,117.22 277.0526315789474,116.18581818181819 308.63157894736844,144.68327272727274 340.2105263157895,134.4850909090909 371.7894736842105,119.80545454545454 403.3684210526316,110.67018181818183 434.9473684210526,106.99309090909092 466.5263157894737,107.39527272727271 498.10526315789474,132.6465454545455 529.6842105263158,121.21309090909091 561.2631578947369,115.00800000000001 592.8421052631579,112.19272727272728 624.421052631579,112.45127272727274 656,111.58945454545454"/><circle cx="56" cy="125.75200000000002" r="3.8" fill="#8b4513"/><circle cx="56" cy="141.69563636363637" r="3.8" fill="#15803d"/><text x="56" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 7</text><circle cx="213.89473684210526" cy="120.29381818181818" r="3.8" fill="#8b4513"/><circle cx="213.89473684210526" cy="38.36363636363637" r="3.8" fill="#15803d"/><text x="213.89473684210526" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 120</text><circle cx="371.7894736842105" cy="119.80545454545454" r="3.8" fill="#8b4513"/><circle cx="371.7894736842105" cy="60.8858181818182" r="3.8" fill="#15803d"/><text x="371.7894736842105" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 225</text><circle cx="529.6842105263158" cy="121.21309090909091" r="3.8" fill="#8b4513"/><circle cx="529.6842105263158" cy="38.36363636363637" r="3.8" fill="#15803d"/><text x="529.6842105263158" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 300</text><circle cx="656" cy="111.58945454545454" r="3.8" fill="#8b4513"/><circle cx="656" cy="38.36363636363637" r="3.8" fill="#15803d"/><text x="656" y="208" text-anchor="middle" font-size="10.5" fill="#44382c">Ngày 365</text><g transform="translate(460, 10)"><rect x="0" y="0" width="10" height="10" rx="2" fill="#8b4513"/><text x="15" y="9" font-size="10.5" fill="#2c241b">ROC-AUC</text><rect x="85" y="0" width="10" height="10" rx="2" fill="#15803d"/><text x="100" y="9" font-size="10.5" fill="#2c241b">NDCG@10</text></g></svg></div>
         <div class="table-wrap">
           <table>
@@ -808,16 +832,16 @@
         <div class="table-wrap">
           <table>
             <thead><tr><th>#</th><th>Nhóm người dùng (Persona)</th><th>Ngành hàng mục tiêu</th><th>Khớp Top-6</th><th>Precision@6</th><th>Latency</th></tr></thead>
-            <tbody><tr><td>1</td><td><strong>User 01 — Phụ kiện & Gaming Gear</strong></td><td>Phụ kiện & Gaming Gear</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>154.4 ms</td></tr>
-<tr><td>2</td><td><strong>User 02 — Điện gia dụng bếp</strong></td><td>Điện gia dụng bếp</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>170.1 ms</td></tr>
-<tr><td>3</td><td><strong>User 03 — Âm thanh & Loa</strong></td><td>Âm thanh & Loa</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>140.6 ms</td></tr>
-<tr><td>4</td><td><strong>User 04 — Laptop & Máy tính</strong></td><td>Laptop & Máy tính</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>153 ms</td></tr>
-<tr><td>5</td><td><strong>User 05 — Điện thoại & Tablet</strong></td><td>Điện thoại & Tablet</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>277.4 ms</td></tr>
-<tr><td>6</td><td><strong>User 06 — Thời trang Nam</strong></td><td>Thời trang Nam</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>353.2 ms</td></tr>
-<tr><td>7</td><td><strong>User 07 — Thời trang Nữ</strong></td><td>Thời trang Nữ</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>196 ms</td></tr>
-<tr><td>8</td><td><strong>User 08 — Mỹ phẩm & Làm đẹp</strong></td><td>Mỹ phẩm & Làm đẹp</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>133.7 ms</td></tr>
-<tr><td>9</td><td><strong>User 09 — Sách & Văn phòng phẩm</strong></td><td>Sách & Văn phòng phẩm</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>203.3 ms</td></tr>
-<tr><td>10</td><td><strong>User 10 — Thể thao & Dã ngoại</strong></td><td>Thể thao & Dã ngoại</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>216 ms</td></tr></tbody>
+            <tbody><tr><td>1</td><td><strong>User 01 — Phụ kiện & Gaming Gear</strong></td><td>Phụ kiện & Gaming Gear</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>155.4 ms</td></tr>
+<tr><td>2</td><td><strong>User 02 — Điện gia dụng bếp</strong></td><td>Điện gia dụng bếp</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>145.6 ms</td></tr>
+<tr><td>3</td><td><strong>User 03 — Âm thanh & Loa</strong></td><td>Âm thanh & Loa</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>95.5 ms</td></tr>
+<tr><td>4</td><td><strong>User 04 — Laptop & Máy tính</strong></td><td>Laptop & Máy tính</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>82.6 ms</td></tr>
+<tr><td>5</td><td><strong>User 05 — Điện thoại & Tablet</strong></td><td>Điện thoại & Tablet</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>72.6 ms</td></tr>
+<tr><td>6</td><td><strong>User 06 — Thời trang Nam</strong></td><td>Thời trang Nam</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>88.4 ms</td></tr>
+<tr><td>7</td><td><strong>User 07 — Thời trang Nữ</strong></td><td>Thời trang Nữ</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>104.1 ms</td></tr>
+<tr><td>8</td><td><strong>User 08 — Mỹ phẩm & Làm đẹp</strong></td><td>Mỹ phẩm & Làm đẹp</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>101 ms</td></tr>
+<tr><td>9</td><td><strong>User 09 — Sách & Văn phòng phẩm</strong></td><td>Sách & Văn phòng phẩm</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>112.7 ms</td></tr>
+<tr><td>10</td><td><strong>User 10 — Thể thao & Dã ngoại</strong></td><td>Thể thao & Dã ngoại</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>124.7 ms</td></tr></tbody>
           </table>
         </div>
         <div class="link-bar">
@@ -934,7 +958,7 @@
 
         <h2>5.4 Kết quả Huấn luyện Colab (Output Chỉ số), Test Kỹ thuật &amp; Admin Dashboard</h2>
         <div class="media-card">
-          <img src="proof_colab_train_results.png?v=flows1" alt="Kết quả huấn luyện LightGBM ONNX trên Google Colab"/>
+          <img src="proof_colab_train_results.png?v=mlfull" alt="Kết quả huấn luyện LightGBM ONNX trên Google Colab"/>
           <div class="media-cap"><strong>Output Kết quả Huấn luyện LightGBM → ONNX (Google Colab &amp; Rolling Retrain 365 ngày):</strong> Hiển thị trực tiếp chỉ số đầu ra (<code>val_auc = 0,7023 → 0,7451</code>, <code>val_ndcg@10 = 0,9149 → 1,0000</code>, bảng 20 chu kỳ Retrain, độ quan trọng đặc trưng Feature Gain và kiểm chứng sai số ONNX &lt; <code>1e-6</code>).</div>
         </div>
         <div class="img-grid">

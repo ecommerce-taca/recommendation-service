@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798796084,
+  "timestamp": 1798799126,
   "catalog_summary": {
     "total_products": 203,
     "total_categories": 10,
@@ -23,16 +23,16 @@
     "mean_pairwise_jaccard_overlap": 0.0202,
     "unique_skus_recommended_across_10_users": 52,
     "max_possible_skus": 60,
-    "mean_latency_ms": 199.8
+    "mean_latency_ms": 108.3
   },
   "guest_cold_start": {
     "persona": "Guest (Cold-Start)",
     "user_id": null,
-    "device_id": "bench-guest-1798796084",
+    "device_id": "bench-guest-1798799126",
     "target_category_id": null,
     "target_category_name": "Không có (Khách vãng lai)",
     "seed_interactions": [],
-    "latency_ms": 162.5,
+    "latency_ms": 52.4,
     "model_version": "lgbm_colab_v1",
     "personalized": false,
     "precision_at_6": null,
@@ -45,7 +45,7 @@
         "price": null,
         "reason_code": "BUDGET_MATCH",
         "score": 0.2547,
-        "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
+        "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=480&auto=format&fit=crop&q=80"
       },
       {
         "sku_id": "sku-seed-cat-fashion-men-009",
@@ -55,7 +55,7 @@
         "price": null,
         "reason_code": "BUDGET_MATCH",
         "score": 0.2311,
-        "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
+        "image_url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=480&auto=format&fit=crop&q=80"
       },
       {
         "sku_id": "sku-seed-cat-sports-023",
@@ -65,7 +65,7 @@
         "price": null,
         "reason_code": "BUDGET_MATCH",
         "score": 0.2246,
-        "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
+        "image_url": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=480&auto=format&fit=crop&q=80"
       },
       {
         "sku_id": "sku-seed-cat-fashion-women-023",
@@ -75,7 +75,7 @@
         "price": null,
         "reason_code": "BUDGET_MATCH",
         "score": 0.2231,
-        "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+        "image_url": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=480&auto=format&fit=crop&q=80"
       },
       {
         "sku_id": "sku-seed-cat-fashion-women-003",
@@ -85,17 +85,17 @@
         "price": null,
         "reason_code": "BUDGET_MATCH",
         "score": 0.2222,
-        "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=80"
+        "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=480&auto=format&fit=crop&q=80"
       },
       {
-        "sku_id": "sku-seed-cat-beauty-016",
-        "title": "Son Dưỡng Có Màu Dior Addict Lip Glow 001",
-        "category_id": "cat-beauty",
-        "category_name": "Mỹ phẩm & Làm đẹp",
+        "sku_id": "sku-seed-cat-sports-017",
+        "title": "Đèn Pin Đội Đầu Cắm Trại Siêu Sáng Sạc USB-C",
+        "category_id": "cat-sports",
+        "category_name": "Thể thao & Dã ngoại",
         "price": null,
         "reason_code": "NEW_DISCOVERY",
-        "score": 0.1336,
-        "image_url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=80"
+        "score": 0.197,
+        "image_url": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=480&auto=format&fit=crop&q=80"
       }
     ]
   },
@@ -103,8 +103,8 @@
     {
       "user_index": 1,
       "persona": "User 01 — Phụ kiện & Gaming Gear",
-      "user_id": "user_01_1798796084",
-      "device_id": "dev_u01_1798796084",
+      "user_id": "user_01_1798799126",
+      "device_id": "dev_u01_1798799126",
       "target_category_id": "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
       "target_category_name": "Phụ kiện & Gaming Gear",
       "seed_interactions": [
@@ -117,7 +117,7 @@
           "title": "Củ sạc UGREEN Nexode 65W"
         }
       ],
-      "latency_ms": 154.4,
+      "latency_ms": 155.4,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -171,25 +171,25 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.418,
-          "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-books-031",
-          "title": "Sách Khởi Nghiệp Tinh Gọn - Eric Ries",
-          "category_id": "cat-books",
-          "category_name": "Sách & Văn phòng phẩm",
+          "sku_id": "sku-seed-cat-beauty-005",
+          "title": "Son Kem Lì 3CE Velvet Lip Tint Màu Taupe",
+          "category_id": "cat-beauty",
+          "category_name": "Mỹ phẩm & Làm đẹp",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.2194,
-          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+          "score": 0.2871,
+          "image_url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=480&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
       "user_index": 2,
       "persona": "User 02 — Điện gia dụng bếp",
-      "user_id": "user_02_1798796084",
-      "device_id": "dev_u02_1798796084",
+      "user_id": "user_02_1798799126",
+      "device_id": "dev_u02_1798799126",
       "target_category_id": "01a2b6fa-26bd-712f-bde6-3384789d1cf0",
       "target_category_name": "Điện gia dụng bếp",
       "seed_interactions": [
@@ -202,7 +202,7 @@
           "title": "Máy ép chậm Hurom H310A"
         }
       ],
-      "latency_ms": 170.1,
+      "latency_ms": 145.6,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -256,25 +256,25 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.418,
-          "image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-books-010",
-          "title": "Sách Muôn Kiếp Nhân Sinh - Nguyên Phong",
-          "category_id": "cat-books",
-          "category_name": "Sách & Văn phòng phẩm",
+          "sku_id": "sku-seed-cat-sports-024",
+          "title": "Con Lăn Giãn Cơ Foam Roller Massage Phục Hồi",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.1128,
-          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+          "score": 0.2248,
+          "image_url": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=480&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
       "user_index": 3,
       "persona": "User 03 — Âm thanh & Loa",
-      "user_id": "user_03_1798796084",
-      "device_id": "dev_u03_1798796084",
+      "user_id": "user_03_1798799126",
+      "device_id": "dev_u03_1798799126",
       "target_category_id": "01a2b6fa-04b3-741d-b2a3-803607e45444",
       "target_category_name": "Âm thanh & Loa",
       "seed_interactions": [
@@ -287,7 +287,7 @@
           "title": "Loa Sony SRS-XB100"
         }
       ],
-      "latency_ms": 140.6,
+      "latency_ms": 95.5,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -341,25 +341,25 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.4216,
-          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-beauty-024",
-          "title": "Phấn Phủ Kiềm Dầu Innisfree No Sebum Mineral",
-          "category_id": "cat-beauty",
-          "category_name": "Mỹ phẩm & Làm đẹp",
+          "sku_id": "sku-seed-cat-fashion-women-015",
+          "title": "Túi Tote Nữ Vải Canvas In Chữ Tối Giản",
+          "category_id": "cat-fashion-women",
+          "category_name": "Thời trang Nữ",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.1978,
-          "image_url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=80"
+          "score": 0.2091,
+          "image_url": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=480&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
       "user_index": 4,
       "persona": "User 04 — Laptop & Máy tính",
-      "user_id": "user_04_1798796084",
-      "device_id": "dev_u04_1798796084",
+      "user_id": "user_04_1798799126",
+      "device_id": "dev_u04_1798799126",
       "target_category_id": "01a2b6f9-d020-746e-900a-dbcb13d2021b",
       "target_category_name": "Laptop & Máy tính",
       "seed_interactions": [
@@ -372,7 +372,7 @@
           "title": "HP Pavilion 15 eg"
         }
       ],
-      "latency_ms": 153.0,
+      "latency_ms": 82.6,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -426,25 +426,25 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.4216,
-          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-beauty-014",
-          "title": "Nước Hoa Nữ Dior Miss Dior Blooming Bouquet 50ml",
-          "category_id": "cat-beauty",
-          "category_name": "Mỹ phẩm & Làm đẹp",
+          "sku_id": "sku-seed-cat-fashion-men-017",
+          "title": "Quần Jogger Nam Kaki Túi Hộp Streetwear",
+          "category_id": "cat-fashion-men",
+          "category_name": "Thời trang Nam",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.1874,
-          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=80"
+          "score": 0.3653,
+          "image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=480&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
       "user_index": 5,
       "persona": "User 05 — Điện thoại & Tablet",
-      "user_id": "user_05_1798796084",
-      "device_id": "dev_u05_1798796084",
+      "user_id": "user_05_1798799126",
+      "device_id": "dev_u05_1798799126",
       "target_category_id": "01a2b6f9-6d91-72db-b86a-2a3b19e7e469",
       "target_category_name": "Điện thoại & Tablet",
       "seed_interactions": [
@@ -457,7 +457,7 @@
           "title": "iPad Air M2 11 inch 128GB"
         }
       ],
-      "latency_ms": 277.4,
+      "latency_ms": 72.6,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -511,25 +511,25 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.418,
-          "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-books-027",
-          "title": "Tập Vở Kẻ Ngang Campus 120 Trang Lốc 5 Cuốn",
+          "sku_id": "sku-seed-cat-books-003",
+          "title": "Sách Atomic Habits - Thay Đổi Tí Hon Hiệu Quả Bất Ngờ",
           "category_id": "cat-books",
           "category_name": "Sách & Văn phòng phẩm",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.0898,
-          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+          "score": 0.2619,
+          "image_url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=480&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
       "user_index": 6,
       "persona": "User 06 — Thời trang Nam",
-      "user_id": "user_06_1798796084",
-      "device_id": "dev_u06_1798796084",
+      "user_id": "user_06_1798799126",
+      "device_id": "dev_u06_1798799126",
       "target_category_id": "cat-fashion-men",
       "target_category_name": "Thời trang Nam",
       "seed_interactions": [
@@ -542,7 +542,7 @@
           "title": "Quần Jeans Nam Slimfit Routine Xanh Đậm"
         }
       ],
-      "latency_ms": 353.2,
+      "latency_ms": 88.4,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -556,7 +556,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.8124,
-          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-men-009",
@@ -566,7 +566,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.8094,
-          "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-men-004",
@@ -576,7 +576,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7881,
-          "image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-men-008",
@@ -586,7 +586,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7688,
-          "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-women-029",
@@ -596,25 +596,25 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.5434,
-          "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-beauty-008",
-          "title": "Phấn Nước Cushion Laneige Neo Matte SPF42",
-          "category_id": "cat-beauty",
-          "category_name": "Mỹ phẩm & Làm đẹp",
+          "sku_id": "sku-seed-cat-books-022",
+          "title": "Bảng Kế Hoạch Tuần Mica Để Bàn Kèm Bút",
+          "category_id": "cat-books",
+          "category_name": "Sách & Văn phòng phẩm",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.2568,
-          "image_url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=80"
+          "score": 0.3035,
+          "image_url": "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=480&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
       "user_index": 7,
       "persona": "User 07 — Thời trang Nữ",
-      "user_id": "user_07_1798796084",
-      "device_id": "dev_u07_1798796084",
+      "user_id": "user_07_1798799126",
+      "device_id": "dev_u07_1798799126",
       "target_category_id": "cat-fashion-women",
       "target_category_name": "Thời trang Nữ",
       "seed_interactions": [
@@ -627,7 +627,7 @@
           "title": "Áo Blazer Nữ Dáng Suông Công Sở Thanh Lịch"
         }
       ],
-      "latency_ms": 196.0,
+      "latency_ms": 104.1,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -641,7 +641,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7967,
-          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-women-001",
@@ -651,7 +651,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7574,
-          "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-women-009",
@@ -661,7 +661,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7723,
-          "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-women-007",
@@ -671,7 +671,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.757,
-          "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-men-013",
@@ -681,25 +681,25 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.539,
-          "image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-books-031",
-          "title": "Sách Khởi Nghiệp Tinh Gọn - Eric Ries",
-          "category_id": "cat-books",
-          "category_name": "Sách & Văn phòng phẩm",
+          "sku_id": "sku-seed-cat-sports-006",
+          "title": "Lều Cắm Trại Tự Bung 4 Người Naturehike Chống Mưa",
+          "category_id": "cat-sports",
+          "category_name": "Thể thao & Dã ngoại",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.2595,
-          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+          "score": 0.1306,
+          "image_url": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=480&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
       "user_index": 8,
       "persona": "User 08 — Mỹ phẩm & Làm đẹp",
-      "user_id": "user_08_1798796084",
-      "device_id": "dev_u08_1798796084",
+      "user_id": "user_08_1798799126",
+      "device_id": "dev_u08_1798799126",
       "target_category_id": "cat-beauty",
       "target_category_name": "Mỹ phẩm & Làm đẹp",
       "seed_interactions": [
@@ -712,7 +712,7 @@
           "title": "Nước Tẩy Trang Bioderma Sensibio H2O 500ml"
         }
       ],
-      "latency_ms": 133.7,
+      "latency_ms": 101.0,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -726,7 +726,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7923,
-          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-beauty-001",
@@ -736,7 +736,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7574,
-          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-beauty-008",
@@ -746,7 +746,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7354,
-          "image_url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-beauty-009",
@@ -756,7 +756,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7294,
-          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-women-003",
@@ -766,25 +766,25 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.4921,
-          "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-sports-005",
-          "title": "Bình Nước Giữ Nhiệt LocknLock Energetic 550ml",
+          "sku_id": "sku-seed-cat-sports-007",
+          "title": "Bóng Đá Động Lực UHV 2.07 Số 5 Tiêu Chuẩn FIFA",
           "category_id": "cat-sports",
           "category_name": "Thể thao & Dã ngoại",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.4172,
-          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+          "score": 0.4335,
+          "image_url": "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=480&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
       "user_index": 9,
       "persona": "User 09 — Sách & Văn phòng phẩm",
-      "user_id": "user_09_1798796084",
-      "device_id": "dev_u09_1798796084",
+      "user_id": "user_09_1798799126",
+      "device_id": "dev_u09_1798799126",
       "target_category_id": "cat-books",
       "target_category_name": "Sách & Văn phòng phẩm",
       "seed_interactions": [
@@ -797,7 +797,7 @@
           "title": "Sách Đắc Nhân Tâm - Dale Carnegie (Bìa Cứng)"
         }
       ],
-      "latency_ms": 203.3,
+      "latency_ms": 112.7,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -811,7 +811,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7515,
-          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-books-004",
@@ -821,7 +821,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7469,
-          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-books-006",
@@ -831,7 +831,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7009,
-          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-books-003",
@@ -841,7 +841,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.6924,
-          "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-beauty-004",
@@ -851,25 +851,25 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.5283,
-          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-fashion-women-021",
-          "title": "Áo Kiểu Nữ Tay Phồng Cổ Vuông",
+          "sku_id": "sku-seed-cat-fashion-women-020",
+          "title": "Sandal Nữ Quai Mảnh Đế Xuồng Nhẹ",
           "category_id": "cat-fashion-women",
           "category_name": "Thời trang Nữ",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.3717,
-          "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&auto=format&fit=crop&q=80"
+          "score": 0.3219,
+          "image_url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=480&auto=format&fit=crop&q=80"
         }
       ]
     },
     {
       "user_index": 10,
       "persona": "User 10 — Thể thao & Dã ngoại",
-      "user_id": "user_10_1798796084",
-      "device_id": "dev_u10_1798796084",
+      "user_id": "user_10_1798799126",
+      "device_id": "dev_u10_1798799126",
       "target_category_id": "cat-sports",
       "target_category_name": "Thể thao & Dã ngoại",
       "seed_interactions": [
@@ -882,7 +882,7 @@
           "title": "Thảm Tập Yoga TPE 2 Lớp 8mm Chống Trượt"
         }
       ],
-      "latency_ms": 216.0,
+      "latency_ms": 124.7,
       "model_version": "lgbm_colab_v1",
       "personalized": true,
       "hits_in_target_category": 4,
@@ -896,7 +896,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7496,
-          "image_url": "https://images.unsplash.com/photo-1517649763962-0c6232660138?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-sports-023",
@@ -906,7 +906,7 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.7379,
-          "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-sports-004",
@@ -916,7 +916,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.701,
-          "image_url": "https://images.unsplash.com/photo-1517649763962-0c6232660138?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-sports-009",
@@ -926,7 +926,7 @@
           "price": null,
           "reason_code": "FREQUENTLY_BOUGHT_TOGETHER",
           "score": 0.7279,
-          "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=480&auto=format&fit=crop&q=80"
         },
         {
           "sku_id": "sku-seed-cat-fashion-men-029",
@@ -936,17 +936,17 @@
           "price": null,
           "reason_code": "SIMILAR_RECENT_VIEW",
           "score": 0.5048,
-          "image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&auto=format&fit=crop&q=80"
+          "image_url": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=480&auto=format&fit=crop&q=80"
         },
         {
-          "sku_id": "sku-seed-cat-beauty-032",
-          "title": "Kem Chống Nắng Anessa Perfect UV Milk 60ml",
+          "sku_id": "sku-seed-cat-beauty-018",
+          "title": "Mascara Kiss Me Heroine Make Long & Curl",
           "category_id": "cat-beauty",
           "category_name": "Mỹ phẩm & Làm đẹp",
           "price": null,
           "reason_code": "NEW_DISCOVERY",
-          "score": 0.3872,
-          "image_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=80"
+          "score": 0.4334,
+          "image_url": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=480&auto=format&fit=crop&q=80"
         }
       ]
     }
