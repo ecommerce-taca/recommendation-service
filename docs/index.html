@@ -888,27 +888,27 @@
         <h2>5.1 Luồng 1: Khách vãng lai → Đăng ký → Xác thực Email qua MailHog → Đăng nhập &amp; Onboarding</h2>
         <div class="img-grid">
           <div class="media-card">
-            <img src="flow1_01_guest_home.png?v=fix4" alt="Bước 1.1 — Khách vãng lai trước khi đăng ký"/>
+            <img src="flow1_01_guest_home.png?v=fix5" alt="Bước 1.1 — Khách vãng lai trước khi đăng ký"/>
             <div class="media-cap"><strong>Bước 1.1 — Khách vãng lai (Cold-Start):</strong> Chưa đăng nhập, kệ <em>Gợi ý hôm nay dành cho bạn</em> hiển thị danh sách Trending tổng hợp từ 43 sản phẩm thật.</div>
           </div>
           <div class="media-card">
-            <img src="flow1_02_register_form.png?v=fix4" alt="Bước 1.2 — Form đăng ký tài khoản mới"/>
+            <img src="flow1_02_register_form.png?v=fix5" alt="Bước 1.2 — Form đăng ký tài khoản mới"/>
             <div class="media-cap"><strong>Bước 1.2 — Đăng ký Tài khoản Mới:</strong> Điền đầy đủ 5 trường hợp lệ (<em>Phạm Tân Binh</em>, <code>tanbinh.798214@taca.vn</code>, SĐT &amp; mật khẩu xác nhận).</div>
           </div>
           <div class="media-card">
-            <img src="flow1_02b_mailhog_verify.png?v=fix4" alt="Bước 1.3 — Email xác thực trên MailHog"/>
+            <img src="flow1_02b_mailhog_verify.png?v=fix5" alt="Bước 1.3 — Email xác thực trên MailHog"/>
             <div class="media-cap"><strong>Bước 1.3 — Nhận Email Xác thực trên MailHog (<code>127.0.0.1:8025</code>):</strong> Hệ thống gửi email tiêu đề <em>"Xác thực email"</em> kèm đường dẫn kích hoạt tài khoản thật.</div>
           </div>
           <div class="media-card">
-            <img src="flow1_02c_verify_success.png?v=fix4" alt="Bước 1.4 — Xác thực email thành công"/>
+            <img src="flow1_02c_verify_success.png?v=fix5" alt="Bước 1.4 — Xác thực email thành công"/>
             <div class="media-cap"><strong>Bước 1.4 — Kích hoạt Tài khoản Thành công:</strong> Mở link xác thực từ MailHog → xác nhận <em>"Xác thực email thành công! Tài khoản của bạn đã được kích hoạt."</em></div>
           </div>
           <div class="media-card">
-            <img src="flow1_04_after_onboarding.png?v=fix4" alt="Bước 1.5 — Đăng nhập lần đầu tài khoản vừa xác thực"/>
+            <img src="flow1_04_after_onboarding.png?v=fix5" alt="Bước 1.5 — Đăng nhập lần đầu tài khoản vừa xác thực"/>
             <div class="media-cap"><strong>Bước 1.5 — Đăng nhập tài khoản mới (<code>Phạm Tân Binh</code>):</strong> Tài khoản mới chưa có lịch sử click hiển thị danh sách gợi ý khởi tạo đa ngành từ kho thật.</div>
           </div>
           <div class="media-card">
-            <img src="onboarding_modal_popup.png" alt="Bước 1.6 — Popup Onboarding chọn sở thích"/>
+            <img src="onboarding_modal_popup.png?v=fix5" alt="Bước 1.6 — Popup Onboarding chọn sở thích"/>
             <div class="media-cap"><strong>Bước 1.6 — Popup Onboarding Sở thích (Cold-Start Nhanh):</strong> Hộp thoại cho phép người dùng mới chọn 1–5 danh mục quan tâm (hoặc bấm Bỏ qua).</div>
           </div>
         </div>
@@ -916,55 +916,55 @@
         <h2>5.2 Luồng 2: Click Xem 1 &amp; Nhiều Sản phẩm / Shop → Gợi ý Tương tự → Cập nhật Realtime &amp; Bấm "Xem thêm"</h2>
         <div class="img-grid">
           <div class="media-card">
-            <img src="flow2_01_browse_category.png?v=fix4" alt="Bước 2.1 — Duyệt danh mục Laptop và PC"/>
+            <img src="flow2_01_browse_category.png?v=fix5" alt="Bước 2.1 — Duyệt danh mục Laptop và PC"/>
             <div class="media-cap"><strong>Bước 2.1 — Duyệt danh mục Laptop &amp; PC:</strong> Tài khoản <code>Phạm Tân Binh</code> mở danh mục Laptop với 8 mẫu laptop thật từ kho sản phẩm.</div>
           </div>
           <div class="media-card">
-            <img src="flow2_02_pdp_product1.png?v=fix4" alt="Bước 2.2 — Click xem Sản phẩm số 1"/>
+            <img src="flow2_02_pdp_product1.png?v=fix5" alt="Bước 2.2 — Click xem Sản phẩm số 1"/>
             <div class="media-cap"><strong>Bước 2.2 — Click Sản phẩm #1 (Trang chi tiết thật):</strong> Mở trang chi tiết sản phẩm thật (không lỗi 404), SDK tự động ghi nhận sự kiện <code>VIEW_PDP</code> kèm <code>sku_id</code>, <code>category_id</code>, <code>shop_id</code>.</div>
           </div>
           <div class="media-card">
-            <img src="flow2_03_pdp_similar.png?v=fix4" alt="Bước 2.3 — Mục Sản phẩm tương tự trên PDP"/>
+            <img src="flow2_03_pdp_similar.png?v=fix5" alt="Bước 2.3 — Mục Sản phẩm tương tự trên PDP"/>
             <div class="media-cap"><strong>Bước 2.3 — Gợi ý "Sản phẩm tương tự" (Item-to-Item):</strong> Cuộn xuống dưới trang chi tiết sản phẩm #1 — hiển thị các sản phẩm cùng phân khúc qua HNSW Vector &amp; Co-occurrence.</div>
           </div>
           <div class="media-card">
-            <img src="flow2_04_pdp_product2.png?v=fix4" alt="Bước 2.4 — Click tiếp Sản phẩm số 2"/>
+            <img src="flow2_04_pdp_product2.png?v=fix5" alt="Bước 2.4 — Click tiếp Sản phẩm số 2"/>
             <div class="media-cap"><strong>Bước 2.4 — Click tiếp Sản phẩm #2:</strong> Xem thêm mẫu laptop thứ hai để củng cố tín hiệu hành vi theo phiên.</div>
           </div>
           <div class="media-card">
-            <img src="flow2_05_home_realtime_top.png?v=fix4" alt="Bước 2.5 — Trang chủ cập nhật realtime sang 6/6 Laptop"/>
+            <img src="flow2_05_home_realtime_top.png?v=fix5" alt="Bước 2.5 — Trang chủ cập nhật realtime sang 6/6 Laptop"/>
             <div class="media-cap"><strong>Bước 2.5 — Quay về Trang Chủ (Đổi Realtime lập tức):</strong> Từ danh sách đa ngành ban đầu (Bước 1.5), trang chủ lập tức chuyển sang <strong>6/6 Laptop thật</strong> (<em>MacBook Air M3, ASUS TUF Gaming A15, MacBook Air M2, Acer Nitro V 15, Dell Inspiron 14, Lenovo IdeaPad Slim 5</em>).</div>
           </div>
           <div class="media-card">
-            <img src="flow2_06_home_loadmore.png?v=fix4" alt="Bước 2.6 — Bấm Xem thêm và lướt xuống"/>
-            <div class="media-cap"><strong>Bước 2.6 — Bấm "Xem thêm nhiều sản phẩm khác" &amp; lướt xuống:</strong> Danh sách mở rộng mượt mà kết hợp độ liên quan cao và đa dạng khám phá MMR.</div>
+            <img src="flow2_06_home_loadmore.png?v=fix5" alt="Bước 2.6 — Bấm Xem thêm và lướt xuống"/>
+            <div class="media-cap"><strong>Bước 2.6 — Bấm "Xem thêm nhiều sản phẩm khác" &amp; lướt xuống:</strong> Chuyển tiếp mượt mà sang trang tìm kiếm/danh mục đầy đủ từ kho sản phẩm thật.</div>
           </div>
         </div>
 
         <h2>5.3 Luồng 3: Đăng nhập &amp; Đối chiếu Nhiều Tài khoản Khác nhau vs. Tắt Hệ thống AI</h2>
         <div class="img-grid">
           <div class="media-card">
-            <img src="flow3_01_login_modal.png?v=fix4" alt="Bước 3.1 — Form đăng nhập chuyển đổi tài khoản"/>
+            <img src="flow3_01_login_modal.png?v=fix5" alt="Bước 3.1 — Form đăng nhập chuyển đổi tài khoản"/>
             <div class="media-cap"><strong>Bước 3.1 — Đăng nhập chuyển đổi giữa các tài khoản thật:</strong> Xác thực JWT qua Kong Gateway để kiểm chứng hồ sơ gợi ý độc lập của từng người dùng.</div>
           </div>
           <div class="media-card">
-            <img src="frame_03_laptop_top.png?v=fix4" alt="Bước 3.2 — User 1 Trần Công Nghệ hàng đầu"/>
-            <div class="media-cap"><strong>Bước 3.2 — User 1 (<code>demo.tech@taca.vn</code>):</strong> Nhóm sản phẩm công nghệ phù hợp hồ sơ được đẩy lên hàng đầu.</div>
+            <img src="frame_03_laptop_top.png?v=fix5" alt="Bước 3.2 — User 1 Trần Công Nghệ hàng đầu"/>
+            <div class="media-cap"><strong>Bước 3.2 — User 1 (<code>demo.tech@taca.vn</code> — Trần Công Nghệ):</strong> Đẩy nhóm Phụ kiện &amp; Gear công nghệ (TP-Link Tapo P110, Anker 533, LG UltraGear 24GN60R, Logitech MX Master 3S, Keychron K8 Pro, UGREEN 65W) lên đầu.</div>
           </div>
           <div class="media-card">
-            <img src="frame_05_audio_top.png?v=fix4" alt="Bước 3.3 — User 2 Lê Âm Thanh hàng đầu"/>
+            <img src="frame_05_audio_top.png?v=fix5" alt="Bước 3.3 — User 2 Lê Âm Thanh hàng đầu"/>
             <div class="media-cap"><strong>Bước 3.3 — User 2 (<code>demo.audio@taca.vn</code>):</strong> Đẩy ngay <strong>4/4 sản phẩm Âm thanh</strong> (<em>Sony WH-1000XM5, Soundbar Samsung HW-B650, Loa Marshall Emberton II, Samsung Galaxy Buds3 Pro</em>) lên đầu.</div>
           </div>
           <div class="media-card">
-            <img src="frame_06_audio_more.png?v=fix4" alt="Bước 3.4 — User 2 sau khi bấm Xem thêm"/>
-            <div class="media-cap"><strong>Bước 3.4 — User 2 (Bấm "Xem thêm" &amp; lướt xuống):</strong> Mở rộng 24 sản phẩm khác biệt hoàn toàn so với User 1 (Jaccard overlap trung bình chỉ 2,02%).</div>
+            <img src="frame_06_audio_more.png?v=fix5" alt="Bước 3.4 — User 2 sau khi bấm Xem thêm"/>
+            <div class="media-cap"><strong>Bước 3.4 — User 2 (Bấm "Xem thêm" &amp; lướt xuống):</strong> Chuyển sang trang danh sách <code>/search</code> hiển thị 20 sản phẩm thật từ kho Catalog.</div>
           </div>
           <div class="media-card">
-            <img src="frame_07_kitchen_top.png?v=fix4" alt="Bước 3.5 — User 3 Nguyễn Minh Bếp"/>
-            <div class="media-cap"><strong>Bước 3.5 — User 3 (<code>demo.kitchen@taca.vn</code>):</strong> Chuyển tức thời sang nhóm Nhà thông minh &amp; Phụ kiện (<em>UGREEN 65W, Anker 533, TP-Link Tapo P110, LG UltraGear</em>).</div>
+            <img src="frame_07_kitchen_top.png?v=fix5" alt="Bước 3.5 — User 3 Nguyễn Minh Bếp"/>
+            <div class="media-cap"><strong>Bước 3.5 — User 3 (<code>demo.kitchen@taca.vn</code> — Nguyễn Minh Bếp):</strong> Hiển thị nhóm Phụ kiện &amp; Thiết bị bàn làm việc (UGREEN 65W, Anker 533, LG UltraGear 24GN60R, TP-Link Tapo P110, Logitech MX Master 3S, Keychron K8 Pro).<em>UGREEN 65W, Anker 533, TP-Link Tapo P110, LG UltraGear</em>).</div>
           </div>
           <div class="media-card">
-            <img src="frame_01_no_ai_top.png?v=fix4" alt="Bước 3.6 — Đối chiếu khi tắt AI (Catalog tĩnh)"/>
+            <img src="frame_01_no_ai_top.png?v=fix5" alt="Bước 3.6 — Đối chiếu khi tắt AI (Catalog tĩnh)"/>
             <div class="media-cap"><strong>Bước 3.6 — Đối chiếu khi TẮT AI (Baseline tĩnh):</strong> Mọi người dùng đều thấy cùng 1 danh sách cố định, không thay đổi theo hành vi xem hàng.</div>
           </div>
         </div>
