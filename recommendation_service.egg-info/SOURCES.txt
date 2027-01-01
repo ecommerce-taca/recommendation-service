@@ -1,8 +1,0 @@
-README.md
-pyproject.toml
-recommendation_service.egg-info/PKG-INFO
-recommendation_service.egg-info/SOURCES.txt
-recommendation_service.egg-info/dependency_links.txt
-recommendation_service.egg-info/requires.txt
-recommendation_service.egg-info/top_level.txt
-tests/test_foundation.py
