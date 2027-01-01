@@ -89,6 +89,16 @@ class RecommendationOrchestrator:
                     if idx_s == 0 and not last_click_cat:
                         last_click_cat = str(ev_cat)
 
+        preferred_cats = [
+            c.strip()
+            for c in str(user_profile.get("preferred_categories") or "").split(",")
+            if c.strip()
+        ]
+        for idx_p, p_cat in enumerate(preferred_cats[:5]):
+            session_cat_counts[p_cat] = session_cat_counts.get(p_cat, 0) + max(2, 5 - idx_p)
+            if not last_click_cat and idx_p == 0:
+                last_click_cat = p_cat
+
         candidate_map: dict[str, dict[str, Any]] = {}
 
         cooccur_seeds: list[str] = []
@@ -122,6 +132,22 @@ class RecommendationOrchestrator:
                             else:
                                 candidate_map[sku]["cosine_sim"] = max(candidate_map[sku]["cosine_sim"], float(h.get("_score", 0.0)))
                                 candidate_map[sku]["es_doc"] = h
+            except Exception:
+                fallback_used = True
+
+        if preferred_cats and not category_id and self.es_repo is not None:
+            try:
+                for p_cat in preferred_cats[:5]:
+                    for h in await self.es_repo.list_active_items(limit=15, category_id=p_cat):
+                        sku = str(h["sku_id"])
+                        if sku not in candidate_map:
+                            candidate_map[sku] = {
+                                "sku_id": sku,
+                                "source_channel": "ONBOARDING_PREF",
+                                "cosine_sim": 0.72,
+                                "co_occur_score": 0.0,
+                                "es_doc": h,
+                            }
             except Exception:
                 fallback_used = True
 

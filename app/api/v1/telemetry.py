@@ -89,3 +89,71 @@ async def stitch_identity(request: Request, actor: ActorContext = Depends(get_ac
         "data": {"user_id": actor.user_id, "device_id": actor.device_id, "merged_session_items": merged, "status": "STITCHED"},
         "meta": {"request_id": actor.request_id},
     }
+
+
+class OnboardingPreferencesRequest(BaseModel):
+    category_ids: list[str] = Field(default_factory=list, max_length=5)
+    skipped: bool = False
+
+
+@router.get("/preferences")
+async def get_onboarding_preferences(request: Request, actor: ActorContext = Depends(get_actor_context)) -> dict:
+    if not actor.user_id:
+        raise RecommendationError("RECOMMENDATION_UNAUTHORIZED", "Authenticated user required (X-User-ID)", 401)
+    redis_repo = request.app.state.redis_repo
+    profile = await redis_repo.get_user_profile(actor.user_id)
+    session_events = await redis_repo.get_session_events(actor.actor_id, limit=1) if actor.actor_id else []
+    raw_cats = str(profile.get("preferred_categories") or "")
+    preferred_categories = [c.strip() for c in raw_cats.split(",") if c.strip()]
+    completed = profile.get("onboarding_completed") == "1"
+    skipped = profile.get("onboarding_skipped") == "1"
+    has_history = len(session_events) > 0
+    return {
+        "data": {
+            "user_id": actor.user_id,
+            "onboarding_completed": completed,
+            "onboarding_skipped": skipped,
+            "preferred_categories": preferred_categories,
+            "has_history": has_history,
+            "should_prompt": (not completed) and (not skipped) and (not has_history),
+        },
+        "meta": {"request_id": actor.request_id},
+    }
+
+
+@router.post("/preferences")
+async def save_onboarding_preferences(
+    request: Request,
+    body: OnboardingPreferencesRequest,
+    actor: ActorContext = Depends(get_actor_context),
+) -> dict:
+    if not actor.user_id:
+        raise RecommendationError("RECOMMENDATION_UNAUTHORIZED", "Authenticated user required (X-User-ID)", 401)
+    cleaned: list[str] = []
+    seen: set[str] = set()
+    for cid in body.category_ids:
+        c = str(cid).strip()
+        if c and c not in seen:
+            seen.add(c)
+            cleaned.append(c)
+        if len(cleaned) >= 5:
+            break
+
+    is_skipped = bool(body.skipped) or len(cleaned) == 0
+    fields = {
+        "onboarding_completed": "0" if is_skipped else "1",
+        "onboarding_skipped": "1" if is_skipped else "0",
+        "preferred_categories": ",".join(cleaned),
+        "onboarding_updated_at": datetime.now(UTC).isoformat(),
+    }
+    await request.app.state.redis_repo.upsert_user_profile(actor.user_id, fields)
+    return {
+        "data": {
+            "user_id": actor.user_id,
+            "onboarding_completed": not is_skipped,
+            "onboarding_skipped": is_skipped,
+            "preferred_categories": cleaned,
+            "status": "SKIPPED" if is_skipped else "SAVED",
+        },
+        "meta": {"request_id": actor.request_id},
+    }
