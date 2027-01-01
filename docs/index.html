@@ -303,6 +303,19 @@
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .img-grid { grid-template-columns: 1fr; }
     }
+  
+    .media-card img { cursor: zoom-in; transition: transform .18s ease, box-shadow .18s ease; }
+    .media-card img:hover { transform: scale(1.012); box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
+    #taca-lightbox { position:fixed; inset:0; z-index:99999; background:rgba(12,15,22,0.92); display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px 64px; backdrop-filter:blur(4px); }
+    #taca-lightbox.open { display:flex; }
+    #taca-lb-img { max-width:92vw; max-height:78vh; border-radius:10px; box-shadow:0 20px 60px rgba(0,0,0,0.55); background:#fff; object-fit:contain; }
+    #taca-lb-cap { color:#f1f5f9; max-width:920px; text-align:center; margin-top:14px; font-size:14.5px; line-height:1.55; background:rgba(30,41,59,0.75); padding:10px 18px; border-radius:10px; }
+    #taca-lb-counter { position:fixed; top:18px; left:24px; color:#e2e8f0; font-size:13.5px; font-weight:700; background:rgba(30,41,59,0.8); padding:6px 14px; border-radius:999px; }
+    .lb-btn { position:fixed; background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.28); border-radius:999px; width:48px; height:48px; font-size:26px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s; user-select:none; }
+    .lb-btn:hover { background:rgba(255,255,255,0.28); }
+    #taca-lb-close { top:16px; right:22px; width:42px; height:42px; font-size:22px; }
+    #taca-lb-prev { left:18px; top:50%; transform:translateY(-50%); }
+    #taca-lb-next { right:18px; top:50%; transform:translateY(-50%); }
   </style>
 </head>
 <body>
@@ -870,96 +883,96 @@
       <article class="chapter" data-ch="5">
         <div class="ch-kicker">Chương 5</div>
         <h1>Phụ Lục Bằng Chứng Thực Tế</h1>
-        <p class="ch-lead">Toàn bộ bằng chứng chụp màn hình độ phân giải 1440×900 được tổ chức chặt chẽ theo <strong>4 luồng vận hành thực tế</strong>: Đăng ký &amp; Onboarding → Click xem nhiều sản phẩm/shop &amp; bấm "Xem thêm" → Đăng nhập &amp; đối chiếu nhiều tài khoản khác nhau (so với khi tắt AI) → Kết quả huấn luyện Colab (output chỉ số, không chụp code) &amp; kiểm thử kỹ thuật.</p>
+        <p class="ch-lead">Toàn bộ ảnh chụp màn hình độ phân giải 1440×900 được chụp trực tiếp trên 43 sản phẩm thật từ <code>Product-Catalog-Service</code>, xác thực email thật qua <strong>MailHog</strong> và tổ chức theo <strong>4 luồng vận hành hoàn chỉnh</strong>. <em>Mẹo: Bấm vào bất kỳ ảnh nào để phóng to toàn màn hình và dùng nút <strong>‹ / ›</strong> (hoặc phím mũi tên <strong>← / →</strong>) để chuyển ảnh liên tiếp.</em></p>
 
-        <h2>5.1 Luồng 1: Khách vãng lai → Đăng ký Tài khoản Mới → Onboarding Sở thích</h2>
+        <h2>5.1 Luồng 1: Khách vãng lai → Đăng ký → Xác thực Email qua MailHog → Đăng nhập &amp; Onboarding</h2>
         <div class="img-grid">
           <div class="media-card">
-            <img src="flow1_01_guest_home.png?v=flows1" alt="Khách vãng lai trước khi đăng ký"/>
-            <div class="media-cap"><strong>Bước 1.1 — Khách vãng lai (Cold-Start):</strong> Chưa đăng nhập, trang chủ hiển thị danh sách Trending đa ngành với ảnh khớp chuẩn từng sản phẩm.</div>
+            <img src="flow1_01_guest_home.png?v=mh2" alt="Bước 1.1 — Khách vãng lai trước khi đăng ký"/>
+            <div class="media-cap"><strong>Bước 1.1 — Khách vãng lai (Cold-Start):</strong> Chưa đăng nhập, kệ <em>Gợi ý hôm nay dành cho bạn</em> hiển thị danh sách Trending tổng hợp từ 43 sản phẩm thật.</div>
           </div>
           <div class="media-card">
-            <img src="flow1_02_register_form.png?v=flows1" alt="Form đăng ký tài khoản mới"/>
-            <div class="media-cap"><strong>Bước 1.2 — Đăng ký Tài khoản Mới:</strong> Người dùng mới điền thông tin đăng ký tài khoản thật trên giao diện Taca Buyer.</div>
+            <img src="flow1_02_register_form.png?v=mh2" alt="Bước 1.2 — Form đăng ký tài khoản mới"/>
+            <div class="media-cap"><strong>Bước 1.2 — Đăng ký Tài khoản Mới:</strong> Điền đầy đủ 5 trường hợp lệ (<em>Phạm Tân Binh</em>, <code>tanbinh.798214@taca.vn</code>, SĐT &amp; mật khẩu xác nhận).</div>
           </div>
           <div class="media-card">
-            <img src="flow1_03_onboarding_modal.png?v=flows1" alt="Popup Onboarding chọn sở thích"/>
-            <div class="media-cap"><strong>Bước 1.3 — Popup Onboarding lần đầu:</strong> Ngay sau khi tạo tài khoản, hệ thống mở hộp thoại chọn 1–5 danh mục quan tâm (chọn Laptop &amp; Âm thanh).</div>
+            <img src="flow1_02b_mailhog_verify.png?v=mh2" alt="Bước 1.3 — Email xác thực trên MailHog"/>
+            <div class="media-cap"><strong>Bước 1.3 — Nhận Email Xác thực trên MailHog (<code>127.0.0.1:8025</code>):</strong> Hệ thống gửi email tiêu đề <em>"Xác thực email"</em> kèm đường dẫn kích hoạt tài khoản thật.</div>
           </div>
           <div class="media-card">
-            <img src="flow1_04_after_onboarding.png?v=flows1" alt="Trang chủ ngay sau khi lưu Onboarding"/>
-            <div class="media-cap"><strong>Bước 1.4 — Cá nhân hóa ở giây thứ 0:</strong> Ngay khi bấm Lưu Onboarding, kệ <em>Gợi ý hôm nay dành cho bạn</em> tự động lọc đúng nhóm sở thích vừa chọn.</div>
+            <img src="flow1_02c_verify_success.png?v=mh2" alt="Bước 1.4 — Xác thực email thành công"/>
+            <div class="media-cap"><strong>Bước 1.4 — Kích hoạt Tài khoản Thành công:</strong> Mở link xác thực từ MailHog → xác nhận <em>"Xác thực email thành công! Tài khoản của bạn đã được kích hoạt."</em></div>
+          </div>
+          <div class="media-card">
+            <img src="flow1_04_after_onboarding.png?v=mh2" alt="Bước 1.5 — Đăng nhập lần đầu tài khoản vừa xác thực"/>
+            <div class="media-cap"><strong>Bước 1.5 — Đăng nhập tài khoản mới (<code>Phạm Tân Binh</code>):</strong> Tài khoản mới chưa có lịch sử click hiển thị danh sách gợi ý khởi tạo đa ngành từ kho thật.</div>
+          </div>
+          <div class="media-card">
+            <img src="onboarding_modal_popup.png" alt="Bước 1.6 — Popup Onboarding chọn sở thích"/>
+            <div class="media-cap"><strong>Bước 1.6 — Popup Onboarding Sở thích (Cold-Start Nhanh):</strong> Hộp thoại cho phép người dùng mới chọn 1–5 danh mục quan tâm (hoặc bấm Bỏ qua).</div>
           </div>
         </div>
 
-        <h2>5.2 Luồng 2: Click Xem 1 &amp; Nhiều Sản phẩm / Shop → Cập nhật Realtime &amp; Bấm "Xem thêm"</h2>
+        <h2>5.2 Luồng 2: Click Xem 1 &amp; Nhiều Sản phẩm / Shop → Gợi ý Tương tự → Cập nhật Realtime &amp; Bấm "Xem thêm"</h2>
         <div class="img-grid">
           <div class="media-card">
-            <img src="flow2_01_browse_category.png?v=flows1" alt="Duyệt danh mục nhiều sản phẩm và shop"/>
-            <div class="media-cap"><strong>Bước 2.1 — Duyệt danh mục:</strong> Người dùng duyệt trang danh mục với nhiều sản phẩm từ các shop khác nhau.</div>
+            <img src="flow2_01_browse_category.png?v=mh2" alt="Bước 2.1 — Duyệt danh mục Laptop và PC"/>
+            <div class="media-cap"><strong>Bước 2.1 — Duyệt danh mục Laptop &amp; PC:</strong> Tài khoản <code>Phạm Tân Binh</code> mở danh mục Laptop với 8 mẫu laptop thật từ kho sản phẩm.</div>
           </div>
           <div class="media-card">
-            <img src="flow2_02_pdp_product1.png?v=flows1" alt="Click xem sản phẩm số 1"/>
-            <div class="media-cap"><strong>Bước 2.2 — Click Sản phẩm #1:</strong> Mở trang chi tiết sản phẩm đầu tiên, SDK tự động bắn sự kiện <code>VIEW_PDP</code> kèm <code>sku_id</code>, <code>category_id</code>, <code>shop_id</code>.</div>
+            <img src="flow2_02_pdp_product1.png?v=mh2" alt="Bước 2.2 — Click xem Sản phẩm số 1"/>
+            <div class="media-cap"><strong>Bước 2.2 — Click Sản phẩm #1 (Trang chi tiết thật):</strong> Mở trang chi tiết sản phẩm thật (không lỗi 404), SDK tự động ghi nhận sự kiện <code>VIEW_PDP</code> kèm <code>sku_id</code>, <code>category_id</code>, <code>shop_id</code>.</div>
           </div>
           <div class="media-card">
-            <img src="flow2_03_pdp_similar.png?v=flows1" alt="Mục sản phẩm tương tự trên PDP"/>
-            <div class="media-cap"><strong>Bước 2.3 — Gợi ý "Sản phẩm tương tự" (Item-to-Item):</strong> Cuộn xuống dưới trang chi tiết sản phẩm #1 để xem danh sách gợi ý theo HNSW Vector &amp; Co-occurrence.</div>
+            <img src="flow2_03_pdp_similar.png?v=mh2" alt="Bước 2.3 — Mục Sản phẩm tương tự trên PDP"/>
+            <div class="media-cap"><strong>Bước 2.3 — Gợi ý "Sản phẩm tương tự" (Item-to-Item):</strong> Cuộn xuống dưới trang chi tiết sản phẩm #1 — hiển thị các sản phẩm cùng phân khúc qua HNSW Vector &amp; Co-occurrence.</div>
           </div>
           <div class="media-card">
-            <img src="flow2_04_pdp_product2.png?v=flows1" alt="Click tiếp sản phẩm số 2"/>
-            <div class="media-cap"><strong>Bước 2.4 — Click tiếp Sản phẩm #2:</strong> Tiếp tục xem thêm sản phẩm thứ hai để hệ thống tích lũy tín hiệu hành vi đa sản phẩm/shop.</div>
+            <img src="flow2_04_pdp_product2.png?v=mh2" alt="Bước 2.4 — Click tiếp Sản phẩm số 2"/>
+            <div class="media-cap"><strong>Bước 2.4 — Click tiếp Sản phẩm #2:</strong> Xem thêm mẫu laptop thứ hai để củng cố tín hiệu hành vi theo phiên.</div>
           </div>
           <div class="media-card">
-            <img src="flow2_05_home_realtime_top.png?v=flows1" alt="Trang chủ cập nhật realtime"/>
-            <div class="media-cap"><strong>Bước 2.5 — Quay về Trang Chủ (Realtime):</strong> Kệ <em>Gợi ý hôm nay dành cho bạn</em> tự động cập nhật ngay hàng đầu theo hành vi vừa xem.</div>
+            <img src="flow2_05_home_realtime_top.png?v=mh2" alt="Bước 2.5 — Trang chủ cập nhật realtime sang 6/6 Laptop"/>
+            <div class="media-cap"><strong>Bước 2.5 — Quay về Trang Chủ (Đổi Realtime lập tức):</strong> Từ danh sách đa ngành ban đầu (Bước 1.5), trang chủ lập tức chuyển sang <strong>6/6 Laptop thật</strong> (<em>MacBook Air M3, ASUS TUF Gaming A15, MacBook Air M2, Acer Nitro V 15, Dell Inspiron 14, Lenovo IdeaPad Slim 5</em>).</div>
           </div>
           <div class="media-card">
-            <img src="flow2_06_home_loadmore.png?v=flows1" alt="Bấm Xem thêm và lướt xuống 24 sản phẩm"/>
-            <div class="media-cap"><strong>Bước 2.6 — Bấm "Xem thêm nhiều sản phẩm khác" &amp; lướt xuống:</strong> Danh sách mở rộng mượt mà lên 24 sản phẩm kết hợp độ liên quan và đa dạng MMR.</div>
+            <img src="flow2_06_home_loadmore.png?v=mh2" alt="Bước 2.6 — Bấm Xem thêm và lướt xuống"/>
+            <div class="media-cap"><strong>Bước 2.6 — Bấm "Xem thêm nhiều sản phẩm khác" &amp; lướt xuống:</strong> Danh sách mở rộng mượt mà kết hợp độ liên quan cao và đa dạng khám phá MMR.</div>
           </div>
         </div>
 
         <h2>5.3 Luồng 3: Đăng nhập &amp; Đối chiếu Nhiều Tài khoản Khác nhau vs. Tắt Hệ thống AI</h2>
-        <div class="media-card">
-          <img src="flow3_01_login_modal.png?v=flows1" alt="Form đăng nhập chuyển đổi tài khoản"/>
-          <div class="media-cap"><strong>Bước 3.1 — Đăng nhập chuyển đổi giữa các tài khoản thật:</strong> Xác thực JWT qua Kong Gateway để kiểm chứng hồ sơ cá nhân hóa độc lập của từng người dùng.</div>
-        </div>
         <div class="img-grid">
           <div class="media-card">
-            <img src="frame_03_laptop_top.png?v=flows1" alt="User 1 Trần Công Nghệ — Hàng đầu"/>
-            <div class="media-cap"><strong>Bước 3.2 — User 1 (<code>demo.tech@taca.vn</code> • Hàng đầu):</strong> Hồ sơ công nghệ — hiển thị đúng nhóm sản phẩm quan tâm ở hàng đầu tiên.</div>
+            <img src="flow3_01_login_modal.png?v=mh2" alt="Bước 3.1 — Form đăng nhập chuyển đổi tài khoản"/>
+            <div class="media-cap"><strong>Bước 3.1 — Đăng nhập chuyển đổi giữa các tài khoản thật:</strong> Xác thực JWT qua Kong Gateway để kiểm chứng hồ sơ gợi ý độc lập của từng người dùng.</div>
           </div>
           <div class="media-card">
-            <img src="frame_04_laptop_more.png?v=flows1" alt="User 1 — Sau khi bấm Xem thêm"/>
-            <div class="media-cap"><strong>Bước 3.3 — User 1 (Bấm "Xem thêm" &amp; lướt xuống):</strong> Mở rộng lên 24 sản phẩm, đầy đủ giá, đánh giá và ảnh khớp chuẩn.</div>
+            <img src="frame_03_laptop_top.png?v=mh2" alt="Bước 3.2 — User 1 Trần Công Nghệ hàng đầu"/>
+            <div class="media-cap"><strong>Bước 3.2 — User 1 (<code>demo.tech@taca.vn</code>):</strong> Nhóm sản phẩm công nghệ phù hợp hồ sơ được đẩy lên hàng đầu.</div>
           </div>
           <div class="media-card">
-            <img src="frame_05_audio_top.png?v=flows1" alt="User 2 Lê Âm Thanh — Hàng đầu"/>
-            <div class="media-cap"><strong>Bước 3.4 — User 2 (<code>demo.audio@taca.vn</code> • Hàng đầu):</strong> Đẩy ngay <strong>4/4 sản phẩm Âm thanh</strong> (Sony WH-1000XM5, Soundbar Samsung, Marshall Emberton II, Galaxy Buds3 Pro) lên đầu.</div>
+            <img src="frame_05_audio_top.png?v=mh2" alt="Bước 3.3 — User 2 Lê Âm Thanh hàng đầu"/>
+            <div class="media-cap"><strong>Bước 3.3 — User 2 (<code>demo.audio@taca.vn</code>):</strong> Đẩy ngay <strong>4/4 sản phẩm Âm thanh</strong> (<em>Sony WH-1000XM5, Soundbar Samsung HW-B650, Loa Marshall Emberton II, Samsung Galaxy Buds3 Pro</em>) lên đầu.</div>
           </div>
           <div class="media-card">
-            <img src="frame_06_audio_more.png?v=flows1" alt="User 2 — Sau khi bấm Xem thêm"/>
-            <div class="media-cap"><strong>Bước 3.5 — User 2 (Bấm "Xem thêm" &amp; lướt xuống):</strong> Danh sách mở rộng 24 sản phẩm khác biệt hoàn toàn so với User 1 (độ trùng lặp Jaccard trung bình chỉ 2,02%).</div>
+            <img src="frame_06_audio_more.png?v=mh2" alt="Bước 3.4 — User 2 sau khi bấm Xem thêm"/>
+            <div class="media-cap"><strong>Bước 3.4 — User 2 (Bấm "Xem thêm" &amp; lướt xuống):</strong> Mở rộng 24 sản phẩm khác biệt hoàn toàn so với User 1 (Jaccard overlap trung bình chỉ 2,02%).</div>
           </div>
           <div class="media-card">
-            <img src="frame_07_kitchen_top.png?v=flows1" alt="User 3 Nguyễn Minh Bếp — Hàng đầu"/>
-            <div class="media-cap"><strong>Bước 3.6 — User 3 (<code>demo.kitchen@taca.vn</code> • Realtime):</strong> Chuyển tức thời sang nhóm Nhà thông minh &amp; Phụ kiện (UGREEN 65W, Anker 533, TP-Link Tapo P110, LG UltraGear).</div>
+            <img src="frame_07_kitchen_top.png?v=mh2" alt="Bước 3.5 — User 3 Nguyễn Minh Bếp"/>
+            <div class="media-cap"><strong>Bước 3.5 — User 3 (<code>demo.kitchen@taca.vn</code>):</strong> Chuyển tức thời sang nhóm Nhà thông minh &amp; Phụ kiện (<em>UGREEN 65W, Anker 533, TP-Link Tapo P110, LG UltraGear</em>).</div>
           </div>
           <div class="media-card">
-            <img src="frame_01_no_ai_top.png?v=flows1" alt="Tắt AI — Baseline hàng đầu"/>
-            <div class="media-cap"><strong>Bước 3.7 — Đối chiếu khi TẮT AI (Baseline hàng đầu):</strong> Mọi tài khoản đều thấy cùng 1 danh sách Catalog tĩnh cố định, không đổi theo hành vi.</div>
+            <img src="frame_01_no_ai_top.png?v=mh2" alt="Bước 3.6 — Đối chiếu khi tắt AI (Catalog tĩnh)"/>
+            <div class="media-cap"><strong>Bước 3.6 — Đối chiếu khi TẮT AI (Baseline tĩnh):</strong> Mọi người dùng đều thấy cùng 1 danh sách cố định, không thay đổi theo hành vi xem hàng.</div>
           </div>
-        </div>
-        <div class="media-card">
-          <img src="frame_02_no_ai_more.png?v=flows1" alt="Tắt AI — Sau khi bấm Xem thêm"/>
-          <div class="media-cap"><strong>Bước 3.8 — Đối chiếu khi TẮT AI (Bấm "Xem thêm" &amp; lướt xuống):</strong> 24 sản phẩm tĩnh theo thứ tự cố định của kho hàng.</div>
         </div>
 
         <h2>5.4 Kết quả Huấn luyện Colab (Output Chỉ số), Test Kỹ thuật &amp; Admin Dashboard</h2>
         <div class="media-card">
-          <img src="proof_colab_train_results.png?v=mlfull" alt="Kết quả huấn luyện LightGBM ONNX trên Google Colab"/>
-          <div class="media-cap"><strong>Output Kết quả Huấn luyện LightGBM → ONNX (Google Colab &amp; Rolling Retrain 365 ngày):</strong> Hiển thị trực tiếp chỉ số đầu ra (<code>val_auc = 0,7023 → 0,7451</code>, <code>val_ndcg@10 = 0,9149 → 1,0000</code>, bảng 20 chu kỳ Retrain, độ quan trọng đặc trưng Feature Gain và kiểm chứng sai số ONNX &lt; <code>1e-6</code>).</div>
+          <img src="proof_colab_train_results.png?v=mlfull2" alt="Output kết quả huấn luyện LightGBM ONNX trên Colab và Sandbox"/>
+          <div class="media-cap"><strong>Output Kết quả Huấn luyện LightGBM → ONNX (Google Colab &amp; Sandbox):</strong> Đầy đủ chỉ số học máy chuẩn (<code>Accuracy = 65,00%</code>, <code>Precision = 61,63%</code>, <code>Recall = 56,08%</code>, <code>F1 = 58,73% / 65,09%</code>, <code>ROC-AUC = 0,7023</code>, <code>PR-AUC = 0,6435</code>, <code>LogLoss = 0,6228</code>, <code>NDCG@10 = 0,9149</code>, Confusion Matrix &amp; ONNX Parity <code>1,12e-07</code>).</div>
         </div>
         <div class="img-grid">
           <div class="media-card">
@@ -1017,6 +1030,70 @@
       };
       tryRender();
     });
+  </script>
+
+  <div id="taca-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div id="taca-lb-counter">1 / 1</div>
+    <button id="taca-lb-close" class="lb-btn" title="Đóng (Esc)">×</button>
+    <button id="taca-lb-prev" class="lb-btn" title="Ảnh trước (←)">‹</button>
+    <img id="taca-lb-img" src="" alt=""/>
+    <div id="taca-lb-cap"></div>
+    <button id="taca-lb-next" class="lb-btn" title="Ảnh tiếp theo (→)">›</button>
+  </div>
+  <script>
+    (function() {
+      const lb = document.getElementById('taca-lightbox');
+      const lbImg = document.getElementById('taca-lb-img');
+      const lbCap = document.getElementById('taca-lb-cap');
+      const lbCnt = document.getElementById('taca-lb-counter');
+      let gallery = [];
+      let curIdx = 0;
+
+      function collectGallery() {
+        gallery = Array.from(document.querySelectorAll('.media-card img')).map(img => ({
+          src: img.getAttribute('src'),
+          alt: img.getAttribute('alt') || '',
+          cap: img.closest('.media-card')?.querySelector('.media-cap')?.innerHTML || img.getAttribute('alt') || ''
+        }));
+      }
+
+      function showAt(idx) {
+        if (!gallery.length) return;
+        curIdx = (idx + gallery.length) % gallery.length;
+        const item = gallery[curIdx];
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCap.innerHTML = item.cap;
+        lbCnt.textContent = (curIdx + 1) + ' / ' + gallery.length;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLb() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', (e) => {
+        const img = e.target.closest('.media-card img');
+        if (img) {
+          collectGallery();
+          const idx = gallery.findIndex(g => g.src === img.getAttribute('src'));
+          showAt(idx >= 0 ? idx : 0);
+        } else if (e.target === lb) {
+          closeLb();
+        }
+      });
+      document.getElementById('taca-lb-close').addEventListener('click', closeLb);
+      document.getElementById('taca-lb-prev').addEventListener('click', () => showAt(curIdx - 1));
+      document.getElementById('taca-lb-next').addEventListener('click', () => showAt(curIdx + 1));
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') showAt(curIdx - 1);
+        else if (e.key === 'ArrowRight') showAt(curIdx + 1);
+      });
+    })();
   </script>
 </body>
 </html>
