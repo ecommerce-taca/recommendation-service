@@ -115,6 +115,11 @@ class DecisionLayer:
             reverse=True,
         )
 
+        # Track distinct shops per category so single-shop categories aren't artificially capped at 2 items
+        shops_per_cat: dict[str, set[str]] = {}
+        for c in candidates:
+            shops_per_cat.setdefault(c.category_id, set()).add(c.shop_id)
+
         chosen: list[tuple[RankedCandidate, bool]] = []
         chosen_skus: set[str] = set()
         shop_counts: dict[str, int] = {}
@@ -124,7 +129,9 @@ class DecisionLayer:
             if cand.sku_id in chosen_skus:
                 return False
             if enforce_caps:
-                if shop_counts.get(cand.shop_id, 0) >= policy.max_per_shop:
+                is_single_shop_cat = len(shops_per_cat.get(cand.category_id, set())) <= 1
+                eff_shop_cap = max(policy.max_per_shop, policy.max_per_category) if is_single_shop_cat else policy.max_per_shop
+                if shop_counts.get(cand.shop_id, 0) >= eff_shop_cap:
                     return False
                 if cat_counts.get(cand.category_id, 0) >= policy.max_per_category:
                     return False

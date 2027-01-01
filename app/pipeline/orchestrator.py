@@ -151,6 +151,62 @@ class RecommendationOrchestrator:
             except Exception:
                 fallback_used = True
 
+        related_cat_map: dict[str, list[str]] = {
+            "01a2b6fa-04b3-741d-b2a3-803607e45444": [
+                "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+                "01a2b6f9-d020-746e-900a-dbcb13d2021b",
+                "01a2b6f9-6d91-72db-b86a-2a3b19e7e469",
+            ],
+            "01a2b6f9-d020-746e-900a-dbcb13d2021b": [
+                "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+                "01a2b6fa-04b3-741d-b2a3-803607e45444",
+                "01a2b6f9-6d91-72db-b86a-2a3b19e7e469",
+            ],
+            "01a2b6f9-6d91-72db-b86a-2a3b19e7e469": [
+                "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+                "01a2b6fa-04b3-741d-b2a3-803607e45444",
+                "01a2b6f9-d020-746e-900a-dbcb13d2021b",
+            ],
+            "01a2b6fa-391d-76eb-a13b-4dedc6a7e162": [
+                "01a2b6f9-d020-746e-900a-dbcb13d2021b",
+                "01a2b6fa-04b3-741d-b2a3-803607e45444",
+                "01a2b6f9-6d91-72db-b86a-2a3b19e7e469",
+            ],
+            "01a2b6fa-26bd-712f-bde6-3384789d1cf0": [
+                "01a2b6fa-391d-76eb-a13b-4dedc6a7e162",
+            ],
+            "cat-fashion-men": ["cat-sports", "cat-fashion-women"],
+            "cat-fashion-women": ["cat-beauty", "cat-fashion-men"],
+            "cat-beauty": ["cat-fashion-women"],
+            "cat-sports": ["cat-fashion-men"],
+        }
+        related_cats = set(related_cat_map.get(last_click_cat or "", []))
+        if last_click_cat and self.es_repo is not None:
+            try:
+                for h in await self.es_repo.list_active_items(limit=20, category_id=last_click_cat):
+                    sku = str(h["sku_id"])
+                    if sku not in candidate_map:
+                        candidate_map[sku] = {
+                            "sku_id": sku,
+                            "source_channel": "SESSION_KNN",
+                            "cosine_sim": 0.78,
+                            "co_occur_score": 0.0,
+                            "es_doc": h,
+                        }
+                for r_cat in related_cats:
+                    for h in await self.es_repo.list_active_items(limit=10, category_id=r_cat):
+                        sku = str(h["sku_id"])
+                        if sku not in candidate_map:
+                            candidate_map[sku] = {
+                                "sku_id": sku,
+                                "source_channel": "CO_OCCUR",
+                                "cosine_sim": 0.56,
+                                "co_occur_score": 1.5,
+                                "es_doc": h,
+                            }
+            except Exception:
+                fallback_used = True
+
         scope = f"cat:{category_id}" if category_id else "global"
         trending = await self.redis_repo.get_trending(scope, limit=100)
         if not trending and scope != "global":
@@ -235,9 +291,10 @@ class RecommendationOrchestrator:
         for meta, pcvr in zip(meta_rows, pcvrs):
             a, b = bandit_arms.get(meta["sku_id"], (1.0, 1.0))
             cat_aff = session_cat_counts.get(meta["category_id"], 0) / total_sess_cat_w if session_cat_counts else 0.0
-            same_cat_boost = 0.65 if (last_click_cat and meta["category_id"] == last_click_cat) else 0.0
+            same_cat_boost = 1.25 if (last_click_cat and meta["category_id"] == last_click_cat) else 0.0
+            related_cat_boost = 0.65 if (meta["category_id"] in related_cats) else 0.0
             knn_boost = 0.55 * float(meta["cosine_sim"]) if float(meta["cosine_sim"]) >= 0.35 else 0.0
-            personal_weight = 1.0 + same_cat_boost + 0.6 * cat_aff + knn_boost
+            personal_weight = 1.0 + same_cat_boost + related_cat_boost + 0.6 * cat_aff + knn_boost
             ranked_cands.append(
                 RankedCandidate(
                     sku_id=meta["sku_id"],

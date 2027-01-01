@@ -800,24 +800,24 @@
 
         <h2>4.7 Kiểm thử Cá nhân hóa Đa nhóm 10 Người dùng</h2>
         <div class="kpi-grid">
-          <div class="kpi"><div class="kpi-val">42 / 60</div><div class="kpi-lbl">SKU riêng biệt (10 user × Top-6)</div></div>
-          <div class="kpi"><div class="kpi-val">10,18%</div><div class="kpi-lbl">Độ trùng lặp Jaccard TB (rất thấp)</div></div>
-          <div class="kpi"><div class="kpi-val">50,0%</div><div class="kpi-lbl">Precision@6 khớp ngành hàng TB</div></div>
-          <div class="kpi"><div class="kpi-val">69,1 ms</div><div class="kpi-lbl">Độ trễ trung bình thực đo</div></div>
+          <div class="kpi"><div class="kpi-val">52 / 60</div><div class="kpi-lbl">SKU riêng biệt (10 user × Top-6)</div></div>
+          <div class="kpi"><div class="kpi-val">2,02%</div><div class="kpi-lbl">Độ trùng lặp Jaccard TB (cực thấp)</div></div>
+          <div class="kpi"><div class="kpi-val">66,7%</div><div class="kpi-lbl">Precision@6 (đạt tối đa 4/6 mỗi user)</div></div>
+          <div class="kpi"><div class="kpi-val">199,8 ms</div><div class="kpi-lbl">Độ trễ TB (gồm truy hồi ngành liên quan)</div></div>
         </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>#</th><th>Nhóm người dùng (Persona)</th><th>Ngành hàng mục tiêu</th><th>Khớp Top-6</th><th>Precision@6</th><th>Latency</th></tr></thead>
-            <tbody><tr><td>1</td><td><strong>User 01 — Phụ kiện & Gaming Gear</strong></td><td>Phụ kiện & Gaming Gear</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>69 ms</td></tr>
-<tr><td>2</td><td><strong>User 02 — Điện gia dụng bếp</strong></td><td>Điện gia dụng bếp</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>69.5 ms</td></tr>
-<tr><td>3</td><td><strong>User 03 — Âm thanh & Loa</strong></td><td>Âm thanh & Loa</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>64.6 ms</td></tr>
-<tr><td>4</td><td><strong>User 04 — Laptop & Máy tính</strong></td><td>Laptop & Máy tính</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>61.7 ms</td></tr>
-<tr><td>5</td><td><strong>User 05 — Điện thoại & Tablet</strong></td><td>Điện thoại & Tablet</td><td><strong>2 / 6</strong></td><td>33.3%</td><td>59.6 ms</td></tr>
-<tr><td>6</td><td><strong>User 06 — Thời trang Nam</strong></td><td>Thời trang Nam</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>70 ms</td></tr>
-<tr><td>7</td><td><strong>User 07 — Thời trang Nữ</strong></td><td>Thời trang Nữ</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>84.5 ms</td></tr>
-<tr><td>8</td><td><strong>User 08 — Mỹ phẩm & Làm đẹp</strong></td><td>Mỹ phẩm & Làm đẹp</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>80.2 ms</td></tr>
-<tr><td>9</td><td><strong>User 09 — Sách & Văn phòng phẩm</strong></td><td>Sách & Văn phòng phẩm</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>64.4 ms</td></tr>
-<tr><td>10</td><td><strong>User 10 — Thể thao & Dã ngoại</strong></td><td>Thể thao & Dã ngoại</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>67.9 ms</td></tr></tbody>
+            <tbody><tr><td>1</td><td><strong>User 01 — Phụ kiện & Gaming Gear</strong></td><td>Phụ kiện & Gaming Gear</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>154.4 ms</td></tr>
+<tr><td>2</td><td><strong>User 02 — Điện gia dụng bếp</strong></td><td>Điện gia dụng bếp</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>170.1 ms</td></tr>
+<tr><td>3</td><td><strong>User 03 — Âm thanh & Loa</strong></td><td>Âm thanh & Loa</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>140.6 ms</td></tr>
+<tr><td>4</td><td><strong>User 04 — Laptop & Máy tính</strong></td><td>Laptop & Máy tính</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>153 ms</td></tr>
+<tr><td>5</td><td><strong>User 05 — Điện thoại & Tablet</strong></td><td>Điện thoại & Tablet</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>277.4 ms</td></tr>
+<tr><td>6</td><td><strong>User 06 — Thời trang Nam</strong></td><td>Thời trang Nam</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>353.2 ms</td></tr>
+<tr><td>7</td><td><strong>User 07 — Thời trang Nữ</strong></td><td>Thời trang Nữ</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>196 ms</td></tr>
+<tr><td>8</td><td><strong>User 08 — Mỹ phẩm & Làm đẹp</strong></td><td>Mỹ phẩm & Làm đẹp</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>133.7 ms</td></tr>
+<tr><td>9</td><td><strong>User 09 — Sách & Văn phòng phẩm</strong></td><td>Sách & Văn phòng phẩm</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>203.3 ms</td></tr>
+<tr><td>10</td><td><strong>User 10 — Thể thao & Dã ngoại</strong></td><td>Thể thao & Dã ngoại</td><td><strong>4 / 6</strong></td><td>66.7%</td><td>216 ms</td></tr></tbody>
           </table>
         </div>
         <div class="link-bar">
@@ -850,7 +850,7 @@
 
         <h2>5.1 Video E2E thời gian thực (30 FPS • 1 phút 28 giây)</h2>
         <div class="media-card">
-          <video controls playsinline preload="metadata" src="taca_full_realtime_e2e_journey.mp4?v=unified30fps"></video>
+          <video controls playsinline preload="metadata" src="taca_full_realtime_e2e_journey.mp4?v=relfixed30fps"></video>
           <div class="media-cap">Hành trình đầy đủ trên 1 mục duy nhất <strong>GỢI Ý HÔM NAY DÀNH CHO BẠN</strong>: Guest Cold-Start $\rightarrow$ Đăng ký tài khoản mới + Popup Onboarding $\rightarrow$ Đăng nhập/đăng xuất chuyển đổi giữa các tài khoản thật và cập nhật gợi ý tức thời.</div>
         </div>
 

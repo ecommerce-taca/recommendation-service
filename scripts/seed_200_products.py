@@ -332,6 +332,28 @@ async def seed_all() -> dict:
             shop_id = f"shop-{cat_id}-{(i % 6) + 1}"
             disc = float([0, 5, 10, 15, 20][i % 5])
             orig = int(price / (1.0 - disc / 100.0)) if disc > 0 else price
+            t_low = title.lower()
+            picked_img = img_url
+            if any(k in t_low for k in ("túi", "ví", "balo")):
+                picked_img = "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("giày", "sneaker", "dép", "boots")):
+                picked_img = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("quần jeans", "quần baggy", "quần âu", "quần kaki", "quần short", "quần jogger")):
+                picked_img = "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("đồng hồ",)):
+                picked_img = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("kính",)):
+                picked_img = "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("son ", "phấn", "mascara", "kẻ mắt")):
+                picked_img = "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("serum", "kem", "tẩy trang", "sữa rửa", "toner", "mặt nạ", "nước hoa")):
+                picked_img = "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("vợt", "bóng", "thảm yoga", "xe đạp")):
+                picked_img = "https://images.unsplash.com/photo-1517649763962-0c6232660138?w=400&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("váy", "đầm", "chân váy")):
+                picked_img = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&auto=format&fit=crop&q=80"
+            elif any(k in t_low for k in ("áo khoác", "blazer", "hoodie", "vest", "len")):
+                picked_img = "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&auto=format&fit=crop&q=80"
             await index_one({
                 "sku_id": sku_id,
                 "product_id": pid,
@@ -339,7 +361,7 @@ async def seed_all() -> dict:
                 "shop_name": f"Taca {cat_label} Store {(i % 6) + 1}",
                 "category_id": cat_id,
                 "title": title,
-                "image_url": img_url,
+                "image_url": picked_img,
                 "price_vnd": price,
                 "original_price_vnd": orig,
                 "discount_pct": disc,
