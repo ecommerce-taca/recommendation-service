@@ -842,34 +842,46 @@
         </div>
       </article>
 
-      <!-- ==================== CHƯƠNG 5 ==================== -->
+            <!-- ==================== CHƯƠNG 5 ==================== -->
       <article class="chapter" data-ch="5">
         <div class="ch-kicker">Chương 5</div>
         <h1>Phụ Lục Bằng Chứng Thực Tế</h1>
-        <p class="ch-lead">Video ghi hình thời gian thực chuẩn 30 FPS (H.264 <code>yuv420p</code>) trên giao diện thống nhất, mô phỏng 1 năm, ảnh chụp giao diện và bằng chứng huấn luyện mô hình trên Colab.</p>
+        <p class="ch-lead">Video 30 FPS (H.264 <code>yuv420p</code>) quay mới trên giao diện thống nhất duy nhất 1 khu vực gợi ý (không nhãn AI, không lỗi số 0), so sánh trực tiếp KHÔNG có vs. CÓ hệ thống gợi ý thông minh, kèm bằng chứng huấn luyện và kiểm thử.</p>
 
-        <h2>5.1 Video E2E thời gian thực (30 FPS • 1 phút 28 giây)</h2>
+        <h2>5.1 Video So sánh: KHÔNG có vs. CÓ Hệ thống Gợi ý Thông minh (30 FPS • Mới)</h2>
+        <div class="media-card">
+          <video controls playsinline preload="metadata" src="taca_before_after_comparison_30fps.mp4?v=new30fps"></video>
+          <div class="media-cap">Đối chiếu trực tiếp trên cùng giao diện trang chủ: (1) Khi tắt hệ thống gợi ý — danh sách Catalog tĩnh giống nhau cho mọi người dùng → (2) Bật hệ thống gợi ý với hành vi xem <strong>Laptop</strong> → (3) Hành vi xem <strong>Âm thanh</strong> → (4) Hành vi xem <strong>Gia dụng Bếp</strong>.</div>
+        </div>
+
+        <h2>5.2 Video Hành trình E2E Thời gian thực Đầy đủ (30 FPS • 1 phút 28 giây • Mới)</h2>
         <div class="media-card">
           <video controls playsinline preload="metadata" src="taca_full_realtime_e2e_journey.mp4?v=relfixed30fps"></video>
-          <div class="media-cap">Hành trình đầy đủ trên 1 mục duy nhất <strong>GỢI Ý HÔM NAY DÀNH CHO BẠN</strong>: Guest Cold-Start $\rightarrow$ Đăng ký tài khoản mới + Popup Onboarding $\rightarrow$ Đăng nhập/đăng xuất chuyển đổi giữa các tài khoản thật và cập nhật gợi ý tức thời.</div>
+          <div class="media-cap">Hành trình đầy đủ trên giao diện thống nhất <strong>GỢI Ý HÔM NAY DÀNH CHO BẠN</strong>: Khách vãng lai → Đăng ký tài khoản mới + Popup Onboarding → Chuyển đổi tài khoản thật &amp; cập nhật gợi ý tức thời (đã sửa độ liên quan ngành hàng, ảnh sản phẩm và loại bỏ lỗi 0/00).</div>
         </div>
 
-        <h2>5.2 Video Mô phỏng Hộp Thời Gian 1 Năm (30 FPS)</h2>
-        <div class="media-card">
-          <video controls playsinline preload="metadata" src="taca_1year_time_travel_proof.mp4?v=30fps"></video>
-          <div class="media-cap">Biến thiên CTR 365 ngày với 20 chu kỳ huấn luyện lại tự động và pha đảo chiều thị hiếu tháng 9.</div>
-        </div>
-
-        <h2>5.3 Ảnh chụp giao diện &amp; Bằng chứng huấn luyện Colab</h2>
+        <h2>5.3 Ảnh Đối chiếu Trực quan: KHÔNG có vs. CÓ Hệ thống Gợi ý</h2>
         <div class="img-grid">
           <div class="media-card">
-            <img src="unified_home_guest.png" alt="Trang chủ khách vãng lai"/>
-            <div class="media-cap">Giao diện thống nhất 1 khu vực gợi ý cho khách vãng lai (Guest Cold-Start).</div>
+            <img src="shot_without_rec_baseline.png?v=new" alt="Không có hệ thống gợi ý — Danh sách tĩnh"/>
+            <div class="media-cap"><strong>KHÔNG có hệ thống gợi ý (Baseline):</strong> Danh sách Catalog tĩnh cố định, mọi người dùng nhìn thấy y hệt nhau.</div>
           </div>
           <div class="media-card">
-            <img src="unified_home_kitchen.png" alt="Trang chủ cá nhân hóa ngành bếp"/>
-            <div class="media-cap">Gợi ý tự động dịch chuyển sang ngành Gia dụng / Bếp theo phiên người dùng.</div>
+            <img src="shot_with_rec_laptop.png?v=new" alt="Có hệ thống gợi ý — Người dùng xem Laptop"/>
+            <div class="media-cap"><strong>CÓ hệ thống gợi ý (Hành vi Laptop):</strong> Đẩy ngay 4 Laptop + Phụ kiện Công nghệ / Điện thoại liên quan lên đầu.</div>
           </div>
+          <div class="media-card">
+            <img src="shot_with_rec_audio.png?v=new" alt="Có hệ thống gợi ý — Người dùng xem Âm thanh"/>
+            <div class="media-cap"><strong>CÓ hệ thống gợi ý (Hành vi Âm thanh):</strong> Chuyển sang 4 sản phẩm Tai nghe / Loa + Phụ kiện Công nghệ liên quan.</div>
+          </div>
+          <div class="media-card">
+            <img src="shot_with_rec_kitchen.png?v=new" alt="Có hệ thống gợi ý — Người dùng xem Gia dụng Bếp"/>
+            <div class="media-cap"><strong>CÓ hệ thống gợi ý (Hành vi Gia dụng Bếp):</strong> Chuyển sang Bếp từ, Máy ép chậm, Lò vi sóng, Máy pha cà phê.</div>
+          </div>
+        </div>
+
+        <h2>5.4 Bằng chứng Onboarding, Huấn luyện Colab &amp; Test Kỹ thuật</h2>
+        <div class="img-grid">
           <div class="media-card">
             <img src="onboarding_modal_popup.png" alt="Popup Onboarding lần đầu"/>
             <div class="media-cap">Popup chọn 1–5 danh mục quan tâm cho người dùng đăng nhập lần đầu (có nút Bỏ qua).</div>
@@ -878,10 +890,6 @@
             <img src="onboarding_after_save.png" alt="Kết quả ngay sau khi lưu Onboarding"/>
             <div class="media-cap">Khớp ngay 5/6 vị trí đầu ở giây thứ 0 sau khi lưu sở thích Onboarding.</div>
           </div>
-        </div>
-
-        <h2>5.4 Bằng chứng Huấn luyện, Test Kỹ thuật &amp; Cá nhân hóa Đa nhóm</h2>
-        <div class="img-grid">
           <div class="media-card">
             <img src="colab_training_proof.jpg" alt="Bằng chứng huấn luyện LightGBM ONNX trên Google Colab"/>
             <div class="media-cap">Huấn luyện <code>lgbm_colab_v1</code> trên Google Colab (25.000 mẫu, <code>val_auc = 0,7023</code>, <code>val_ndcg@10 = 0,9149</code>, ONNX 262,1 KB).</div>
@@ -890,22 +898,11 @@
             <img src="proof_unit_tests.png" alt="Bằng chứng chạy bộ test kỹ thuật pytest và node test"/>
             <div class="media-cap">Kết quả chạy trực tiếp bộ test kỹ thuật: Backend <code>pytest</code> 15/15 PASS và Frontend SDK <code>node --test</code> 4/4 PASS.</div>
           </div>
-          <div class="media-card">
-            <img src="admin_recommendations_page.png" alt="Trang quản trị Recommendation Engine"/>
-            <div class="media-cap">Giao diện Admin Dashboard quản lý trạng thái mô hình ONNX, A/B testing và giám sát hệ thống gợi ý.</div>
-          </div>
-          <div class="media-card">
-            <img src="diff_04_userB_home_personalized_tech.jpg" alt="Cá nhân hóa nhóm Công nghệ"/>
-            <div class="media-cap">Đối chứng cá nhân hóa — Tài khoản nhóm Công nghệ &amp; Phụ kiện.</div>
-          </div>
-          <div class="media-card">
-            <img src="diff_06_user06_fashion_men.jpg" alt="Cá nhân hóa nhóm Thời trang Nam"/>
-            <div class="media-cap">Đối chứng cá nhân hóa — Tài khoản nhóm Thời trang Nam.</div>
-          </div>
-          <div class="media-card">
-            <img src="diff_08_user10_sports.jpg" alt="Cá nhân hóa nhóm Thể thao"/>
-            <div class="media-cap">Đối chứng cá nhân hóa — Tài khoản nhóm Thể thao &amp; Dã ngoại.</div>
-          </div>
+        </div>
+
+        <div class="media-card">
+          <img src="admin_recommendations_page.png" alt="Trang quản trị Recommendation Engine"/>
+          <div class="media-cap">Giao diện Admin Dashboard quản lý trạng thái mô hình ONNX, A/B testing và giám sát hệ thống gợi ý.</div>
         </div>
 
         <div class="ch-footer">
